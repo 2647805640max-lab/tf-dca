@@ -126,7 +126,7 @@ def compile_context(task: dict, propositions: list[dict], *, budget_tokens: int|
 ```
 
 - `task`：`{"question": str, "task_type": "lookup|conflict|historical|inference|evidence_gap|general", "token_budget": int, "focus": [str]} `；task_type 缺省 general；budget 缺省 `token_budget` 或 1200。
-- `propositions` 应已带 `assessment`；若没有 assessment，compiler 可调用 assessment.assess_many 兜底（谨慎：只 import 不复制逻辑）。
+- **compiler 不信任调用方传入的 `assessment` / `truth_status`**：必须按每条命题的 evidence 重新计算评估（调用 `assessment.assess`/`assess_many`）。**`as_of` 只取 `task.get("as_of")` 或 `task.get("now")`，缺省当前时间；绝不采用输入命题 `assessment.as_of` 或任何候选自带时间**（否则候选可伪造 as_of 把过期事实抬成 current）。伪造的 `truth_status="T"`、空 evidence 的 T 一律不得进 core。**去重合并 evidence 之后也必须对并集 evidence 重新评估**（支持+反对并存 → conflicted → conflict，不得按合并前某一条的 T 进 core）。
 - **去重**：`canonical_group + canonical_value` 相同的命题视为重复，合并为一条：保留 evidence 更全/有 verified 的一条，evidence 并集去重（evidence_id/source_id+locator+stance），summary 文本取最长/最完整；所有重复 id 记入 manifest.deduped。
 - **冲突组**：同组内 `compare_props == "contradicts"` 的命题为一个 conflict group；**要么全选、要么全不选**（预算不够整组丢弃）。冲突组一律进 `conflict` 区（即使其中有一条 verified）——核心区只放无冲突的 T。
 - 区域归属（对合并后的条目，按 assessment）：
@@ -152,7 +152,7 @@ def compile_context(task: dict, propositions: list[dict], *, budget_tokens: int|
   - general：均衡。
   实现方式自定（如 per-region priority bonus），但必须确定性、可测试；同分按 `id` 升序。
 - **预算**：先算必选冲突组/条目，按区域优先级与分数贪心加入；每加入一条（或一组）重算渲染 Token；超过 budget 的条目/组整条丢弃（不可截断命题正文），记 `dropped[{id, reason:"budget"}]`。硬件保证：输出 `estimate_tokens(text) <= budget_tokens`（headers 也算）。预算不足时至少保留最高优先一条（若仍空则输出 headers + 未知说明）。
-- **序列化**：固定顺序 core → support → conflict → unknown → supplement；每区先 header 再逐条 `- <命题文本>`；每条必须带：状态/证据标签、来源 locator（`source_id` 或 raw.source_id/locator）、日期（time_scope 或 as_of/verified_at）、限定条件（conditions/scope/数值精度）；
+- **序列化**：固定顺序 core → support → conflict → unknown → supplement；每区先 header 再逐条 `- <命题文本>`；每条必须带：状态/证据标签、来源 locator（`source_id` 或 raw.source_id/locator）、日期（time_scope 或 as_of/verified_at）、限定条件（conditions/scope/数值精度）；**合并条目的展示正文与主来源必须取自"权威证据所属原文"（有 verified 支持的优先），不得把 [T] 挂到未核验转载的正文/来源上；所有来源 id 都要列出**；
   - core 标 `[T]`；support 标 `[支持-未核验]` 或 `[S-过期]` / `[反对-未核验]`；conflict 每条标 `[冲突]` 并显示双方；unknown 区 header 下加一句 `（以下为未知/证据不足，不得当作否定证据）`。
   - 不得把 U 写成 F；不得把未核验 support 写成 T；不得截断单条命题正文。
 - 返回：
@@ -168,7 +168,7 @@ def compile_context(task: dict, propositions: list[dict], *, budget_tokens: int|
 ## 5. 测试要求（各 owner 自测，lead 总验）
 
 - 用 `unittest` 或纯断言脚本，从仓根 `python tests/test_xxx.py` 可跑、exit 0，不联网、不写仓外文件。
-- 必须覆盖：命题规范化/校验（缺 raw 拒绝）、同组判定、数值容差（20% vs 20.1% 交叠=compatible、20% vs 30%=contradicts、约20% vs 20.1%≈compatible 或等价按区间定义、≥20% vs 15%=contradicts）、极性相反=contradicts、不同组=unrelated、AND/OR/NOT/IMPLIES/IFF 三值表关键行、坏公式报错、证据核验/未核验/冲突/过期/未来/无源、九态投影、五区归属、冲突成对保留、预算不超、重复合并、未知不被写成假、条件/时间/来源不丢、确定性（同输入两次结果相同）。
+- 必须覆盖：命题规范化/校验（缺 raw 拒绝）、同组判定、数值容差（**eq 为严格点值：20% vs 20.1% 若都是 eq → contradicts**；20% vs 30% → contradicts；约20%（±0.5%）vs 20.1% → 不判矛盾（implied_by/implies）；≥20% vs 15% → contradicts；approx 区间交叠 → compatible）、极性相反=contradicts、不同组=unrelated、AND/OR/NOT/IMPLIES/IFF 三值表关键行、坏公式报错、证据核验/未核验/冲突/过期/未来/无源、九态投影、五区归属、冲突成对保留、预算不超、重复合并、未知不被写成假、条件/时间/来源不丢、确定性（同输入两次结果相同）。
 - `test_standalone.py` 58/58 保持。
 
 ## 6. 评测（experiments/）

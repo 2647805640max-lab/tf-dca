@@ -263,7 +263,7 @@ finally:
 # ---------------------------------------------------------------- 8) 边界：core 只准 import 标准库 + 同包
 CORE_DIR = os.path.join(HERE, "tf_dca_core")
 ALLOWED_LOCAL = {"contract", "context_config", "picture_logic", "truth_check", "truth_gate",
-                 "tf_dca_core"}
+                 "proposition", "logic", "assessment", "context_compiler", "tf_dca_core"}
 # 第三方的只有 yaml，且是可选依赖：缺了也只会回退内置 DEFAULTS（7 节已证明无 yaml/无宿主可跑）
 ALLOWED_OPTIONAL = {"yaml"}
 stdlib = set(getattr(sys, "stdlib_module_names", ())) or {
@@ -285,7 +285,10 @@ for fn in core_files:
         for nm in names:
             if nm not in stdlib and nm not in ALLOWED_LOCAL and nm not in ALLOWED_OPTIONAL:
                 bad_imports.append("%s→%s" % (fn, nm))
-check("8 boundary: core 模块数（contract+config+logic+check+gate）", n_checked == 5, n_checked)
+check("8 boundary: core 模块数（含原有 5 个 + 命题/逻辑/评估/编译）",
+      n_checked >= 5 and {"contract.py", "context_config.py", "picture_logic.py",
+                          "truth_check.py", "truth_gate.py"}.issubset(set(core_files)),
+      n_checked)
 check("8 boundary: core 不 import 宿主模块", not bad_imports, bad_imports[:4])
 check("8 boundary: core 不往 sys.path 塞宿主目录",
       not any("sys.path.insert" in open(os.path.join(CORE_DIR, fn), encoding="utf-8").read()

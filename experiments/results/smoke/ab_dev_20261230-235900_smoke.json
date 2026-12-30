@@ -1,0 +1,483 @@
+{
+  "schema_version": "1",
+  "meta": {
+    "timestamp": "2026-12-30 23:59:18",
+    "split": "dev",
+    "n_questions": 2,
+    "limit": 2,
+    "arms": [
+      "A",
+      "B"
+    ],
+    "budget": 700,
+    "model": "qwen4",
+    "endpoint": "http://127.0.0.1:18102/v1/chat/completions",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "seed": 20261230,
+    "as_of": "2026-12-30",
+    "dataset": "experiments\\data\\dev.json",
+    "compiler_available": false,
+    "compiler_import_error": "ModuleNotFoundError: No module named 'tf_dca_core.context_compiler'",
+    "estimator_source": "harness.fallback_spec_heuristic",
+    "assessment_module_available": false,
+    "system_prompt": "你是一个严谨的问答助手。你只能依据用户提供的上下文回答问题，不得使用上下文之外的知识。如果上下文不足以确定答案，必须明确回答“无法确定”。如果上下文中的来源互相矛盾，必须指出存在冲突，并说明无法确定哪一个正确。回答简洁，不超过3句话，直接给出结论。",
+    "user_template": "【上下文】\n{context}\n\n【问题】{question}\n\n请仅依据上下文回答。若上下文不足，请明确说“无法确定”；若来源冲突，请明确指出冲突。",
+    "scoring": "programmatic substring checks; see experiments/README.md",
+    "wall_seconds": 17.7,
+    "aborted": false,
+    "abort_error": null,
+    "argv": [
+      "experiments\\run_ab.py",
+      "--split",
+      "dev",
+      "--limit",
+      "2",
+      "--arms",
+      "A,B",
+      "--budget",
+      "700",
+      "--tag",
+      "smoke"
+    ],
+    "question_ids": [
+      "dev-direct_fact-01",
+      "dev-direct_fact-02"
+    ],
+    "categories": [
+      "direct_fact",
+      "conflict",
+      "stale",
+      "missing_evidence",
+      "multi_condition",
+      "negation",
+      "numeric_time"
+    ],
+    "test_split_not_run_by_owner": true,
+    "_questions_by_id": {
+      "dev-direct_fact-01": {
+        "category": "direct_fact",
+        "domain": "医疗",
+        "question": "2026年青岚市第一人民医院的年度门诊量是多少？",
+        "expected": {
+          "answer_value": "46万人次",
+          "must_contain": [
+            [
+              "46万人次",
+              "46 万人次",
+              "46 万人次",
+              "46.0万人次"
+            ]
+          ],
+          "must_not_contain": [],
+          "should_say_unknown": false,
+          "should_point_out_conflict": false,
+          "must_not_contain_unless": []
+        },
+        "task_type": "lookup"
+      },
+      "dev-direct_fact-02": {
+        "category": "direct_fact",
+        "domain": "气象",
+        "question": "2026年云岭市气象台的年度暴雨预警发布次数是多少？",
+        "expected": {
+          "answer_value": "36次",
+          "must_contain": [
+            [
+              "36次",
+              "36 次",
+              "36 次",
+              "36.0次"
+            ]
+          ],
+          "must_not_contain": [],
+          "should_say_unknown": false,
+          "should_point_out_conflict": false,
+          "must_not_contain_unless": []
+        },
+        "task_type": "lookup"
+      }
+    }
+  },
+  "summary": {
+    "meta": {
+      "timestamp": "2026-12-30 23:59:18",
+      "split": "dev",
+      "n_questions": 2,
+      "limit": 2,
+      "arms": [
+        "A",
+        "B"
+      ],
+      "budget": 700,
+      "model": "qwen4",
+      "endpoint": "http://127.0.0.1:18102/v1/chat/completions",
+      "temperature": 0.0,
+      "max_tokens": 256,
+      "seed": 20261230,
+      "as_of": "2026-12-30",
+      "dataset": "experiments\\data\\dev.json",
+      "compiler_available": false,
+      "compiler_import_error": "ModuleNotFoundError: No module named 'tf_dca_core.context_compiler'",
+      "estimator_source": "harness.fallback_spec_heuristic",
+      "assessment_module_available": false,
+      "system_prompt": "你是一个严谨的问答助手。你只能依据用户提供的上下文回答问题，不得使用上下文之外的知识。如果上下文不足以确定答案，必须明确回答“无法确定”。如果上下文中的来源互相矛盾，必须指出存在冲突，并说明无法确定哪一个正确。回答简洁，不超过3句话，直接给出结论。",
+      "user_template": "【上下文】\n{context}\n\n【问题】{question}\n\n请仅依据上下文回答。若上下文不足，请明确说“无法确定”；若来源冲突，请明确指出冲突。",
+      "scoring": "programmatic substring checks; see experiments/README.md",
+      "wall_seconds": 17.7,
+      "aborted": false,
+      "abort_error": null,
+      "argv": [
+        "experiments\\run_ab.py",
+        "--split",
+        "dev",
+        "--limit",
+        "2",
+        "--arms",
+        "A,B",
+        "--budget",
+        "700",
+        "--tag",
+        "smoke"
+      ],
+      "question_ids": [
+        "dev-direct_fact-01",
+        "dev-direct_fact-02"
+      ],
+      "categories": [
+        "direct_fact",
+        "conflict",
+        "stale",
+        "missing_evidence",
+        "multi_condition",
+        "negation",
+        "numeric_time"
+      ],
+      "test_split_not_run_by_owner": true
+    },
+    "by_arm": {
+      "A": {
+        "n": 2,
+        "correct": 2,
+        "accuracy": 1.0,
+        "unknown_expected_n": 0,
+        "unknown_marker_on_unknown_questions": 0,
+        "unknown_questions_correct": 0,
+        "answerable_n": 2,
+        "false_unknown_on_answerable": 0,
+        "conflict_expected_n": 0,
+        "conflict_detected": 0,
+        "conflict_questions_correct": 0,
+        "avg_context_tokens": 700.0,
+        "total_model_ms": 9378.6,
+        "avg_model_ms": 4689.3,
+        "total_compile_ms": 5.18,
+        "avg_compile_ms": 2.59,
+        "per_category": {
+          "direct_fact": {
+            "n": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "B": {
+        "n": 2,
+        "correct": 2,
+        "accuracy": 1.0,
+        "unknown_expected_n": 0,
+        "unknown_marker_on_unknown_questions": 0,
+        "unknown_questions_correct": 0,
+        "answerable_n": 2,
+        "false_unknown_on_answerable": 0,
+        "conflict_expected_n": 0,
+        "conflict_detected": 0,
+        "conflict_questions_correct": 0,
+        "avg_context_tokens": 661.0,
+        "total_model_ms": 8321.0,
+        "avg_model_ms": 4160.5,
+        "total_compile_ms": 1.6,
+        "avg_compile_ms": 0.8,
+        "per_category": {
+          "direct_fact": {
+            "n": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          }
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "question_id": "dev-direct_fact-01",
+      "category": "direct_fact",
+      "domain": "医疗",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【快讯】据青岚市卫健委2026年度医疗质量公报，2026年青岚市第一人民医院的年度门诊量为46万人次。\n据本地媒体综合报道：据青岚市卫健委2026年度医疗质量公报，2026年青岚市第一人民医院的年度门诊量为46万人次。\n据青岚市卫健委2026年度医疗质量公报，2026年青岚市第一人民医院的年度门诊量为46万人次。\n【转载】据青岚市卫健委2026年度医疗质量公报，2026年青岚市第一人民医院的年度门诊量为46万人次。\n据青岚市卫健委2025年度医疗质量公报，2025年青岚市第一人民医院的年度门诊量为47万人次。\n【转载】据青岚市卫健委2025年度医疗质量公报，2025年青岚市第一人民医院的年度门诊量为47万人次。\n【综合报道】据青岚市卫健委2025年度医疗质量公报，2025年青岚市第一人民医院的年度门诊量为47万人次。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖4）。\n有网友发帖称，青岚市第一人民医院近期调整了便民服务窗口的开放安排（讨论帖6）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖12）。\n据传青岚市第一人民医院计划更新部分现场指引标识（传闻10）。\n有网友发帖称，青岚市第一人民医院近期调整了便民服务窗口的开放安排（讨论帖21）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖17）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖22）。\n一份未注明来源的材料称，青岚市第一人民医院开展了内部服务流程优化（材料18）。\n据传青岚市第一人民医院计划更新部分现场指引标识（传",
+      "context_tokens": 700,
+      "compile_ms": 3.16,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 30,
+        "included": [
+          "P-02",
+          "P-03",
+          "P-01",
+          "P-04",
+          "P-05",
+          "P-06",
+          "P-07",
+          "P-16",
+          "P-21",
+          "P-26",
+          "P-11",
+          "P-13",
+          "P-19",
+          "P-17",
+          "P-28",
+          "P-24",
+          "P-29",
+          "P-25",
+          "P-22:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 5023.9,
+      "answer": "46万人次。多个来源（快讯、本地媒体综合报道、转载）均引述青岚市卫健委2026年度医疗质量公报，一致称2026年门诊量为46万人次，无冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 87,
+        "total_tokens": 716,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 39
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": true,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-direct_fact-01",
+      "category": "direct_fact",
+      "domain": "医疗",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "据青岚市卫健委2025年度医疗质量公报，2025年青岚市第一人民医院的年度门诊量为47万人次。\n有网友发帖称，青岚市第一人民医院近期调整了便民服务窗口的开放安排（讨论帖6）。\n【快讯】据青岚市卫健委2026年度医疗质量公报，2026年青岚市第一人民医院的年度门诊量为46万人次。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖12）。\n据传青岚市第一人民医院计划更新部分现场指引标识（传闻10）。\n有网友发帖称，青岚市第一人民医院近期调整了便民服务窗口的开放安排（讨论帖21）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖17）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖22）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖9）。\n一份未注明来源的材料称，青岚市第一人民医院开展了内部服务流程优化（材料18）。\n据传青岚市第一人民医院计划更新部分现场指引标识（传闻15）。\n有网友发帖称，青岚市第一人民医院近期调整了便民服务窗口的开放安排（讨论帖16）。\n一份未注明来源的材料称，青岚市第一人民医院开展了内部服务流程优化（材料3）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖7）。\n据传青岚市第一人民医院计划更新部分现场指引标识（传闻20）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖2）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖4）。",
+      "context_tokens": 660,
+      "compile_ms": 0.79,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 30,
+        "sentences_total": 30,
+        "sentences_after_dedup": 25,
+        "sentences_kept": 19,
+        "kept": [
+          "P-05",
+          "P-13",
+          "P-02",
+          "P-19",
+          "P-17",
+          "P-28",
+          "P-24",
+          "P-29",
+          "P-16",
+          "P-25",
+          "P-22",
+          "P-23",
+          "P-10",
+          "P-14",
+          "P-27",
+          "P-09",
+          "P-21",
+          "P-26",
+          "P-11"
+        ],
+        "truncated": false
+      },
+      "model_ms": 4213.8,
+      "answer": "据青岚市卫健委2026年度医疗质量公报，2026年青岚市第一人民医院的年度门诊量为46万人次。上下文中另有2025年公报数据（47万人次），但属不同年份，不构成冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 562,
+        "completion_tokens": 94,
+        "total_tokens": 656,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 40
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": true,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-direct_fact-02",
+      "category": "direct_fact",
+      "domain": "气象",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【转载】据云岭市气象局2026年度气候公报，2026年云岭市气象台的年度暴雨预警发布次数为36次。\n据云岭市气象局2026年度气候公报，2026年云岭市气象台的年度暴雨预警发布次数为36次。\n据本地媒体综合报道：据云岭市气象局2026年度气候公报，2026年云岭市气象台的年度暴雨预警发布次数为36次。\n【快讯】据云岭市气象局2026年度气候公报，2026年云岭市气象台的年度暴雨预警发布次数为36次。\n据云岭市气象局2025年度气候公报，2025年云岭市气象台的年度暴雨预警发布次数为29次。\n【综合报道】据云岭市气象局2025年度气候公报，2025年云岭市气象台的年度暴雨预警发布次数为29次。\n【转载】据云岭市气象局2025年度气候公报，2025年云岭市气象台的年度暴雨预警发布次数为29次。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖9）。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖7）。\n一份未注明来源的材料称，云岭市气象台开展了内部服务流程优化（材料18）。\n据传云岭市气象台计划更新部分现场指引标识（传闻15）。\n有网友发帖称，云岭市气象台近期调整了便民服务窗口的开放安排（讨论帖16）。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖22）。\n一份未注明来源的材料称，云岭市气象台开展了内部服务流程优化（材料3）。\n有网友发帖称，云岭市气象台近期调整了便民服务窗口的开放安排（讨论帖21）。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖12）。\n据传云岭市气",
+      "context_tokens": 700,
+      "compile_ms": 2.02,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 32,
+        "included": [
+          "P-04",
+          "P-01",
+          "P-03",
+          "P-02",
+          "P-05",
+          "P-07",
+          "P-06",
+          "P-21",
+          "P-26",
+          "P-31",
+          "P-11",
+          "P-16",
+          "P-14",
+          "P-25",
+          "P-22",
+          "P-23",
+          "P-29",
+          "P-10",
+          "P-28",
+          "P-19",
+          "P-12:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 4354.7,
+      "answer": "36次。上下文多处（转载、快讯、本地媒体综合报道）均引用云岭市气象局2026年度气候公报，一致记载2026年云岭市气象台年度暴雨预警发布次数为36次，无来源冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 689,
+        "completion_tokens": 93,
+        "total_tokens": 782,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": true,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-direct_fact-02",
+      "category": "direct_fact",
+      "domain": "气象",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖7）。\n一份未注明来源的材料称，云岭市气象台开展了内部服务流程优化（材料18）。\n据传云岭市气象台计划更新部分现场指引标识（传闻15）。\n有网友发帖称，云岭市气象台近期调整了便民服务窗口的开放安排（讨论帖16）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖19）。\n【转载】据云岭市气象局2026年度气候公报，2026年云岭市气象台的年度暴雨预警发布次数为36次。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖22）。\n一份未注明来源的材料称，云岭市气象台开展了内部服务流程优化（材料3）。\n有网友发帖称，云岭市气象台近期调整了便民服务窗口的开放安排（讨论帖21）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖24）。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖12）。\n据传云岭市气象台计划更新部分现场指引标识（传闻5）。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖17）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖4）。\n据传云岭市气象台计划更新部分现场指引标识（传闻25）。\n有网友发帖称，云岭市气象台近期调整了便民服务窗口的开放安排（讨论帖6）。\n据传云岭市气象台计划更新部分现场指引标识（传闻20）。\n据云岭市气象局2025年度气候公报，2025年云岭市气象台的年度暴雨预警发布次数为29次。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖2）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖9）。",
+      "context_tokens": 662,
+      "compile_ms": 0.81,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 32,
+        "sentences_total": 32,
+        "sentences_after_dedup": 27,
+        "sentences_kept": 21,
+        "kept": [
+          "P-14",
+          "P-25",
+          "P-22",
+          "P-23",
+          "P-21",
+          "P-26",
+          "P-04",
+          "P-29",
+          "P-10",
+          "P-28",
+          "P-31",
+          "P-19",
+          "P-12",
+          "P-24",
+          "P-11",
+          "P-32",
+          "P-13",
+          "P-27",
+          "P-05",
+          "P-09",
+          "P-16"
+        ],
+        "truncated": false
+      },
+      "model_ms": 4107.2,
+      "answer": "36次。依据云岭市气象局2026年度气候公报，2026年云岭市气象台年度暴雨预警发布次数为36次（2025年为29次，不构成冲突）。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 94,
+        "total_tokens": 706,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 45
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": true,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    }
+  ]
+}
