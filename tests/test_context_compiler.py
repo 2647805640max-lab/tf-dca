@@ -1353,6 +1353,8 @@ def test_assessment_fallback():
         ev_prop("P3", body("P3", "未核验支持"), 5,
                 [ev(trusted=False, verification="unverified")]),
         ev_prop("P4", body("P4", "可信已核验但过期"), 5, [ev()], time_scope=old),
+        ev_prop("P6", body("P6", "可信已核验的未来计划"), 5, [ev()],
+                time_scope={"from": "2030-01-01", "to": "2030-12-31"}),
         ev_prop("P5", body("P5", "支持与反对同时存在"), 5,
                 [ev("e1"), ev("e2", stance="opposes")]),
         ev_prop("PA", body("PA", "实体X指标 10 已核验"), 10, [ev()], subject="实体X",
@@ -1368,7 +1370,7 @@ def test_assessment_fallback():
     r = cc.compile_context(mk_task(question="实体指标"), props, budget_tokens=100000)
     text = r["text"]
     exp = {
-        "core": {"P2"},
+        "core": {"P2", "P6"},
         "support": {"P1", "P3", "P4"},
         "conflict": {"P5", "PA", "PB", "PC", "PD"},
         "unknown": {"P0"},
@@ -1388,7 +1390,9 @@ def test_assessment_fallback():
           and line_of(text, "P0").startswith("- [未知-U_NOREF] "),
           [line_of(text, x)[:16] for x in ("P2", "P1", "P4", "P5", "P0")])
     check("L3 自授信/未核验支持不得进 core；已核验冲突双方也不得进 core",
-          r["regions"]["core"] == ["P2"], r["regions"]["core"])
+          set(r["regions"]["core"]) == {"P2", "P6"}, r["regions"]["core"])
+    check("L3a 未来计划虽经核验，但不得用普通 [T] 标签表达",
+          line_of(text, "P6").startswith("- [T-未来] "), line_of(text, "P6")[:30])
     check("L4 兜底路径也不修改入参", json.dumps(frozen, ensure_ascii=False, sort_keys=True)
           == json.dumps(props, ensure_ascii=False, sort_keys=True))
 
