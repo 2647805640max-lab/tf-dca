@@ -1,0 +1,100 @@
+{
+ "generated_at": "2026-12-30T21:59:50+08:00",
+ "task": "Hermes 评审第 1 条：真值门判别力",
+ "gate_code": {
+  "reuse": "tf_dca_core（truth_check.py / truth_gate.py）；2026-12-30 抽 core 后不再走 regress 镜像",
+  "truth_check_sha256": "9afadce3dafbfd3784db0e0aa09a974c05f4d7cd5f268f35f9a6e1a6ee28d554",
+  "truth_gate_sha256": "da850a284b29ee7dfbd7a6d0442f171b4a6854f122d12d6877f8c3d436a95536"
+ },
+ "rules_snapshot": {
+  "path": "tf_dca/gate/rules_snapshot.json",
+  "sha256": "213b6c1074c6ab4d5decaa9f838022e8d10f4d149958806d3fc6cdada534cf25",
+  "provenance": "read_rules 重建（真实文件在敏感目录 .dsh，沙箱不可读）"
+ },
+ "samples": {
+  "file": "tf_dca/gate/samples.jsonl",
+  "n_claims": 75,
+  "n_pos_cases": 35,
+  "n_neg_cases": 30
+ },
+ "confusion_matrix_gt_x_status": {
+  "pos": {
+   "T": 35
+  },
+  "neg_wrongnum": {
+   "X": 10
+  },
+  "neg_stale": {
+   "X": 1,
+   "F": 9
+  },
+  "neg_conflict": {
+   "T": 10,
+   "X": 10
+  }
+ },
+ "claim_level_metrics": {
+  "t_rate": 0.6,
+  "sx_rate": 0.28,
+  "f_rate": 0.12,
+  "u_rate": 0.0,
+  "counts": {
+   "T": 45,
+   "X": 21,
+   "F": 9
+  }
+ },
+ "case_level_metrics": {
+  "pos_T_rate": 1.0,
+  "neg_wrongnum_X": "10/10",
+  "neg_stale_FX": "10/10",
+  "neg_conflict_detected": "10/10",
+  "neg_recall": 1.0,
+  "cross_conflicts": 10
+ },
+ "expect_mismatches": [],
+ "candidate_level": {
+  "demos": [
+   {
+    "id": "cand_live_pattern",
+    "status": "U_UNCOVERED",
+    "why": "叙事类弱命题化：来源可追溯即接入摘要/指针，不做 T/F 二值判定"
+   },
+   {
+    "id": "cand_noref",
+    "status": "U_NOREF",
+    "why": "没有 pointer/source.uri，无法溯源（降权到目录/指针）"
+   },
+   {
+    "id": "cand_stale_source",
+    "status": "U_STALE",
+    "why": "源已 943 天未更新（> 365）→ 标日期降权"
+   },
+   {
+    "id": "cand_bound_X",
+    "status": "X",
+    "why": "候选自带（绑定断言后）"
+   },
+   {
+    "id": "cand_missing_file",
+    "status": "U_NOREF",
+    "why": "指针文件不存在：<TF_DCA>/不存在的文件.md"
+   }
+  ],
+  "gate_expr_demo": {
+   "tried": true,
+   "status": "U_NOREF",
+   "why": "无指称/无槽位 → 该命题不成像（无意义），不能当依据"
+  },
+  "finding": "线上 gate_shadow 全 U 的根因：召回候选都是『新鲜+指针存在+叙事类』，按 truth_gate.py:275-278 弱命题化设计只能得 U_UNCOVERED；值层门本身有判别力（见 claim_level_metrics）。修复方向=召回条目绑定断言/gate_expr，而非改门。"
+ },
+ "acceptance": {
+  "neg_recall": 1.0,
+  "neg_recall_ge_0.9": true,
+  "pos_T_rate": 1.0,
+  "pos_T_gt_0": true,
+  "u_rate_all_claims": 0.0,
+  "u_rate_lt_0.9": true,
+  "verdict": "PASS"
+ }
+}

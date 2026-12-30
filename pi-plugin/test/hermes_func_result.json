@@ -1,0 +1,107 @@
+{
+ "ts": "2026-12-23T20:43:50",
+ "passed": 20,
+ "total": 20,
+ "results": [
+  {
+   "name": "F1 initialize",
+   "pass": true,
+   "obs": "{\"name\": \"tf-dca\", \"version\": \"0.1.0\", \"title\": \"TF-DCA 可插拔插件\"}"
+  },
+  {
+   "name": "F2 tools/list = 2 tools",
+   "pass": true,
+   "obs": "[\"tf_context\", \"tf_truth_check\"]"
+  },
+  {
+   "name": "F2b schema 有 params",
+   "pass": true,
+   "obs": "[[\"task\"], [\"claim\"]]"
+  },
+  {
+   "name": "F3 tf_context 有 facts",
+   "pass": true,
+   "obs": "{\"n_facts\": 1, \"facts\": [{\"id\": \"rules:maxPositionPct\", \"claim\": \"风险仓硬顶 = 15\", \"status\": \"T\", \"source\": \"tf_dca/gate/rules_snapshot.json\", \"as_of\": \"2026-11-09\", \"age_days\": 44, \"real_mtime\": \"2026-11-09 10:24:56（read_rules 输出 rules_mtime）\"}]}"
+  },
+  {
+   "name": "F3b fact 带 trier/source/as_of",
+   "pass": true,
+   "obs": "[{\"id\": \"rules:maxPositionPct\", \"claim\": \"风险仓硬顶 = 15\", \"status\": \"T\", \"source\": \"tf_dca/gate/rules_snapshot.json\", \"as_of\": \"2026-11-09\", \"age_days\": 44, \"real_mtime\": \"2026-11-09 10:24:56（read_rules 输出 rules_mtime）\"}]"
+  },
+  {
+   "name": "F3c conflicts 两边都有 (recorded+current)",
+   "pass": true,
+   "obs": "[{\"subject\": \"风险仓硬顶（文件锚）\", \"recorded\": {\"value\": \"风险仓硬顶 15%\", \"source\": \"<TF_DCA>/assertions/fixtures/f1.md\", \"as_of\": \"2026-12-23\", \"note\": \"断言锚定时的基线值\"}, \"current\": {\"line\": \"风险仓硬顶 20%\", \"source\": \"<TF_DCA>/assertions/fixtures/f1.md\", \"note\": \"源文件当前值（已漂移）\"}, \"rules_side\": {\"key\": \"maxPositionPct\", \"label\": \"风险仓硬顶\", \"value\": 15, \"status\": \"T\", \"source\": \"tf_dca/gate/rules_snapshot.json\", \"as_of\": \"2026-11-09\"}, \"verdict\": \"X——两边都报，需裁决；不得静默取一\"}]"
+  },
+  {
+   "name": "F4 无据 → facts=0 且 U 在 reference",
+   "pass": true,
+   "obs": "{\"facts\": 0, \"reference\": 0}"
+  },
+  {
+   "name": "F5 rules_snapshot keys",
+   "pass": true,
+   "obs": "2"
+  },
+  {
+   "name": "F6 truth_check 正值非负",
+   "pass": true,
+   "obs": "{\"pos\": \"T\"}"
+  },
+  {
+   "name": "F6b truth_check 错值被否",
+   "pass": true,
+   "obs": "{\"pos\": \"T\", \"neg\": \"F\"}"
+  },
+  {
+   "name": "F7 未知方法 → 有响应或错误",
+   "pass": true,
+   "obs": "{'jsonrpc': '2.0', 'id': 7, 'error': {'code': -32601, 'message': 'method not found: no/such/method'}}"
+  },
+  {
+   "name": "F7b 缺参不崩",
+   "pass": true,
+   "obs": "{'jsonrpc': '2.0', 'id': 8, 'result': {'content': [{'type': 'text', 'text': '{\"version\": \"0.1.0\", \"t"
+  },
+  {
+   "name": "F7c task=null 不崩",
+   "pass": true,
+   "obs": "{'jsonrpc': '2.0', 'id': 9, 'result': {'content': [{'type': 'text', 'text': '{\"version\": \"0.1.0\", \"t"
+  },
+  {
+   "name": "F7d 未知工具 → 有响应",
+   "pass": true,
+   "obs": "{'jsonrpc': '2.0', 'id': 10, 'error': {'code': -32602, 'message': 'unknown tool: no_such_tool'}}"
+  },
+  {
+   "name": "F7e 垃圾输入后仍活着",
+   "pass": true,
+   "obs": "ping ok"
+  },
+  {
+   "name": "F8 延迟 <3s",
+   "pass": true,
+   "obs": "d1=0.001s d2=0.000s"
+  },
+  {
+   "name": "F9 并发 6 请求全有 id 响应",
+   "pass": true,
+   "obs": "[14, 15, 16, 17, 18, 19]"
+  },
+  {
+   "name": "F10 无数据 init ok",
+   "pass": true,
+   "obs": "{'jsonrpc': '2.0', 'id': 1, 'result': {'protocolVersion': '2024-11-05', 'capabil"
+  },
+  {
+   "name": "F10b 无数据 tf_context 不崩(fail-open)",
+   "pass": true,
+   "obs": "{\"version\": \"0.1.0\", \"ts\": \"2026-12-23T20:43:50\", \"task\": \"\\u98ce\\u9669\\u4ed3\\u786c\\u9876\\u662f\\u591a\\u5c11\", \"facts\": [], \"conflicts\": [], "
+  },
+  {
+   "name": "F10c 无数据 ping 仍活",
+   "pass": true,
+   "obs": "ok"
+  }
+ ]
+}

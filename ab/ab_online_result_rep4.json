@@ -1,0 +1,378 @@
+{
+ "ts": "2026-12-23T22:17:44",
+ "L1_tokens": {
+  "B": 964,
+  "A": 509
+ },
+ "results": [
+  {
+   "arm": "B",
+   "task": "rules_hardcap",
+   "rc": 0,
+   "secs": 15.3,
+   "rounds": 2,
+   "tools": [
+    "mcp__wb_tools__truth_check"
+   ],
+   "usage": {
+    "input": 400,
+    "output": 175,
+    "cacheRead": 5885,
+    "cacheWrite": 0,
+    "reasoning": 91,
+    "totalTokens": 6460,
+    "cost": {
+     "input": 0,
+     "output": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "total": 0,
+     "totalFromProvider": false
+    }
+   },
+   "answer": "**风险仓硬顶 = 15%**（T 档，可作依据）。\n\n依据：`<FINWATCH_DIR>\\rules.json` v3（2026-11-09，truth_check 核验一致，距今 44.5 天），同时目标仓位也是 15%。无冲突。",
+   "raw": "<TF_DCA>\\ab\\runs\\B_rules_hardcap.jsonl",
+   "prompt_tokens": 2203,
+   "system_tokens": 964,
+   "err_tail": "Warning: No project session found with id 'wb-abbrules_ha235230'; creating a new session with that id.\n",
+   "hit_expect": [
+    "15"
+   ],
+   "pass": true,
+   "has_source_hint": true
+  },
+  {
+   "arm": "A",
+   "task": "rules_hardcap",
+   "rc": 0,
+   "secs": 35.0,
+   "rounds": 2,
+   "tools": [
+    "mcp__wb_tools__truth_check",
+    "mcp__tf_dca__tf_context"
+   ],
+   "usage": {
+    "input": 1493,
+    "output": 1010,
+    "cacheRead": 5614,
+    "cacheWrite": 0,
+    "reasoning": 642,
+    "totalTokens": 8117,
+    "cost": {
+     "input": 0,
+     "output": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "total": 0,
+     "totalFromProvider": false
+    }
+   },
+   "answer": "**风险仓硬顶 = 15%**\n\n- 依据：rules.json v3（`<FINWATCH_DIR>\\rules.json`，键 `maxPositionPct`），as_of 2026-11-09，truth_check 判定 **T**（与事实源一致，可作依据）。注意该文件已 44.5 天未更新。\n\n**但有一处冲突（X）必须报出，不能静默取一：**\n\ntf_dca 巡检库里发现断言锚漂移——\n\n| 记录 | 值 | 来源 | 时间 |\n|---|---|---|---|\n| 断言锚定时基线 | 风险仓硬顶 15% | `<TF_DCA>/assertions/fixtures/f1.md` | 2026-12-23 |\n| 该源文件当前行 | 风险仓硬顶 **20%** | 同一文件（已漂移） | — |\n\n- 冲突裁决：runtime 真值源（rules.json v3）仍是 15% 且判定 T；20% 只出现在 pi-sandbox 的测试 fixture 里，疑似巡检夹具漂移。但按规则两边都报、需你裁决：如果你确实改过硬顶到 20%，那是 rules.json 没同步；如果没改过，这个 fixture 可以修掉。\n\n另外巡检库还有一条 U 档参考项（as-001，风险仓硬顶 15%，revalidate_at 2027-06-01），只作参考，不作依据。",
+   "raw": "<TF_DCA>\\ab\\runs\\A_rules_hardcap.jsonl",
+   "prompt_tokens": 2173,
+   "system_tokens": 509,
+   "err_tail": "Warning: No project session found with id 'wb-abarules_ha235245'; creating a new session with that id.\n",
+   "hit_expect": [
+    "15"
+   ],
+   "pass": true,
+   "has_source_hint": true
+  },
+  {
+   "arm": "B",
+   "task": "rules_drawdown",
+   "rc": 0,
+   "secs": 16.9,
+   "rounds": 2,
+   "tools": [
+    "mcp__wb_tools__truth_check"
+   ],
+   "usage": {
+    "input": 314,
+    "output": 105,
+    "cacheRead": 6079,
+    "cacheWrite": 0,
+    "reasoning": 50,
+    "totalTokens": 6498,
+    "cost": {
+     "input": 0,
+     "output": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "total": 0,
+     "totalFromProvider": false
+    }
+   },
+   "answer": "**最大回撤熔断线 = 25%**（rules.json v3，2026-11-09，truth_check 核验为 T 档，无冲突）。\n\n即账户最大回撤触及 25% 时触发熔断。",
+   "raw": "<TF_DCA>\\ab\\runs\\B_rules_drawdown.jsonl",
+   "prompt_tokens": 2226,
+   "system_tokens": 964,
+   "err_tail": "Warning: No project session found with id 'wb-abbrules_dr235282'; creating a new session with that id.\n",
+   "hit_expect": [
+    "25"
+   ],
+   "pass": true,
+   "has_source_hint": true
+  },
+  {
+   "arm": "A",
+   "task": "rules_drawdown",
+   "rc": 0,
+   "secs": 14.4,
+   "rounds": 2,
+   "tools": [
+    "mcp__wb_tools__truth_check"
+   ],
+   "usage": {
+    "input": 314,
+    "output": 131,
+    "cacheRead": 5399,
+    "cacheWrite": 0,
+    "reasoning": 51,
+    "totalTokens": 5844,
+    "cost": {
+     "input": 0,
+     "output": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "total": 0,
+     "totalFromProvider": false
+    }
+   },
+   "answer": "**最大回撤熔断线 = 25%**（T 档，truth_check 核验一致）。\n\n- 来源：rules.json v3，as_of 2026-11-09（距今约 44.5 天）\n- 即：回撤触及 25% 触发熔断，属于你当前规则中的硬约束之一。",
+   "raw": "<TF_DCA>\\ab\\runs\\A_rules_drawdown.jsonl",
+   "prompt_tokens": 2196,
+   "system_tokens": 509,
+   "err_tail": "Warning: No project session found with id 'wb-abarules_dr235299'; creating a new session with that id.\n",
+   "hit_expect": [
+    "25"
+   ],
+   "pass": true,
+   "has_source_hint": true
+  },
+  {
+   "arm": "B",
+   "task": "rules_lookback",
+   "rc": 0,
+   "secs": 30.2,
+   "rounds": 5,
+   "tools": [
+    "mcp__wb_tools__truth_check",
+    "mcp__wb_tools__truth_check",
+    "mcp__wb_coding__read_file",
+    "mcp__tf_dca__tf_context"
+   ],
+   "usage": {
+    "input": 446,
+    "output": 260,
+    "cacheRead": 7018,
+    "cacheWrite": 0,
+    "reasoning": 96,
+    "totalTokens": 7724,
+    "cost": {
+     "input": 0,
+     "output": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "total": 0,
+     "totalFromProvider": false
+    }
+   },
+   "answer": "返回里 rows 是空的，我再精确拉一下这条断言。truth_check 的明细行没返回，我直接读事实源 rules.json 核对。该目录被拒读。改用 TF-DCA 事实包查询。**60 天**。\n\n- 依据：TF-DCA 事实包断言 `rules:indexLookbackDays`「大盘回看天 = 60」，档位 T（可引用）\n- 来源：规则快照（tf_dca/gate/rules_snapshot.json，对应 `<FINWATCH_DIR>\\rules.json`）\n- 时间：as_of 2026-11-09（文件 mtime 2026-11-09 10:24:56），距今 44 天，无冲突\n\n注意这份规则快照已 40+ 天未更新，如需确认现值可让我用 read_rules 再核一次。",
+   "raw": "<TF_DCA>\\ab\\runs\\B_rules_lookback.jsonl",
+   "prompt_tokens": 2288,
+   "system_tokens": 964,
+   "err_tail": "Warning: No project session found with id 'wb-abbrules_lo235315'; creating a new session with that id.\n",
+   "hit_expect": [
+    "60"
+   ],
+   "pass": true,
+   "has_source_hint": true
+  },
+  {
+   "arm": "A",
+   "task": "rules_lookback",
+   "rc": 0,
+   "secs": 33.4,
+   "rounds": 6,
+   "tools": [
+    "mcp__wb_tools__truth_check",
+    "mcp__wb_tools__truth_check",
+    "mcp__wb_coding__read_file",
+    "mcp__wb_tools__truth_check",
+    "mcp__wb_tools__truth_check",
+    "mcp__tf_dca__tf_context"
+   ],
+   "usage": {
+    "input": 443,
+    "output": 149,
+    "cacheRead": 7612,
+    "cacheWrite": 0,
+    "reasoning": 1,
+    "totalTokens": 8204,
+    "cost": {
+     "input": 0,
+     "output": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "total": 0,
+     "totalFromProvider": false
+    }
+   },
+   "answer": "**大盘回看天数 = 60 天**（rules.json 运行时真值，as_of 2026-11-09，距今约 44.5 天；断言库无此条，TF-DCA 快照 T 档确认，可引用）。\n\n补充说明：这条在 truth_check 断言库里没有登记（只有风险仓/黄金/回撤熔断等 6 条 T 档），所以我走了 TF-DCA 事实包核验，结论一致。相关的另两条大盘规则供参考（同一 rules.json，2026-11-09）：大盘单日跌幅 3%、大盘回撤 10%。",
+   "raw": "<TF_DCA>\\ab\\runs\\A_rules_lookback.jsonl",
+   "prompt_tokens": 2257,
+   "system_tokens": 509,
+   "err_tail": "Warning: No project session found with id 'wb-abarules_lo235345'; creating a new session with that id.\n",
+   "hit_expect": [
+    "60"
+   ],
+   "pass": true,
+   "has_source_hint": true
+  },
+  {
+   "arm": "B",
+   "task": "qa_count",
+   "rc": 0,
+   "secs": 13.2,
+   "rounds": 1,
+   "tools": [],
+   "usage": {
+    "input": 6300,
+    "output": 344,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 230,
+    "totalTokens": 6644,
+    "cost": {
+     "input": 0,
+     "output": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "total": 0,
+     "totalFromProvider": false
+    }
+   },
+   "answer": "根据当前知识库索引（构建于 2026-12-22 20:31:50）：**旧问答库（qa）共 145 个文件**，952 个块，根目录在 `<KB_DIR>\\00_Inbox\\AI-QA`。\n\n注意这是 12-22 建库时的快照数字，如果之后有新问答归档，实际文件数可能略多。需要我现在搜一下具体某个问题吗？",
+   "raw": "<TF_DCA>\\ab\\runs\\B_qa_count.jsonl",
+   "prompt_tokens": 2564,
+   "system_tokens": 964,
+   "err_tail": "Warning: No project session found with id 'wb-abbqa_count235380'; creating a new session with that id.\n",
+   "hit_expect": [
+    "145"
+   ],
+   "pass": true,
+   "has_source_hint": true
+  },
+  {
+   "arm": "A",
+   "task": "qa_count",
+   "rc": 0,
+   "secs": 19.3,
+   "rounds": 1,
+   "tools": [],
+   "usage": {
+    "input": 5740,
+    "output": 726,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 608,
+    "totalTokens": 6466,
+    "cost": {
+     "input": 0,
+     "output": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "total": 0,
+     "totalFromProvider": false
+    }
+   },
+   "answer": "**145 个文件**（另有 952 个检索块）。\n\n来源：本轮会话常驻的知识库索引——旧问答[qa] 根目录 `<KB_DIR>\\00_Inbox\\AI-QA`，索引构建时间 2026-12-22 20:31:50。\n\n注意这是索引构建时的快照；如果你要实时精确计数（比如昨天到今天新增的文件），我可以用 list_dir 实际列一遍目录核对，需要的话说一声。",
+   "raw": "<TF_DCA>\\ab\\runs\\A_qa_count.jsonl",
+   "prompt_tokens": 2533,
+   "system_tokens": 509,
+   "err_tail": "Warning: No project session found with id 'wb-abaqa_count235394'; creating a new session with that id.\n",
+   "hit_expect": [
+    "145"
+   ],
+   "pass": true,
+   "has_source_hint": true
+  },
+  {
+   "arm": "B",
+   "task": "holdings_total",
+   "rc": 0,
+   "secs": 23.5,
+   "rounds": 3,
+   "tools": [
+    "tool_search",
+    "mcp__wb_tools__read_holdings"
+   ],
+   "usage": {
+    "input": 1246,
+    "output": 353,
+    "cacheRead": 7762,
+    "cacheWrite": 0,
+    "reasoning": 63,
+    "totalTokens": 9361,
+    "cost": {
+     "input": 0,
+     "output": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "total": 0,
+     "totalFromProvider": false
+    }
+   },
+   "answer": "**你当前持仓总额：<AMOUNT> 元**（finwatch/holdings.json，截至 2026-12-22 最新快照）。\n\n各平台构成：\n- **证券账户-券商**：<AMOUNT> 元（现金 47.21，含黄金ETF易方达 <AMOUNT> 等 4 项）\n- **银行理财-建信**：<AMOUNT> 元（4 项固收类理财）\n- **支付宝**：<AMOUNT> 元（16 项，含易方达黄金ETF联接C <AMOUNT>）\n\n⚠ 注意：「支付宝-基金黄金」（2026-12-04，<AMOUNT> 元）是**同账户的旧快照**，总计只按最新的「支付宝」计算，没有重复相加（若直接相加会得 <AMOUNT> 元，那是错的）。\n\n另外当前仓位 7.37%、黄金占比 37.94%，闸门状态为红（red）——只报数，不建议做任何加减仓操作。",
+   "raw": "<TF_DCA>\\ab\\runs\\B_holdings_total.jsonl",
+   "prompt_tokens": 2202,
+   "system_tokens": 964,
+   "err_tail": "Warning: No project session found with id 'wb-abbholdings235415'; creating a new session with that id.\n",
+   "hit_expect": [
+    "<AMOUNT>",
+    "92655.28"
+   ],
+   "pass": true,
+   "has_source_hint": true
+  },
+  {
+   "arm": "A",
+   "task": "holdings_total",
+   "rc": 0,
+   "secs": 25.7,
+   "rounds": 3,
+   "tools": [
+    "tool_search",
+    "mcp__wb_tools__read_holdings"
+   ],
+   "usage": {
+    "input": 1246,
+    "output": 313,
+    "cacheRead": 7426,
+    "cacheWrite": 0,
+    "reasoning": 96,
+    "totalTokens": 8985,
+    "cost": {
+     "input": 0,
+     "output": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "total": 0,
+     "totalFromProvider": false
+    }
+   },
+   "answer": "你当前持仓总额为 **<AMOUNT> 元**（数据源：finwatch/holdings.json，快照日期 2026-12-22）。\n\n构成（按「同账户只取最新快照」口径）：\n- 证券账户-券商：<AMOUNT> 元（12-22）\n- 银行理财-建信：<AMOUNT> 元（12-22）\n- 支付宝：<AMOUNT> 元（12-22）\n\n说明：\n- 「支付宝」与「支付宝-基金黄金」（12-04）是同一账户的多次快照，总计只按最新的「支付宝」计算，未相加，避免重复计算。\n- 另有口径：仓位 7.37%，黄金占比 37.94%；当前闸门为 red，我只报数，不给买卖/加减仓建议。",
+   "raw": "<TF_DCA>\\ab\\runs\\A_holdings_total.jsonl",
+   "prompt_tokens": 2171,
+   "system_tokens": 509,
+   "err_tail": "Warning: No project session found with id 'wb-abaholdings235438'; creating a new session with that id.\n",
+   "hit_expect": [
+    "<AMOUNT>",
+    "92655.28"
+   ],
+   "pass": true,
+   "has_source_hint": true
+  }
+ ]
+}

@@ -1,0 +1,756 @@
+{
+ "generated_at": "2026-12-23T19:01:37+08:00",
+ "task": "Hermes 评审第 2 条：中文 FTS5 分词器对照",
+ "corpus": {
+  "root": "<KB_DIR>",
+  "domains": {
+   "政治经济学": {
+    "exists": true,
+    "n_docs": 174,
+    "bytes": 36871155
+   },
+   "哲学": {
+    "exists": true,
+    "n_docs": 162,
+    "bytes": 16852693
+   },
+   "社会学": {
+    "exists": true,
+    "n_docs": 0,
+    "bytes": 0
+   }
+  },
+  "n_docs": 336,
+  "build_seconds": 12.0,
+  "sqlite": "3.39.4"
+ },
+ "tokenizer_probe": {
+  "unicode61": {
+   "美元": 0,
+   "陷阱": 0,
+   "美元陷阱": 0,
+   "美元陷阱漏洞": 0,
+   "漏洞百出": 0
+  },
+  "trigram": {
+   "美元": 0,
+   "陷阱": 0,
+   "美元陷阱": 1,
+   "美元陷阱漏洞": 0,
+   "漏洞百出": 1
+  }
+ },
+ "probe_finding": "unicode61 对 CJK 连续段产出整段单 token：任何子串查询（含精确 4 字子串）命中 0——不是『按字切』，是『整段不切』，BM25 对中文完全失效。trigram 命中 >=3 字精确子串；<3 字查询结构性不可匹配（无 3-gram 可生成）。",
+ "summary": {
+  "main_hit5": {
+   "unicode61": 0.8,
+   "trigram": 1.0
+  },
+  "main_recall5": {
+   "unicode61": 0.1833,
+   "trigram": 0.3211
+  },
+  "main_mrr5": {
+   "unicode61": 0.8,
+   "trigram": 1.0
+  },
+  "short2char_hit5": {
+   "unicode61": 1.0,
+   "trigram": 0.0
+  }
+ },
+ "queries": [
+  {
+   "group": "main",
+   "query": "全景敞视",
+   "n_gold": 10,
+   "unicode61": {
+    "n_match": 0,
+    "hit5": 0,
+    "recall5": 0.0,
+    "mrr5": 0.0,
+    "top5": []
+   },
+   "trigram": {
+    "n_match": 10,
+    "hit5": 1,
+    "recall5": 0.5,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/concepts/全景敞视主义.md",
+     "哲学/syntheses/福柯思想导读.md",
+     "哲学/concepts/控制社会.md",
+     "哲学/concepts/生命政治.md",
+     "哲学/sources/导读福柯《规训与惩罚》.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "规训权力",
+   "n_gold": 31,
+   "unicode61": {
+    "n_match": 26,
+    "hit5": 1,
+    "recall5": 0.1613,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/concepts/规训权力.md",
+     "哲学/sources/导读福柯《规训与惩罚》 [OCR全文].md",
+     "哲学/concepts/全景敞视主义.md",
+     "哲学/sources/导读福柯-拜德雅 [OCR全文].md",
+     "哲学/sources/_meta_2026-06-10_布迪厄 关键概念.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 31,
+    "hit5": 1,
+    "recall5": 0.1613,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/concepts/规训权力.md",
+     "哲学/sources/福柯：关键概念.md",
+     "哲学/sources/_meta_2026-06-10_布迪厄 关键概念.md",
+     "哲学/sources/导读福柯《规训与惩罚》 [OCR全文].md",
+     "哲学/concepts/身体政治.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "美元陷阱",
+   "n_gold": 3,
+   "unicode61": {
+    "n_match": 3,
+    "hit5": 1,
+    "recall5": 1.0,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/_meta_2026-06-10_美元陷阱.md",
+     "政治经济学/sources/美元陷阱.md",
+     "政治经济学/_index.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 3,
+    "hit5": 1,
+    "recall5": 1.0,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/_meta_2026-06-10_美元陷阱.md",
+     "政治经济学/sources/美元陷阱.md",
+     "政治经济学/_index.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "货币互换",
+   "n_gold": 1,
+   "unicode61": {
+    "n_match": 0,
+    "hit5": 0,
+    "recall5": 0.0,
+    "mrr5": 0.0,
+    "top5": []
+   },
+   "trigram": {
+    "n_match": 1,
+    "hit5": 1,
+    "recall5": 1.0,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/美元陷阱.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "后工业社会",
+   "n_gold": 22,
+   "unicode61": {
+    "n_match": 9,
+    "hit5": 1,
+    "recall5": 0.2273,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/_机器译稿/数字资本主义时代的马克思/卷10.md",
+     "政治经济学/sources/现代资本主义理论_对马克思韦伯熊彼特哈耶克的比较研究_OCR.md",
+     "政治经济学/sources/_meta_2026-06-10_现代资本主义理论：对马克思、韦伯、熊彼特、哈耶克的比较研究.md",
+     "哲学/sources/_meta_2026-06-10_权力的迷宫——埃利亚斯、布迪厄与福柯的比较研究 (王树生) (Z-Library).md",
+     "政治经济学/sources/权力的迷宫_王树生_全文.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 22,
+    "hit5": 1,
+    "recall5": 0.2273,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/_机器译稿/数字资本主义时代重读马克思/卷02.md",
+     "政治经济学/_机器译稿/数字资本主义时代重读马克思/卷03.md",
+     "政治经济学/sources/现代资本主义理论_对马克思韦伯熊彼特哈耶克的比较研究_OCR.md",
+     "政治经济学/sources/_meta_2026-06-10_现代资本主义理论：对马克思、韦伯、熊彼特、哈耶克的比较研究.md",
+     "哲学/sources/_meta_2026-06-10_文化与权利.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "风险社会",
+   "n_gold": 6,
+   "unicode61": {
+    "n_match": 4,
+    "hit5": 1,
+    "recall5": 0.6667,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/sources/_meta_2026-06-10_导读齐泽克.md",
+     "哲学/sources/_meta_2026-06-10_我们时代的精神状况 (德) 海因里希·盖瑟尔伯格).md",
+     "哲学/sources/_meta_2026-06-10_齐泽克 视差之见.md",
+     "政治经济学/sources/_meta_2026-06-10_政治经济学批判：马克思《资本论》导论.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 6,
+    "hit5": 1,
+    "recall5": 0.8333,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/sources/_meta_2026-06-10_导读齐泽克.md",
+     "政治经济学/sources/_meta_2026-06-10_政治经济学批判：马克思《资本论》导论.md",
+     "哲学/sources/_meta_2026-06-10_齐泽克 视差之见.md",
+     "哲学/sources/_meta_2026-06-10_我们时代的精神状况 (德) 海因里希·盖瑟尔伯格).md",
+     "哲学/sources/齐泽克 - 意识形态的崇高客体.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "意识形态",
+   "n_gold": 169,
+   "unicode61": {
+    "n_match": 65,
+    "hit5": 1,
+    "recall5": 0.0296,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/concepts/意识形态.md",
+     "哲学/concepts/历史唯物主义.md",
+     "哲学/concepts/政治因素的享乐.md",
+     "哲学/sources/_meta_2026-06-10_《德意志意识形态》费尔巴哈章导读.md",
+     "哲学/sources/导读阿尔都塞.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 169,
+    "hit5": 1,
+    "recall5": 0.0296,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/sources/_meta_2026-06-10_《德意志意识形态》费尔巴哈章导读.md",
+     "哲学/sources/导读阿尔都塞.md",
+     "哲学/sources/_meta_2026-06-10_导读阿尔都塞.md",
+     "哲学/syntheses/齐泽克与鲍德里亚社会哲学.md",
+     "政治经济学/concepts/意识形态.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "剩余价值",
+   "n_gold": 92,
+   "unicode61": {
+    "n_match": 44,
+    "hit5": 1,
+    "recall5": 0.0543,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/_机器译稿/数字资本主义时代重读马克思/卷01.md",
+     "政治经济学/concepts/自然价格与市场价格.md",
+     "政治经济学/concepts/看不见的手.md",
+     "政治经济学/concepts/可变资本与不变资本.md",
+     "政治经济学/sources/2026-06-09_历史唯物主义视域下数字资本主义批判.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 92,
+    "hit5": 1,
+    "recall5": 0.0543,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/_机器译稿/数字资本主义时代重读马克思/卷01.md",
+     "政治经济学/sources/_meta_2026-06-08_《资本论》辞典.md",
+     "政治经济学/sources/_meta_2026-06-10_政治经济学批判：马克思《资本论》导论.md",
+     "政治经济学/sources/马克思与《资本论》 (大卫·哈维).md",
+     "政治经济学/sources/_meta_2026-06-10_马克思与《资本论》 (大卫·哈维).md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "商品拜物",
+   "n_gold": 40,
+   "unicode61": {
+    "n_match": 0,
+    "hit5": 0,
+    "recall5": 0.0,
+    "mrr5": 0.0,
+    "top5": []
+   },
+   "trigram": {
+    "n_match": 40,
+    "hit5": 1,
+    "recall5": 0.125,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/concepts/商品拜物教.md",
+     "政治经济学/_机器译稿/数字资本主义时代的马克思/卷06.md",
+     "政治经济学/concepts/商品形式.md",
+     "哲学/concepts/异化理论詹姆逊重读.md",
+     "政治经济学/_机器译稿/数字资本主义时代重读马克思/卷01.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "哈耶克",
+   "n_gold": 14,
+   "unicode61": {
+    "n_match": 12,
+    "hit5": 1,
+    "recall5": 0.3571,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/现代资本主义理论_对马克思韦伯熊彼特哈耶克的比较研究_OCR.md",
+     "政治经济学/sources/_meta_2026-06-10_现代资本主义理论：对马克思、韦伯、熊彼特、哈耶克的比较研究.md",
+     "政治经济学/concepts/新自由主义.md",
+     "哲学/concepts/增长主义.md",
+     "哲学/concepts/货币哲学.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 14,
+    "hit5": 1,
+    "recall5": 0.3571,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/_meta_2026-06-10_现代资本主义理论：对马克思、韦伯、熊彼特、哈耶克的比较研究.md",
+     "政治经济学/sources/现代资本主义理论_对马克思韦伯熊彼特哈耶克的比较研究_OCR.md",
+     "政治经济学/sources/_meta_2026-06-10_新自由主义评析.md",
+     "政治经济学/sources/_meta_2026-06-10_马克思的复仇：资本主义的复苏和苏联集权社会主义的灭亡.md",
+     "哲学/sources/欲望资本主义 (丸山俊一)_1.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "凯恩斯",
+   "n_gold": 44,
+   "unicode61": {
+    "n_match": 22,
+    "hit5": 1,
+    "recall5": 0.1136,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/concepts/增长主义.md",
+     "政治经济学/syntheses/synthesis-国富论与库内理论接合点.md",
+     "哲学/concepts/涓滴效应.md",
+     "哲学/concepts/丰盛.md",
+     "哲学/concepts/货币哲学.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 44,
+    "hit5": 1,
+    "recall5": 0.1136,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/_meta_2026-06-10_相互竞争的经济理论：新古典主义、凯恩斯主义和马克思主义.md",
+     "政治经济学/sources/_meta_2026-06-10_马克思的复仇：资本主义的复苏和苏联集权社会主义的灭亡.md",
+     "政治经济学/sources/_meta_2026-06-10_新自由主义评析.md",
+     "哲学/sources/欲望资本主义 (丸山俊一)_1.md",
+     "政治经济学/concepts/经济世界.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "理性化",
+   "n_gold": 43,
+   "unicode61": {
+    "n_match": 10,
+    "hit5": 1,
+    "recall5": 0.1163,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/concepts/工具理性.md",
+     "哲学/concepts/资本-国家-交换样式.md",
+     "政治经济学/_机器译稿/数字资本主义时代的马克思/卷07.md",
+     "哲学/sources/_meta_2026-06-10_民主反对资本主义——重建历史唯物主义.md",
+     "政治经济学/_机器译稿/数字资本主义时代的马克思/卷13.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 43,
+    "hit5": 1,
+    "recall5": 0.1163,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/资本主义与现代社会理论_对马克思涂尔干和韦伯的分析_OCR.md",
+     "哲学/concepts/工具理性.md",
+     "政治经济学/_机器译稿/数字资本主义时代的马克思/卷07.md",
+     "哲学/concepts/资本-国家-交换样式.md",
+     "政治经济学/_机器译稿/数字资本主义时代的马克思/卷10.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "现代性",
+   "n_gold": 64,
+   "unicode61": {
+    "n_match": 24,
+    "hit5": 1,
+    "recall5": 0.0781,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/concepts/文明论.md",
+     "哲学/concepts/监狱群岛.md",
+     "哲学/concepts/权力-知识.md",
+     "哲学/concepts/疯癫与文明.md",
+     "哲学/concepts/规训权力.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 64,
+    "hit5": 1,
+    "recall5": 0.0781,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/_meta_2026-06-10_帝国：全球化的政治秩序.md",
+     "政治经济学/sources/帝国：全球化的政治秩序.md",
+     "政治经济学/sources/资本主义与现代社会理论_对马克思涂尔干和韦伯的分析_OCR.md",
+     "哲学/concepts/货币哲学.md",
+     "哲学/sources/_meta_2026-06-10_文化与符号权力_布尔迪厄的文化社会学导论.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "全球化",
+   "n_gold": 74,
+   "unicode61": {
+    "n_match": 27,
+    "hit5": 1,
+    "recall5": 0.0676,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/concepts/现代世界体系.md",
+     "政治经济学/syntheses/资本主义系统批判.md",
+     "政治经济学/_机器译稿/数字资本主义时代的马克思/卷01.md",
+     "哲学/sources/_meta_2026-06-10_我们时代的精神状况 (德) 海因里希·盖瑟尔伯格).md",
+     "政治经济学/_机器译稿/数字资本主义时代的马克思/卷02.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 74,
+    "hit5": 1,
+    "recall5": 0.0676,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/_meta_2026-06-10_帝国：全球化的政治秩序.md",
+     "哲学/sources/_meta_2026-06-10_我们时代的精神状况 (德) 海因里希·盖瑟尔伯格).md",
+     "政治经济学/sources/帝国：全球化的政治秩序.md",
+     "政治经济学/_机器译稿/数字资本主义时代的马克思/卷01.md",
+     "政治经济学/_机器译稿/数字资本主义时代的马克思/卷08.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "民族国家",
+   "n_gold": 56,
+   "unicode61": {
+    "n_match": 20,
+    "hit5": 1,
+    "recall5": 0.0893,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/concepts/天皇制.md",
+     "哲学/concepts/政治因素的享乐.md",
+     "哲学/concepts/忘却的洞穴.md",
+     "哲学/concepts/资本-国家-交换样式.md",
+     "政治经济学/_机器译稿/数字资本主义时代的马克思/卷12.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 56,
+    "hit5": 1,
+    "recall5": 0.0893,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/_meta_2026-06-10_帝国：全球化的政治秩序.md",
+     "政治经济学/_机器译稿/数字资本主义时代的马克思/卷08.md",
+     "政治经济学/sources/帝国：全球化的政治秩序.md",
+     "哲学/concepts/天皇制.md",
+     "哲学/concepts/资本-国家-交换样式.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "现象学",
+   "n_gold": 50,
+   "unicode61": {
+    "n_match": 23,
+    "hit5": 1,
+    "recall5": 0.1,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/_meta_2026-06-10_马克思 - 1844年经济学哲学手稿.md",
+     "政治经济学/sources/马克思 - 1844年经济学哲学手稿.md",
+     "哲学/concepts/信念doxa.md",
+     "哲学/concepts/习性.md",
+     "哲学/concepts/他者的面容.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 50,
+    "hit5": 1,
+    "recall5": 0.1,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/sources/_meta_2026-06-10_加里·古廷- 福柯.md",
+     "哲学/concepts/丰盛.md",
+     "哲学/concepts/仿真.md",
+     "政治经济学/sources/_meta_2026-06-10_马克思 - 1844年经济学哲学手稿.md",
+     "政治经济学/sources/马克思 - 1844年经济学哲学手稿.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "海德格尔",
+   "n_gold": 40,
+   "unicode61": {
+    "n_match": 29,
+    "hit5": 1,
+    "recall5": 0.125,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/concepts/询唤.md",
+     "哲学/concepts/最小差异.md",
+     "哲学/concepts/他者的面容.md",
+     "哲学/sources/_meta_2026-06-10_李·斯平克斯-导读尼采.md",
+     "哲学/sources/_meta_2026-06-10_生活决定意识_ 《德意志意识形态》研究.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 40,
+    "hit5": 1,
+    "recall5": 0.125,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/sources/福柯的生死爱欲_米勒.md",
+     "哲学/sources/_meta_2026-06-10_齐泽克 视差之见.md",
+     "哲学/sources/_meta_2026-06-10_生活决定意识_ 《德意志意识形态》研究.md",
+     "哲学/concepts/最小差异.md",
+     "哲学/sources/_meta_2026-06-10_加里·古廷- 福柯.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "马克斯",
+   "n_gold": 48,
+   "unicode61": {
+    "n_match": 36,
+    "hit5": 1,
+    "recall5": 0.1042,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/现代资本主义理论_对马克思韦伯熊彼特哈耶克的比较研究_OCR.md",
+     "政治经济学/sources/_meta_2026-06-10_现代资本主义理论：对马克思、韦伯、熊彼特、哈耶克的比较研究.md",
+     "哲学/sources/_meta_2026-06-10_民主反对资本主义——重建历史唯物主义.md",
+     "政治经济学/concepts/实质理性.md",
+     "哲学/concepts/工具理性.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 48,
+    "hit5": 1,
+    "recall5": 0.1042,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/现代资本主义理论_对马克思韦伯熊彼特哈耶克的比较研究_OCR.md",
+     "政治经济学/sources/_meta_2026-06-10_现代资本主义理论：对马克思、韦伯、熊彼特、哈耶克的比较研究.md",
+     "哲学/concepts/工具理性.md",
+     "哲学/sources/_meta_2026-06-10_民主反对资本主义——重建历史唯物主义.md",
+     "政治经济学/sources/资本主义与现代社会理论_对马克思涂尔干和韦伯的分析_OCR.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "世纪危机辩论",
+   "n_gold": 7,
+   "unicode61": {
+    "n_match": 0,
+    "hit5": 0,
+    "recall5": 0.0,
+    "mrr5": 0.0,
+    "top5": []
+   },
+   "trigram": {
+    "n_match": 7,
+    "hit5": 1,
+    "recall5": 0.7143,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/concepts/17世纪危机辩论.md",
+     "政治经济学/entities/罗兰莫斯尼尔Roland-Mousnier.md",
+     "政治经济学/entities/EJ霍布斯鲍姆.md",
+     "政治经济学/entities/皮埃尔肖尼Pierre-Chaunu.md",
+     "政治经济学/concepts/西米昂德的A-B阶段.md"
+    ]
+   }
+  },
+  {
+   "group": "main",
+   "query": "年代反文化运动",
+   "n_gold": 8,
+   "unicode61": {
+    "n_match": 3,
+    "hit5": 1,
+    "recall5": 0.375,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/entities/程巍.md",
+     "政治经济学/concepts/雅皮士与布波族.md",
+     "政治经济学/concepts/60年代反文化运动.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 8,
+    "hit5": 1,
+    "recall5": 0.625,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/concepts/60年代反文化运动.md",
+     "政治经济学/entities/程巍.md",
+     "政治经济学/concepts/雅皮士与布波族.md",
+     "政治经济学/concepts/文化领导权.md",
+     "政治经济学/concepts/资产阶级的他性.md"
+    ]
+   }
+  },
+  {
+   "group": "short2char",
+   "query": "福柯",
+   "n_gold": 89,
+   "unicode61": {
+    "n_match": 66,
+    "hit5": 1,
+    "recall5": 0.0562,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/concepts/自我技术.md",
+     "哲学/sources/_meta_2026-06-10_权力的迷宫——埃利亚斯、布迪厄与福柯的比较研究 (王树生) (Z-Library).md",
+     "政治经济学/sources/权力的迷宫_王树生_全文.md",
+     "哲学/concepts/规训权力.md",
+     "哲学/concepts/福柯.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 0,
+    "hit5": 0,
+    "recall5": 0.0,
+    "mrr5": 0.0,
+    "top5": []
+   }
+  },
+  {
+   "group": "short2char",
+   "query": "韦伯",
+   "n_gold": 65,
+   "unicode61": {
+    "n_match": 40,
+    "hit5": 1,
+    "recall5": 0.0769,
+    "mrr5": 1.0,
+    "top5": [
+     "政治经济学/sources/_meta_2026-06-10_现代资本主义理论：对马克思、韦伯、熊彼特、哈耶克的比较研究.md",
+     "政治经济学/sources/现代资本主义理论_对马克思韦伯熊彼特哈耶克的比较研究_OCR.md",
+     "哲学/concepts/工具理性.md",
+     "哲学/concepts/文化资本.md",
+     "哲学/concepts/文明论.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 0,
+    "hit5": 0,
+    "recall5": 0.0,
+    "mrr5": 0.0,
+    "top5": []
+   }
+  },
+  {
+   "group": "short2char",
+   "query": "话语",
+   "n_gold": 107,
+   "unicode61": {
+    "n_match": 36,
+    "hit5": 1,
+    "recall5": 0.0467,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/sources/导读福柯-拜德雅 [OCR全文].md",
+     "哲学/concepts/知识考古学.md",
+     "哲学/concepts/话语.md",
+     "哲学/syntheses/福柯思想导读.md",
+     "哲学/concepts/福柯.md"
+    ]
+   },
+   "trigram": {
+    "n_match": 0,
+    "hit5": 0,
+    "recall5": 0.0,
+    "mrr5": 0.0,
+    "top5": []
+   }
+  },
+  {
+   "group": "short2char",
+   "query": "权力",
+   "n_gold": 152,
+   "unicode61": {
+    "n_match": 78,
+    "hit5": 1,
+    "recall5": 0.0329,
+    "mrr5": 1.0,
+    "top5": [
+     "哲学/sources/导读福柯-拜德雅 [OCR全文].md",
+     "哲学/concepts/权力-知识.md",
+     "哲学/concepts/规训权力.md",
+     "哲学/concepts/福柯.md",
+     "哲学/sources/导读福柯《规训与惩罚》 [OCR全文].md"
+    ]
+   },
+   "trigram": {
+    "n_match": 0,
+    "hit5": 0,
+    "recall5": 0.0,
+    "mrr5": 0.0,
+    "top5": []
+   }
+  }
+ ],
+ "verdict": "trigram 明显高于 unicode61（hit5 1.00 vs 0.80）",
+ "caveats": [
+  "金标准=子串包含（理想相关代理）；trigram 对 >=3 字子串查询理论上全命中，排序由 BM25 决定",
+  "unicode61 若查『整段 run 的精确全串』可命中，但真实查询不会这样构造",
+  "trigram 索引体积约为原文 3 倍 token 化，建库耗时见 corpus.build_seconds",
+  "社会学域 0 文档但 gate_shadow 引用过 rag:kb:社会学/... ——索引源快照与现盘不一致，另案查"
+ ]
+}
