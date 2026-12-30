@@ -465,13 +465,28 @@ def _evidence_key(item):
 
 
 def _has_verified(prop):
-    """是否自带 trusted+verified 证据（只看原始 evidence，不看调用方 assessment）。"""
+    """是否包含结构有效的 trusted+verified 证据（只看原始 evidence）。
+
+    该函数只用于去重排序；最终真值仍由 assessment 重算。无来源/非法 stance/
+    失败项不得取得“已核验”排序优势。
+    """
     ev = prop.get("evidence")
     if isinstance(ev, list):
         for item in ev:
-            if (isinstance(item, dict) and item.get("trusted") is True
-                    and str(item.get("verification", "")).strip().lower() == "verified"):
-                return True
+            if not isinstance(item, dict):
+                continue
+            if item.get("trusted") is not True:
+                continue
+            if str(item.get("verification", "")).strip().lower() != "verified":
+                continue
+            if str(item.get("stance", "")).strip().lower() not in ("supports", "opposes"):
+                continue
+            if item.get("no_source"):
+                continue
+            if not (isinstance(item.get("source_id"), str) and item["source_id"].strip()
+                    or isinstance(item.get("locator"), str) and item["locator"].strip()):
+                continue
+            return True
     return False
 
 
@@ -514,7 +529,9 @@ def _owns_verified_support(prop):
             continue
         if str(item.get("verification", "")).strip().lower() != "verified":
             continue
-        if item.get("stance") != "supports":
+        if str(item.get("stance", "")).strip().lower() != "supports":
+            continue
+        if item.get("no_source"):
             continue
         if not _source_label(item.get("source_id"), item.get("locator")):
             continue
@@ -849,6 +866,10 @@ def _tag(entry):
     region = entry["region"]
     f = entry["fields"]
     if region == "core":
+        if f["temporal"] == "future":
+            return "[T-未来]"
+        if f["temporal"] == "unknown":
+            return "[T-时间未明确]"
         return "[T]"
     if region == "conflict":
         return "[冲突]"
