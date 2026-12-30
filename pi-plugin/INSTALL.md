@@ -36,6 +36,11 @@
 
 - 若走 wb-workbench 的临时 agent-dir，`tool_router.patch_mcp_config` 会把新 server 的
   toolExposure 设为 `deferred`；需要先 `tool_search` 加载，或用直连的 agent-dir 测试。
+- **实机结论（pi 1.10.0 + qwen4-local，2026-12-30）**：`exposure=deferred` +
+  `tf_context: direct` 时模型会直接调 `tf_context`；但 `tf_truth_check` 留在 deferred 时，
+  含糊的"核验断言"请求会被 `tf_context` 接走并把"值不等"错误地说成"查无/不成立"。
+  需要核验能力时，建议把 `tf_truth_check` 也加入 direct（wb-workbench 的
+  `basic_tools_server_side`）。
 - **不改 wb-workbench 任何代码**；拔插只改这一条配置（删除条目或 `enabled:false`）。
 - 独立进程、stdio、只读文件；任何内部错误返回结构化错误文本（`isError:true`），不崩不阻塞。
 
