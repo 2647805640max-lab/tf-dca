@@ -1,0 +1,194 @@
+{
+ "results": [
+  {
+   "scenario": "S1a_unavailable_spawn",
+   "expected": "spawn fails, harness continues",
+   "observed": "spawn-failed FileNotFoundError(2, '系统找不到指定的文件。', None, 2, None)",
+   "pass": true
+  },
+  {
+   "scenario": "S1b_unavailable_exit",
+   "expected": "eof, no response, no crash",
+   "observed": {
+    "_transport": "eof",
+    "elapsed": 0.12
+   },
+   "pass": true
+  },
+  {
+   "scenario": "S2_timeout_3s",
+   "expected": "timeout returned ~3s, no block",
+   "observed": {
+    "transport": "timeout",
+    "elapsed": 3.0
+   },
+   "pass": true
+  },
+  {
+   "scenario": "S2b_real_server_control",
+   "expected": "real server responds fast",
+   "observed": {
+    "elapsed": "0.1.0",
+    "transport": null
+   },
+   "pass": true
+  },
+  {
+   "scenario": "S3_empty_result",
+   "expected": "zones all empty, isError=false, process alive",
+   "observed": {
+    "counts": {
+     "facts": 0,
+     "conflicts": 0,
+     "reference": 0
+    },
+    "isError": false,
+    "ping_after": true
+   },
+   "pass": true
+  },
+  {
+   "scenario": "S3b_missing_args",
+   "expected": "fail-open empty bundle, no crash",
+   "observed": "{\"version\": \"0.1.0\", \"ts\": \"2026-12-30T23:10:45\", \"task\": \"\"",
+   "pass": true
+  },
+  {
+   "scenario": "S4a_malformed_input",
+   "expected": "garbage skipped, no response to it, ping ok",
+   "observed": {
+    "ping": true
+   },
+   "pass": true
+  },
+  {
+   "scenario": "S4b_malformed_output",
+   "expected": "client parse-fail treated as failure, loop continues",
+   "observed": {
+    "_transport": "malformed",
+    "raw": "this is not json {{{\r\n",
+    "elapsed": 0.1
+   },
+   "pass": true
+  },
+  {
+   "scenario": "S5_reconnect",
+   "expected": "dead detected, respawn+init ok",
+   "observed": {
+    "after_kill": "dead",
+    "respawn_init": true,
+    "recovery_s": 0.14
+   },
+   "pass": true
+  },
+  {
+   "scenario": "S6_injection_as_data",
+   "expected": "output single-line JSON, task stays in the data field (strip semantics)",
+   "observed": {
+    "single_line": true,
+    "roundtrip": true
+   },
+   "pass": true
+  }
+ ],
+ "plug": {
+  "tools_with_plugin": [
+   "tf_context",
+   "tf_truth_check"
+  ],
+  "samples": [
+   {
+    "task": "风险仓硬顶是多少",
+    "counts": {
+     "facts": 1,
+     "conflicts": 0,
+     "reference": 1
+    },
+    "fact_ids": [
+     "rules:maxPositionPct"
+    ],
+    "conflict_ids": [],
+    "ref_ids": [
+     "as-001"
+    ]
+   },
+   {
+    "task": "无交易带是多少",
+    "counts": {
+     "facts": 0,
+     "conflicts": 0,
+     "reference": 1
+    },
+    "fact_ids": [],
+    "conflict_ids": [],
+    "ref_ids": [
+     "as-002"
+    ]
+   },
+   {
+    "task": "ARCHITECTURE.md 日期锚断言还成立吗",
+    "counts": {
+     "facts": 0,
+     "conflicts": 0,
+     "reference": 1
+    },
+    "fact_ids": [],
+    "conflict_ids": [],
+    "ref_ids": [
+     "as-005"
+    ]
+   },
+   {
+    "task": "黄金占比上限是多少",
+    "counts": {
+     "facts": 1,
+     "conflicts": 0,
+     "reference": 0
+    },
+    "fact_ids": [
+     "rules:goldMaxPct"
+    ],
+    "conflict_ids": [],
+    "ref_ids": []
+   },
+   {
+    "task": "今天星期几",
+    "counts": {
+     "facts": 0,
+     "conflicts": 0,
+     "reference": 0
+    },
+    "fact_ids": [],
+    "conflict_ids": [],
+    "ref_ids": []
+   }
+  ]
+ },
+ "unplug": [
+  {
+   "task": "风险仓硬顶是多少",
+   "tf_tools_available": false,
+   "behavior": "与安装前一致：无 tf 工具，会话/其余工具不受影响"
+  },
+  {
+   "task": "无交易带是多少",
+   "tf_tools_available": false,
+   "behavior": "与安装前一致：无 tf 工具，会话/其余工具不受影响"
+  },
+  {
+   "task": "ARCHITECTURE.md 日期锚断言还成立吗",
+   "tf_tools_available": false,
+   "behavior": "与安装前一致：无 tf 工具，会话/其余工具不受影响"
+  },
+  {
+   "task": "黄金占比上限是多少",
+   "tf_tools_available": false,
+   "behavior": "与安装前一致：无 tf 工具，会话/其余工具不受影响"
+  },
+  {
+   "task": "今天星期几",
+   "tf_tools_available": false,
+   "behavior": "与安装前一致：无 tf 工具，会话/其余工具不受影响"
+  }
+ ]
+}

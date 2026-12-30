@@ -1,13 +1,24 @@
 # -*- coding: utf-8 -*-
 """真值门判别力评测（Hermes 评审第 1 条）。
-用 tf_dca_core 的 truth_gate / truth_check 直接跑（2026-12-30 抽 core：不再走 regress 镜像）：
+
+公开仓可复现版（2026-12-30）：
   · 值层：truth_check.check_all_gate（rules 快照 + 文件 contains）
   · 候选层：truth_gate.assess_candidate（9 态接入选择器）
+  · 样本 gate/samples.jsonl 共 75 条，其中 25 条是 file 锚点；<TF_DCA> 解析到仓库根后
+    有 11 条的源文件不在公开仓（design_v1.md ×7、regress/wb-workbench/truth_check.py ×4），
+    这些**显式跳过**并写进报告 skipped_file_anchors（不会静默算成 U_NOREF）。
+  · verdict != PASS 时退出码 1（旧版 FAIL 也 exit 0）。
+  · hash 对 LF 归一化后的内容计算（跨平台/autocrlf 一致，等于 git blob 的 sha256）。
+
+用法：
+  python gate/eval_gate.py [--as-of 2026-12-30T22:00:00+08:00] [--report-out PATH] [--no-log]
 产出：gate_eval_report.json + assembly_log.jsonl 追加一条判别力指标。
 """
+import argparse
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import time
 from collections import Counter, OrderedDict
@@ -22,12 +33,57 @@ os.environ["WB_RULES_PATH"] = os.path.join(HERE, "rules_snapshot.json")
 
 from tf_dca_core import truth_check as tc   # noqa: E402
 
-def sha256(p):
-    with open(p, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
 
-samples = [json.loads(l) for l in open(os.path.join(HERE, "samples.jsonl"), encoding="utf-8") if l.strip()]
-claims = [s["claim"] for s in samples]
+def sha256(p):
+    """LF 归一化后取 sha256：跨 checkout 行尾差异不影响，等于 git blob 内容哈希。"""
+    with open(p, "rb") as f:
+        return hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _repo_head():
+    try:
+        out = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=TF,
+                                      stderr=subprocess.DEVNULL)
+        return out.decode().strip()
+    except Exception:
+        return ""
+
+
+def _stamp(as_of):
+    if not as_of:
+        return time.strftime("%Y-%m-%dT%H:%M:%S+08:00")
+    s = as_of.strip()
+    if len(s) == 10:
+        return s + "T00:00:00+08:00"
+    if "T" in s and not (s.endswith("Z") or "+" in s[10:] or "-" in s[10:]):
+        return s + "+08:00"
+    return s
+
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--as-of", default=None, help="冻结时间（YYYY-MM-DD 或 ISO datetime），用于逐字节回放")
+ap.add_argument("--report-out", default=os.path.join(HERE, "gate_eval_report.json"))
+ap.add_argument("--no-log", action="store_true", help="不追加 assembly_log.jsonl")
+args = ap.parse_args()
+GEN_AT = _stamp(args.as_of)
+
+all_samples = [json.loads(l) for l in open(os.path.join(HERE, "samples.jsonl"), encoding="utf-8") if l.strip()]
+
+# ---- 显式跳过：file 锚点的源文件不在本仓 ----
+resolved = []
+skipped = []
+for s in all_samples:
+    c = s["claim"]
+    if c.get("source") == "file":
+        p = tc.expand_path(c.get("path") or "")
+        if not p or not os.path.exists(p):
+            skipped.append({"id": s["id"], "gt": s["gt"], "path": c.get("path")})
+            continue
+        c = dict(c, path=p)           # 展开后再交给门
+    resolved.append({"sample": s, "claim": c})
+
+samples = [r["sample"] for r in resolved]
+claims = [r["claim"] for r in resolved]
 
 # ---------------- 值层：check_all_gate ----------------
 rows, cross, rmeta = tc.check_all_gate(claims)
@@ -57,7 +113,7 @@ sx_rate = (c["S"] + c["X"]) / n
 f_rate = c["F"] / n
 u_rate = sum(v for k, v in c.items() if k and k.startswith("U_")) / n
 
-# ---------------- 例级：负样本召回 ----------------
+# ---------------- 例级：负样本召回（只统计已评测的） ----------------
 neg_cases = {"neg_wrongnum": 0, "neg_stale": 0, "neg_conflict": 0}
 neg_hit = {"neg_wrongnum": 0, "neg_stale": 0, "neg_conflict": 0}
 for s in samples:
@@ -122,29 +178,36 @@ except Exception as e:
 # ---------------- 验收 ----------------
 acceptance = {
     "neg_recall": round(neg_recall, 4),
-    "neg_recall_ge_0.9": neg_recall >= 0.9,
+    "neg_recall_ge_0.9": neg_recall >= 0.9 and neg_total > 0,
     "pos_T_rate": round(pos_T_rate, 4),
     "pos_T_gt_0": pos_T > 0,
     "u_rate_all_claims": round(u_rate, 4),
     "u_rate_lt_0.9": u_rate < 0.9,
+    "expect_mismatches_zero": len(expect_fail) == 0,
 }
 acceptance["verdict"] = "PASS" if all([
-    acceptance["neg_recall_ge_0.9"], acceptance["pos_T_gt_0"], acceptance["u_rate_lt_0.9"]
+    acceptance["neg_recall_ge_0.9"], acceptance["pos_T_gt_0"], acceptance["u_rate_lt_0.9"],
+    acceptance["expect_mismatches_zero"],
 ]) else "FAIL"
 
 report = {
-    "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
+    "generated_at": GEN_AT,
     "task": "Hermes 评审第 1 条：真值门判别力",
+    "repo_head": _repo_head(),
     "gate_code": {
         "reuse": "tf_dca_core（truth_check.py / truth_gate.py）；2026-12-30 抽 core 后不再走 regress 镜像",
         "truth_check_sha256": sha256(tc.__file__),
         "truth_gate_sha256": sha256(tg.__file__),
+        "hash_note": "sha256 对 LF 归一化内容计算（等于 git blob 的 sha256）",
     },
-    "rules_snapshot": {"path": "tf_dca/gate/rules_snapshot.json",
+    "rules_snapshot": {"path": "gate/rules_snapshot.json",
                        "sha256": sha256(os.path.join(HERE, "rules_snapshot.json")),
-                       "provenance": "read_rules 重建（真实文件在敏感目录 .dsh，沙箱不可读）"},
-    "samples": {"file": "tf_dca/gate/samples.jsonl", "n_claims": n,
-                "n_pos_cases": len(pos_cases), "n_neg_cases": neg_total},
+                       "provenance": "read_rules 重建（真实文件在敏感目录 .dsh，沙箱不可读）；<TF_DCA> 等占位符已脱敏"},
+    "samples": {"file": "gate/samples.jsonl", "n_claims": len(all_samples),
+                "n_evaluated": n, "n_pos_cases": len(pos_cases), "n_neg_cases": neg_total,
+                "n_skipped_file_anchors": len(skipped),
+                "skipped_file_anchors": skipped,
+                "skip_note": "file 锚点的源文件不在公开仓（design_v1.md / regress 镜像），显式跳过，不计入指标与验收"},
     "confusion_matrix_gt_x_status": matrix,
     "claim_level_metrics": {"t_rate": round(t_rate, 4), "sx_rate": round(sx_rate, 4),
                             "f_rate": round(f_rate, 4), "u_rate": round(u_rate, 4),
@@ -161,40 +224,44 @@ report = {
     "candidate_level": {
         "demos": cand_results,
         "gate_expr_demo": expr_demo,
-        "finding": "线上 gate_shadow 全 U 的根因：召回候选都是『新鲜+指针存在+叙事类』，按 truth_gate.py:275-278 弱命题化设计只能得 U_UNCOVERED；值层门本身有判别力（见 claim_level_metrics）。修复方向=召回条目绑定断言/gate_expr，而非改门。",
+        "finding": "线上 gate_shadow 全 U 的根因：召回候选都是『新鲜+指针存在+叙事类』，按 truth_gate 弱命题化设计只能得 U_UNCOVERED；值层门本身有判别力（见 claim_level_metrics）。修复方向=召回条目绑定断言/gate_expr，而非改门。",
     },
     "acceptance": acceptance,
 }
-with open(os.path.join(HERE, "gate_eval_report.json"), "w", encoding="utf-8") as f:
+with open(args.report_out, "w", encoding="utf-8") as f:
     json.dump(report, f, ensure_ascii=False, indent=1)
+    f.write("\n")
 
-log_line = {
-    "ts": time.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
-    "task_id": "GATE-EVAL-20261223", "task_type": "gate-eval",
-    "n_props": None, "n_recalls": None, "tier_dist": None,
-    "per_zone_tokens": {"l1_static_avg": None, "l2_tools_avg": None, "l3_resident_avg": None,
-                        "l3_recall_avg": None, "handoff_chars_avg": None},
-    "tool_calls": {"per_turn_avg": None, "per_session_avg": None, "per_user_task_avg": None,
-                   "total": 0},
-    "total_tokens": None, "total_tokens_basis": "n/a（gate-eval 不测 token）",
-    "tokens_is_est": None, "node": "pi", "latency_ms": None,
-    "extras": {
-        "gate_discriminability": {
-            "t_rate": round(t_rate, 4), "sx_rate": round(sx_rate, 4),
-            "f_rate": round(f_rate, 4), "u_rate": round(u_rate, 4),
-            "pos_T_rate": round(pos_T_rate, 4), "neg_recall": round(neg_recall, 4),
-            "n_pos": len(pos_cases), "n_neg": neg_total,
-            "verdict": acceptance["verdict"],
+if not args.no_log:
+    log_line = {
+        "ts": GEN_AT,
+        "task_id": "GATE-EVAL-20261230-PUBLIC", "task_type": "gate-eval",
+        "n_props": None, "n_recalls": None, "tier_dist": None,
+        "per_zone_tokens": {"l1_static_avg": None, "l2_tools_avg": None, "l3_resident_avg": None,
+                            "l3_recall_avg": None, "handoff_chars_avg": None},
+        "tool_calls": {"per_turn_avg": None, "per_session_avg": None, "per_user_task_avg": None,
+                       "total": 0},
+        "total_tokens": None, "total_tokens_basis": "n/a（gate-eval 不测 token）",
+        "tokens_is_est": None, "node": "pi", "latency_ms": None,
+        "extras": {
+            "gate_discriminability": {
+                "t_rate": round(t_rate, 4), "sx_rate": round(sx_rate, 4),
+                "f_rate": round(f_rate, 4), "u_rate": round(u_rate, 4),
+                "pos_T_rate": round(pos_T_rate, 4), "neg_recall": round(neg_recall, 4),
+                "n_pos": len(pos_cases), "n_neg": neg_total,
+                "n_evaluated": n, "n_skipped_file_anchors": len(skipped),
+                "verdict": acceptance["verdict"],
+            },
+            "report": "gate/gate_eval_report.json",
+            "samples": "gate/samples.jsonl",
+            "note": "Hermes 评审第 1 条；公开仓复跑（11 条 file 锚点源文件不在本仓，显式跳过）；门实现=tf_dca_core",
         },
-        "report": "tf_dca/gate/gate_eval_report.json",
-        "samples": "tf_dca/gate/samples.jsonl",
-        "note": "Hermes 评审第 1 条；门实现=tf_dca_core 复用（2026-12-30 抽 core）",
-    },
-}
-with open(os.path.join(TF, "assembly_log.jsonl"), "a", encoding="utf-8") as f:
-    f.write(json.dumps(log_line, ensure_ascii=False) + "\n")
+    }
+    with open(os.path.join(TF, "assembly_log.jsonl"), "a", encoding="utf-8") as f:
+        f.write(json.dumps(log_line, ensure_ascii=False) + "\n")
 
-print(json.dumps({"matrix": matrix, "metrics": report["claim_level_metrics"],
-                  "cases": report["case_level_metrics"], "acceptance": acceptance,
-                  "candidates": cand_results, "expr_demo": expr_demo,
-                  "expect_mismatches": expect_fail[:8]}, ensure_ascii=False, indent=1))
+print(json.dumps({"evaluated": n, "skipped": len(skipped), "verdict": acceptance["verdict"],
+                  "matrix": matrix, "metrics": report["claim_level_metrics"],
+                  "cases": report["case_level_metrics"],
+                  "expect_mismatches": len(expect_fail)}, ensure_ascii=False, indent=1))
+sys.exit(0 if acceptance["verdict"] == "PASS" else 1)

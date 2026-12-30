@@ -6,9 +6,10 @@
 import json
 import os
 import sqlite3
+import sys
 import time
 
-KB = "<KB_DIR>"
+KB = os.environ.get("TF_DCA_KB") or "<KB_DIR>"
 DOMAINS = ["政治经济学", "哲学", "社会学"]
 
 t0 = time.time()
@@ -140,6 +141,10 @@ summary = {
     "main_mrr5": {"unicode61": avg("main", "unicode61", "mrr5"), "trigram": avg("main", "trigram", "mrr5")},
     "short2char_hit5": {"unicode61": avg("short2char", "unicode61", "hit5"), "trigram": avg("short2char", "trigram", "hit5")},
 }
+if not docs:
+    print("语料为空：%s 未挂载（可用 TF_DCA_KB 指定）。fts_compare 需要宿主的 KB 语料，"
+          "不在公开仓内，本脚本不写报告（exit 2）。" % KB)
+    sys.exit(2)
 report = {
     "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
     "task": "Hermes 评审第 2 条：中文 FTS5 分词器对照",
@@ -161,7 +166,7 @@ main_hit_u = summary["main_hit5"]["unicode61"] or 0
 main_hit_t = summary["main_hit5"]["trigram"] or 0
 report["verdict"] = ("trigram 明显高于 unicode61（hit5 %.2f vs %.2f）" % (main_hit_t, main_hit_u)
                      if main_hit_t > main_hit_u else "未观察到明显差异，需复核查询集")
-with open("tf_dca/fts_report.json", "w", encoding="utf-8") as f:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fts_report.json"), "w", encoding="utf-8") as f:
     json.dump(report, f, ensure_ascii=False, indent=1)
 
 print("\n== 汇总 ==", json.dumps(summary, ensure_ascii=False))

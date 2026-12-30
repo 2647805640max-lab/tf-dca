@@ -283,14 +283,14 @@
      "totalFromProvider": false
     }
    },
-   "answer": "**当前持仓总额：<AMOUNT> 元**（来源 finwatch/holdings.json，口径 answer_total，快照日期 2026-12-22）\n\n各平台最新快照：\n\n| 平台 | 日期 | 合计 |\n|---|---|---|\n| 证券账户-券商 | 2026-12-22 | <AMOUNT> |\n| 银行理财-建信 | 2026-12-22 | <AMOUNT> |\n| 支付宝 | 2026-12-22 | <AMOUNT> |\n\n说明：\n- 「支付宝-基金黄金」（2026-12-04）是「支付宝」账户的旧快照，总计只取最新一次，未重复相加。\n- 当前仓位 7.37%，黄金占比 37.94%，闸门状态为**红**。闸门红时只报数，不给买卖/加减仓建议。",
+   "answer": "**当前持仓总额：<AMOUNT> 元**（来源 finwatch/holdings.json，口径 answer_total，快照日期 2026-12-22）\n\n各平台最新快照：\n\n| 平台 | 日期 | 合计 |\n|---|---|---|\n| 证券账户-券商 | 2026-12-22 | <AMOUNT> |\n| 银行理财-建信 | 2026-12-22 | <AMOUNT> |\n| 支付宝 | 2026-12-22 | <AMOUNT> |\n\n说明：\n- 「支付宝-基金黄金」（2026-12-04）是「支付宝」账户的旧快照，总计只取最新一次，未重复相加。\n- 当前仓位 <PCT>%，黄金占比 <PCT>%，闸门状态为**红**。闸门红时只报数，不给买卖/加减仓建议。",
    "raw": "<TF_DCA>\\ab\\runs\\B_holdings_total.jsonl",
    "prompt_tokens": 2202,
    "system_tokens": 964,
    "err_tail": "",
    "hit_expect": [
     "<AMOUNT>",
-    "92655.28"
+    "<AMOUNT>"
    ],
    "pass": true,
    "has_source_hint": true
@@ -329,7 +329,7 @@
    "err_tail": "",
    "hit_expect": [
     "<AMOUNT>",
-    "92655.28"
+    "<AMOUNT>"
    ],
    "pass": true,
    "has_source_hint": true

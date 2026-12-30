@@ -15,6 +15,8 @@
   6) 契约（Truth State + Context Item）
   7) 无宿主独立运行（核心边界）
   8) 静态边界检查（core 不 import 宿主模块）
+  9) 审计补丁：占位符解析 / 公开仓 gate 重跑 PASS+exit0 / 报告 hash 自洽 /
+     eval_gate 与 patrol 逐字节回放 / patrol 默认 dry-run / 隐私残留为 0
 
 退出码 0 = 全部通过。
 """
@@ -287,6 +289,91 @@ check("8 boundary: core 不 import 宿主模块", not bad_imports, bad_imports[:
 check("8 boundary: core 不往 sys.path 塞宿主目录",
       not any("sys.path.insert" in open(os.path.join(CORE_DIR, fn), encoding="utf-8").read()
               for fn in core_files), "")
+
+# ---------------------------------------------------------------- 9) 审计补丁：公开仓可复现
+import glob
+import hashlib as _hl
+
+
+def _lf_sha(p):
+    with open(p, "rb") as f:
+        return _hl.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _run9(args):
+    return subprocess.run([sys.executable] + args, cwd=HERE, capture_output=True,
+                          text=True, timeout=180)
+
+
+tmp9 = tempfile.mkdtemp(prefix="tfdca_audit_")
+try:
+    from tf_dca_core import truth_check as _tc9
+    rules9, rm9 = _tc9.load_rules()
+    st9, _, why9 = _tc9.resolve_gate(
+        {"source": "file", "path": "<TF_DCA>/README.md", "contains": "tf-dca"}, rules9, rm9)
+    check("9 placeholder: <TF_DCA> 解析到仓库根", st9 in ("T", "S"), "%s %s" % (st9, why9))
+
+    # 9.1 eval_gate 公开仓重跑：PASS + exit 0 + 64 评测 / 11 显式跳过
+    g1 = os.path.join(tmp9, "gate1.json")
+    g2 = os.path.join(tmp9, "gate2.json")
+    rg = _run9(["gate/eval_gate.py", "--as-of", "2026-12-30T00:00:00+08:00",
+                "--report-out", g1, "--no-log"])
+    rep = {}
+    try:
+        rep = json.load(open(g1, encoding="utf-8"))
+    except Exception:
+        pass
+    check("9 gate: 公开仓重跑 PASS / exit 0 / 64 评测 / 11 跳过 / mismatch 0",
+          rg.returncode == 0 and rep.get("acceptance", {}).get("verdict") == "PASS"
+          and rep.get("samples", {}).get("n_evaluated") == 64
+          and rep.get("samples", {}).get("n_skipped_file_anchors") == 11
+          and not rep.get("expect_mismatches"),
+          "rc=%s %s" % (rg.returncode, rep.get("acceptance")))
+    _run9(["gate/eval_gate.py", "--as-of", "2026-12-30T00:00:00+08:00",
+           "--report-out", g2, "--no-log"])
+    same_gate = os.path.exists(g1) and os.path.exists(g2) and \
+        open(g1, "rb").read() == open(g2, "rb").read()
+    check("9 replay: eval_gate 同 --as-of 两次输出逐字节相同", same_gate, "")
+    gc = rep.get("gate_code", {})
+    check("9 gate: 报告 hash == 当前文件 hash（LF 归一化）",
+          gc.get("truth_check_sha256") == _lf_sha(os.path.join(CORE_DIR, "truth_check.py"))
+          and gc.get("truth_gate_sha256") == _lf_sha(os.path.join(CORE_DIR, "truth_gate.py"))
+          and rep.get("rules_snapshot", {}).get("sha256")
+          == _lf_sha(os.path.join(HERE, "gate", "rules_snapshot.json")), "")
+
+    # 9.2 patrol：默认 dry-run 不写文件；3 次回放逐字节相同
+    watch = [os.path.join(HERE, "assertions", x)
+             for x in ("assertions.jsonl", "audit.jsonl", "patrol_report.json")]
+    before = {p: _lf_sha(p) for p in watch}
+    rp = _run9(["assertion_patrol.py", "--as-of", "2026-12-30"])
+    after = {p: _lf_sha(p) for p in watch}
+    check("9 patrol: 默认 dry-run 不改断言库/audit/report",
+          rp.returncode == 0 and before == after and "DRY-RUN" in (rp.stdout or ""),
+          "rc=%s changed=%s" % (rp.returncode, [os.path.basename(p) for p in watch if before[p] != after[p]]))
+    pj = []
+    for i in range(3):
+        o = os.path.join(tmp9, "patrol%d.json" % i)
+        _run9(["assertion_patrol.py", "--as-of", "2026-12-30", "--report-out", o])
+        pj.append(o)
+    blobs = [open(o, "rb").read() for o in pj if os.path.exists(o)]
+    rep_p = {}
+    try:
+        rep_p = json.loads(blobs[0].decode("utf-8"))
+    except Exception:
+        pass
+    check("9 replay: patrol 3 次回放逐字节相同（4 U_STALE + 1 T，3/3 漂移）",
+          len(blobs) == 3 and blobs[0] == blobs[1] == blobs[2]
+          and rep_p.get("status_counts") == {"U_STALE": 4, "T": 1}
+          and rep_p.get("injected_drift_caught") == "3/3",
+          rep_p.get("status_counts"))
+
+    # 9.3 脱敏回归：AB 结果里不得再有真实金额
+    ab_files = glob.glob(os.path.join(HERE, "ab", "ab_online_result*.json"))
+    leak = [os.path.basename(p) for p in ab_files
+            if "92655.28" in open(p, encoding="utf-8").read()]
+    check("9 privacy: ab 结果无真实金额残留（92655.28）", len(ab_files) >= 4 and not leak, leak)
+finally:
+    shutil.rmtree(tmp9, ignore_errors=True)
 
 # ---------------------------------------------------------------- 汇总
 print("\n%d passed, %d failed" % (len(PASS), len(FAIL)))

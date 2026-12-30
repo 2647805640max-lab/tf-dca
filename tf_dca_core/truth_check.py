@@ -33,6 +33,16 @@ CLAIMS = Path(os.environ.get("WB_CLAIMS_PATH") or (WB / "state" / "truth" / "cla
 RULES = Path(os.environ.get("WB_RULES_PATH") or os.path.expanduser(r"~\.dsh\finwatch\rules.json"))
 MAX_STALE_DAYS = 120          # 事实源超过这么久没动，即便数值一致也只给 S
 
+# 公开仓里路径已脱敏成 <TF_DCA>/...；把 <TF_DCA> 解析回仓库根，让 file 锚点可复现。
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def expand_path(p):
+    """展开公开仓占位符：<TF_DCA> → 仓库根（可用 TF_DCA_ROOT 覆盖）。其余 <...> 原样保留。"""
+    s = str(p or "")
+    root = os.environ.get("TF_DCA_ROOT") or str(REPO_ROOT)
+    return s.replace("<TF_DCA>", root)
+
 try:                          # 9 态顺序的唯一事实源在 contract.py（2026-12-30 起不各写一份）
     from . import contract as _ct
 except ImportError:
@@ -92,7 +102,7 @@ def resolve_gate(claim, rules, rmeta):
         return "X", cur, "断言 %s ≠ 现值 %s ← %s" % (want, cur, src_desc)
 
     if src == "file":
-        p = Path(claim.get("path") or "")
+        p = Path(expand_path(claim.get("path") or ""))
         if not claim.get("path") or not p.exists():
             return "U_NOREF", None, "文件不存在：%s" % p
         try:

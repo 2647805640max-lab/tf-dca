@@ -88,9 +88,20 @@ finally:
 # ---------------------------------------------------------------- 3) check_claims
 sp = os.path.join(HERE, "gate", "samples.jsonl")
 samples = [json.loads(l) for l in open(sp, encoding="utf-8") if l.strip()]
-claims = [s["claim"] for s in samples
-          if not (s["claim"].get("source") == "file"
-                  and not os.path.exists(str(s["claim"].get("path") or "")))]
+
+
+def _resolved_claim(s):
+    """<TF_DCA> 解析到仓库根；源文件不在公开仓的 file 锚点跳过（与 eval_gate 同口径）。"""
+    c = s["claim"]
+    if c.get("source") == "file":
+        p = str(c.get("path") or "").replace("<TF_DCA>", HERE)
+        if not os.path.exists(p):
+            return None
+        return dict(c, path=p)
+    return c
+
+
+claims = [x for x in (_resolved_claim(s) for s in samples) if x is not None]
 claims_ms = []
 counts = {}
 for _ in range(REPS):

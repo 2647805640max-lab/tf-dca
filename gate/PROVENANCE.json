@@ -5,6 +5,8 @@
   "regress/wb-workbench/context_config.py": "af0ec11b22432e36caae5d60e5bf5a6e07efce781a53240341420c7e3ed79177",
   "regress/wb-workbench/picture_logic.py": "d9dcdad66167af33a5b296667f314f2f03a71a7f61719a8df2619f9c3c5a7967"
  },
- "mirror_note": "镜像日期 2026-12-21 22:13/22:29/23:01；行数与 C: 原件核对一致（truth_check=215, truth_gate=363，2026-12-23 18:40 重读）",
- "rules_snapshot_sha256": "213b6c1074c6ab4d5decaa9f838022e8d10f4d149958806d3fc6cdada534cf25"
+ "mirror_note": "镜像日期 2026-12-21 22:13/22:29/23:01；行数与 C: 原件核对一致（truth_check=215, truth_gate=363，2026-12-23 18:40 重读）；2026-12-30 抽 core 后 regress 镜像不再被引用，仅留作历史",
+ "rules_snapshot_sha256": "64fed95be70af694f64dafc7e58e515da6a0e11b6da8c8a36442f4d67bf949dc",
+ "rules_snapshot_note": "2026-12-30 审计后刷新：公开版 rules_snapshot.json 脱敏后内容与 12-23 的 213b6c10… 不同；此处记录当前提交版本的 LF 归一化 sha256（等于 git blob sha256）。旧值见 git 历史 d53419b",
+ "hash_note": "sha256 均对 LF 归一化内容计算，跨平台/autocrlf 一致"
 }

@@ -11,7 +11,8 @@ server so the decision logic can be read, run and tested on its own:
     replaced) and a circuit breaker (3 timeouts in 60 s → 30 s fail-open to `U_TIMEOUT`).
   - `picture_logic.py` — executable picture theory over an Obsidian vault
     (`EXISTS / TYPE / SLOT / LINK / DOMAIN`, composed with truth functions).
-  - `truth_check.py` — value-level claim check (rules.json / file anchors) → the nine states.
+  - `truth_check.py` — value-level claim check (rules snapshot / file anchors) → the nine
+    states. `expand_path()` resolves the publication placeholder `<TF_DCA>` to the repo root.
   - `context_config.py` — context-assembly config; built-in `DEFAULTS` fall back when the
     host's `config/context.yaml` is absent.
 - `regions.py` — **host adapter**: the four always-resident blocks plus on-demand recall.
@@ -22,38 +23,84 @@ server so the decision logic can be read, run and tested on its own:
 
 Supporting material:
 
-| path | what |
-|---|---|
-| `assertion_patrol.py`, `assertions/` | assertion store (append-only), fixtures and patrol report |
-| `gate/` | offline gate evaluation: samples, rules snapshot, provenance hashes, report |
-| `ab/` | A/B runs (with / without the gate) and the report `AB-REPORT-20261223.md` |
-| `measure_assembly.py` | measures assembly size / section breakdown |
-| `bench_gate.py` | repeatable baseline (import / expression / claims / candidate latency) → `bench_gate_result.json` |
-| `fts_compare.py` | FTS tokenizer comparison (unicode61 vs trigram) for CJK recall |
-| `pi-plugin/` | optional MCP server exposing `tf_context` / `tf_truth_check` to a pi agent |
-| `HANDOFF-*.md`, `RESPONSE-*.md` | the review notes this was built against |
+| path | what | runs without a host? |
+|---|---|---|
+| `assertion_patrol.py`, `assertions/` | assertion store (append-only), fixtures, patrol report. **Default is dry-run**; `--apply` writes; `--as-of YYYY-MM-DD` freezes the clock | yes |
+| `gate/` | offline gate evaluation: samples, rules snapshot, provenance hashes, report (`eval_gate.py`) | yes |
+| `bench_gate.py` | repeatable baseline (import / expression / claims / candidate latency) → `bench_gate_result.json` | yes |
+| `measure_assembly.py` | measures assembly size / section breakdown against a live workbench | no (host) |
+| `fts_compare.py` | FTS tokenizer comparison (unicode61 vs trigram) over `<KB_DIR>` | no (host corpus) |
+| `ab/` | A/B runs (with / without the gate) and `AB-REPORT-20261223.md`; scripts import `pi_engine` / `context_manager` | no (host) |
+| `gate/gen_samples.py` | archival generator for `samples.jsonl` (paths assume the old `tf_dca/` layout) | no (host) |
+| `pi-plugin/` | optional MCP server exposing `tf_context` / `tf_truth_check`; install steps in `pi-plugin/INSTALL.md` | yes |
+| `HANDOFF-*.md`, `RESPONSE-*.md` | the review notes this was built against (historical; see "Status" below) | — |
 
 Notes: paths, account names, personal amounts and host identifiers in the published material
-have been replaced with placeholders (`<WB_ROOT>`, `<AMOUNT>`, `~`, ...) before publication.
+have been replaced with placeholders (`<WB_ROOT>`, `<AMOUNT>`, `<TF_DCA>`, `~`, ...) before
+publication. `<TF_DCA>` is resolved by `truth_check.expand_path()` (override: env
+`TF_DCA_ROOT`). Other placeholders (`<SANDBOX>`, `<KB_DIR>`, `<INVESTMENT_OS>`) point at data
+that is not shipped, so those anchors stay `U_NOREF` / `U_STALE` by design.
 
 ## Running the pieces
 
-    python test_standalone.py        # 45 checks, exit 0 on pass — no host, no network
+    python test_standalone.py        # 52 checks, exit 0 on pass — no host, no network
+    python gate/eval_gate.py         # 64 evaluated / 11 skipped, verdict PASS, exit 0
+    python assertion_patrol.py       # dry-run; add --apply to write, --as-of to freeze time
+    python bench_gate.py             # writes bench_gate_result.json
 
 The smoke test covers: package import; the nine-state gate (T / F / X / U_NOREF / U_UNPARSED /
-U_UNCOVERED); the value-level claim check over `gate/samples.jsonl` (75 claims; the public copy
-skips the 25 file-anchored ones, whose fixture is not shipped, and runs 50); candidate
-annotation; timeout isolation + breaker; the truth-state / Context Item contract; a subprocess
-run with `WB_PCAPI_ROOT` pointing at a nonexistent directory (proves the core needs no host);
-and an AST check that `tf_dca_core/*.py` imports only the standard library (plus an optional
-`yaml`, which falls back to `DEFAULTS` when missing).
+U_UNCOVERED); the value-level claim check over `gate/samples.jsonl`; candidate annotation;
+timeout isolation + breaker; the truth-state / Context Item contract; a subprocess run with
+`WB_PCAPI_ROOT` pointing at a nonexistent directory (proves the core needs no host); an AST
+check that `tf_dca_core/*.py` imports only the standard library (plus an optional `yaml`,
+which falls back to `DEFAULTS` when missing); and the audit checks below.
+
+### What the public copy can and cannot reproduce
+
+`gate/samples.jsonl` has **75** claims. The public copy evaluates **64** and **explicitly
+skips 11 file-anchored claims** whose sources are not shipped (7 in the private design doc
+`design_v1.md`, 4 in the old `regress/wb-workbench/truth_check.py` mirror). Skips are listed
+in `gate/gate_eval_report.json` under `samples.skipped_file_anchors` and are not scored.
+
+- gate (public, 64 claims): pos T 27/27; neg wrong-number 10/10 → X; stale 7/7 → F/X;
+  conflict 10/10 detected; `neg_recall=1.0`, `pos_T_rate=1.0`, `u_rate=0.0`,
+  `expect_mismatches=[]` → **PASS**, exit 0. The report records LF-normalized sha256 of the
+  exact modules and rules snapshot used (equal to the git blob hashes), plus `repo_head`.
+- `bench_gate_result.json` is a machine snapshot for the same 64 claims (T 37 / F 6 / X 21).
+- patrol (dry-run): 5 assertions → 4 `U_STALE` + 1 `T`, injected drift caught 3/3; three
+  runs with the same `--as-of` are byte-identical.
+- `fts_report.json`, `ab/AB-REPORT-20261223.md`, `bench_gate_result`'s earlier timings and the
+  private-run `gate_eval_report` (75 claims, 35 pos / 30 neg, `n_neg=30`) came from a host
+  with the full private corpus/fixtures; they are **not** reproducible here. Host scripts
+  need `WB_PCAPI_ROOT` / `pi_engine` / `<KB_DIR>` and are kept for reference only.
 
 `regions.py` is the one piece that wants a host: with `WB_PCAPI_ROOT` set to the workbench,
 its resident/recall blocks are filled from real state and validated against the contract;
 without it those two checks are skipped with a NOTE.
-`bench_gate.py` writes the latency baseline to `bench_gate_result.json`.
-The `gate/` and `ab/` harnesses now import `tf_dca_core` directly (no mirrored copy of the
-modules is needed).
+
+## Plugin
+
+`pi-plugin/tf_dca_mcp.py` is a stdio MCP server with two tools: `tf_context(task)` and
+`tf_truth_check(claim)`. `tf_truth_check` and the plugin's `eval_claim()` reuse
+`tf_dca_core.truth_check.resolve_gate` (single truth implementation; rule value mismatch is
+returned as `X`). Tests:
+
+    python pi-plugin/test/hermes_func_test.py    # 20/20
+    python pi-plugin/test/run_robustness.py      # 10/10 (spawn-fail / timeout / malformed / reconnect / injection)
+
+Install / uninstall steps: `pi-plugin/INSTALL.md`.
+
+## Status (2026-12-30 audit fixes)
+
+Fixed: stale gate report hashes and FAIL-exit-0 (`eval_gate.py` now skips missing fixtures
+explicitly, exits 1 on FAIL, writes LF-normalized hashes); patrol is dry-run by default,
+resolves `<TF_DCA>`, supports `--as-of`; personal amounts removed from `ab/ab_online_result*.json`;
+plugin robustness script (bytes decode + injection round-trip) and core reuse; README numbers.
+
+Not done / not claimed: `budget_v2.json` (needs host token ledger), `weekly_metrics.md`
+(needs real answers), host-side rewiring of recall candidates to bound assertions, and the
+remaining placeholder paths (`<INVESTMENT_OS>`, `<KB_DIR>`). See
+`RESPONSE-hermes-review-20261223.md` for the per-item status.
 
 State is fail-open by design: if the gate cannot answer, callers are told "unknown", never
 "untrue".

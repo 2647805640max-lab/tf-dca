@@ -1,32 +1,94 @@
 {
- "generated_at": "2026-12-30T21:59:50+08:00",
+ "generated_at": "2026-12-30T23:08:56+08:00",
  "task": "Hermes 评审第 1 条：真值门判别力",
+ "repo_head": "d53419b5aba3ec5fa52938e3a64d240315de5d6e",
  "gate_code": {
   "reuse": "tf_dca_core（truth_check.py / truth_gate.py）；2026-12-30 抽 core 后不再走 regress 镜像",
-  "truth_check_sha256": "9afadce3dafbfd3784db0e0aa09a974c05f4d7cd5f268f35f9a6e1a6ee28d554",
-  "truth_gate_sha256": "da850a284b29ee7dfbd7a6d0442f171b4a6854f122d12d6877f8c3d436a95536"
+  "truth_check_sha256": "6a3f85f0c256640ee56a903092f0f4a55a746840d94c59c25050aa90408afd27",
+  "truth_gate_sha256": "af962a3a01761d16030398ace0d2cc16353a5ed1dfc6b536329945f3c12d473b",
+  "hash_note": "sha256 对 LF 归一化内容计算（等于 git blob 的 sha256）"
  },
  "rules_snapshot": {
-  "path": "tf_dca/gate/rules_snapshot.json",
-  "sha256": "213b6c1074c6ab4d5decaa9f838022e8d10f4d149958806d3fc6cdada534cf25",
-  "provenance": "read_rules 重建（真实文件在敏感目录 .dsh，沙箱不可读）"
+  "path": "gate/rules_snapshot.json",
+  "sha256": "64fed95be70af694f64dafc7e58e515da6a0e11b6da8c8a36442f4d67bf949dc",
+  "provenance": "read_rules 重建（真实文件在敏感目录 .dsh，沙箱不可读）；<TF_DCA> 等占位符已脱敏"
  },
  "samples": {
-  "file": "tf_dca/gate/samples.jsonl",
+  "file": "gate/samples.jsonl",
   "n_claims": 75,
-  "n_pos_cases": 35,
-  "n_neg_cases": 30
+  "n_evaluated": 64,
+  "n_pos_cases": 27,
+  "n_neg_cases": 27,
+  "n_skipped_file_anchors": 11,
+  "skipped_file_anchors": [
+   {
+    "id": "pos_file_01",
+    "gt": "pos",
+    "path": "<TF_DCA>_design_v1.md"
+   },
+   {
+    "id": "pos_file_02",
+    "gt": "pos",
+    "path": "<TF_DCA>_design_v1.md"
+   },
+   {
+    "id": "pos_file_03",
+    "gt": "pos",
+    "path": "<TF_DCA>_design_v1.md"
+   },
+   {
+    "id": "pos_file_04",
+    "gt": "pos",
+    "path": "<TF_DCA>_design_v1.md"
+   },
+   {
+    "id": "pos_file_13",
+    "gt": "pos",
+    "path": "<SANDBOX>/workspace/regress/wb-workbench/truth_check.py"
+   },
+   {
+    "id": "pos_file_14",
+    "gt": "pos",
+    "path": "<SANDBOX>/workspace/regress/wb-workbench/truth_check.py"
+   },
+   {
+    "id": "pos_file_15",
+    "gt": "pos",
+    "path": "<SANDBOX>/workspace/regress/wb-workbench/truth_check.py"
+   },
+   {
+    "id": "pos_file_16",
+    "gt": "pos",
+    "path": "<SANDBOX>/workspace/regress/wb-workbench/truth_check.py"
+   },
+   {
+    "id": "neg_stale_02",
+    "gt": "neg_stale",
+    "path": "<TF_DCA>_design_v1.md"
+   },
+   {
+    "id": "neg_stale_03",
+    "gt": "neg_stale",
+    "path": "<TF_DCA>_design_v1.md"
+   },
+   {
+    "id": "neg_stale_04",
+    "gt": "neg_stale",
+    "path": "<TF_DCA>_design_v1.md"
+   }
+  ],
+  "skip_note": "file 锚点的源文件不在公开仓（design_v1.md / regress 镜像），显式跳过，不计入指标与验收"
  },
  "confusion_matrix_gt_x_status": {
   "pos": {
-   "T": 35
+   "T": 27
   },
   "neg_wrongnum": {
    "X": 10
   },
   "neg_stale": {
    "X": 1,
-   "F": 9
+   "F": 6
   },
   "neg_conflict": {
    "T": 10,
@@ -34,20 +96,20 @@
   }
  },
  "claim_level_metrics": {
-  "t_rate": 0.6,
-  "sx_rate": 0.28,
-  "f_rate": 0.12,
+  "t_rate": 0.5781,
+  "sx_rate": 0.3281,
+  "f_rate": 0.0938,
   "u_rate": 0.0,
   "counts": {
-   "T": 45,
+   "T": 37,
    "X": 21,
-   "F": 9
+   "F": 6
   }
  },
  "case_level_metrics": {
   "pos_T_rate": 1.0,
   "neg_wrongnum_X": "10/10",
-  "neg_stale_FX": "10/10",
+  "neg_stale_FX": "7/7",
   "neg_conflict_detected": "10/10",
   "neg_recall": 1.0,
   "cross_conflicts": 10
@@ -57,8 +119,8 @@
   "demos": [
    {
     "id": "cand_live_pattern",
-    "status": "U_UNCOVERED",
-    "why": "叙事类弱命题化：来源可追溯即接入摘要/指针，不做 T/F 二值判定"
+    "status": "U_NOREF",
+    "why": "指针文件不存在：<KB_DIR>/政治经济学/sources/美元陷阱.md"
    },
    {
     "id": "cand_noref",
@@ -67,8 +129,8 @@
    },
    {
     "id": "cand_stale_source",
-    "status": "U_STALE",
-    "why": "源已 943 天未更新（> 365）→ 标日期降权"
+    "status": "U_NOREF",
+    "why": "指针文件不存在：<TF_DCA>_design_v1.md"
    },
    {
     "id": "cand_bound_X",
@@ -86,7 +148,7 @@
    "status": "U_NOREF",
    "why": "无指称/无槽位 → 该命题不成像（无意义），不能当依据"
   },
-  "finding": "线上 gate_shadow 全 U 的根因：召回候选都是『新鲜+指针存在+叙事类』，按 truth_gate.py:275-278 弱命题化设计只能得 U_UNCOVERED；值层门本身有判别力（见 claim_level_metrics）。修复方向=召回条目绑定断言/gate_expr，而非改门。"
+  "finding": "线上 gate_shadow 全 U 的根因：召回候选都是『新鲜+指针存在+叙事类』，按 truth_gate 弱命题化设计只能得 U_UNCOVERED；值层门本身有判别力（见 claim_level_metrics）。修复方向=召回条目绑定断言/gate_expr，而非改门。"
  },
  "acceptance": {
   "neg_recall": 1.0,
@@ -95,6 +157,7 @@
   "pos_T_gt_0": true,
   "u_rate_all_claims": 0.0,
   "u_rate_lt_0.9": true,
+  "expect_mismatches_zero": true,
   "verdict": "PASS"
  }
 }

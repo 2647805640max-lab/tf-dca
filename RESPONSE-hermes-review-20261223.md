@@ -19,3 +19,27 @@
 2. **2 字查询辅助**：trigram 切换后，福柯/韦伯类 2 字查询需 query 扩展或保留 unicode61 副索引。
 3. **回放测试**：--as-of 参数落地后跑 3 次逐字节相同验收（评审第 7 条）。
 4. gate_expr 路径沙箱内可执行但图内无「truth_check」卡 → U_NOREF（如实记录，非失败）。
+
+---
+
+## 2026-12-30 审计后状态更新（以本节为准；上文是 12-23 当时的应答，保留不改）
+
+审计发现：12-23 的"已完成"数字来自带私有 fixture 的环境；公开仓重跑时 `eval_gate.py`
+得 FAIL（25 条 file 锚点 → U_NOREF），报告里记录的 sha256 与提交代码不符；`patrol`
+一跑就把 5 条断言全改成 U_STALE。下面是修正后的状态。
+
+| # | 条目 | 现在的状态 | 证据 |
+|---|------|-----------|------|
+| 1 | 真值门判别力 | **公开仓可复现 PASS** | 75 条中 64 条可评（11 条 file 锚点源文件不在本仓，显式跳过并列入报告）；pos T 27/27、wrongnum 10/10 X、stale 7/7 F/X、conflict 10/10；neg_recall=1.0、u_rate=0.0、mismatch=0；`eval_gate.py` verdict=FAIL 时 exit 1。12-23 的全量 75 条 PASS 仍是私有环境结果，不再作为公开证据 |
+| 2 | 中文 FTS5 trigram | **仅报告，未复验** | `fts_compare.py` 需要 `<KB_DIR>` 语料（公开仓 0 文档），`fts_report.json` 是 12-23 快照；宿主索引是否已切 trigram 本仓无代码无证据 |
+| 3 | assertion 过期/漂移 | **机制可复现；已加安全开关** | `<TF_DCA>` 解析到仓库根；默认 dry-run（不写），`--apply` 才回写；公开仓 dry-run：4 U_STALE + 1 T、注入漂移 3/3；`--as-of` 4 次运行结果稳定 |
+| 4 | 内 9 态细分 | **完成** | core/contract 9 态 + `test_standalone.py` 覆盖 |
+| 5 | 预算统一账本 | **未做** | 无 `budget_v2.json`；`assembly_log` 的 per-zone token 全为 null（缺宿主账本），不能编造分位校准 |
+| 6 | anchored_rate 周报 | **未做** | 无 `weekly_metrics.md`；缺真实答案抽取链路 |
+| 7 | 冻结时钟可回放 | **完成** | `eval_gate.py --as-of`、`assertion_patrol.py --as-of`（+`--report-out`）；同一 `--as-of` 下 eval_gate 2 次、patrol 3 次输出逐字节相同（`test_standalone.py` 第 9 节） |
+| 8 | 召回原文当数据 | **部分** | 插件输出单行 JSON、task 在数据字段；宿主渲染层不在本仓，未验证 |
+| 9 | 复用/一致性 | **完成** | 插件 `eval_claim` 改为直接调 `tf_dca_core.truth_check.resolve_gate`（规则值不等返回 X），不再有第二套求值器；`gate/PROVENANCE.json` 更新为当前 rules 快照 hash |
+
+插件 HANDOFF 补交：`pi-plugin/INSTALL.md`、`RESPONSE-hermes-plugin-20261223.md`。
+仍未做：线上接线（wb-workbench 侧）、trigram 宿主落地、2 字查询、`<INVESTMENT_OS>`/`<KB_DIR>`
+占位路径对应的私有数据。

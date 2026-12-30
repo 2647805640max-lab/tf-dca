@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Hermes 独立功能/健壮性验收：TF-DCA MCP stdio 插件 (tf_dca_mcp.py)
 
-不依赖 pi 写的 run_robustness.py（那只跑到 S4b 就因 bytes 不可 JSON 序列化自己崩了）。
+不依赖 pi 写的 run_robustness.py（2026-12-30 已修 bytes 解码，10/10；本文件独立复核）。
 判据：所有 stdout 行必须是合法 JSON-RPC；任何非法输入不崩；fail-open；2 工具 schema 正确。
 """
 import json, os, queue, shutil, subprocess, sys, tempfile, threading, time
@@ -161,6 +161,9 @@ tmp = tempfile.mkdtemp(prefix="tfdca_nodata_")
 try:
     srv = os.path.join(tmp, "tf_dca_mcp.py")
     shutil.copy(SERVER, srv)          # 无 gate/、无 assertions/ 的孤立副本
+    # 2026-12-30：插件已改为复用 tf_dca_core.truth_check（不再自带求值器），
+    # 孤立副本只删**数据**（gate/、assertions/），代码依赖的 core 包要一并带上。
+    shutil.copytree(os.path.join(os.path.dirname(PLUGIN), "tf_dca_core"), os.path.join(tmp, "tf_dca_core"))
     c2 = Client(server=srv, cwd=tmp)
     r2 = c2.req("initialize", {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "h", "version": "0"}})
     r3 = c2.call("tf_context", {"task": "风险仓硬顶是多少"})

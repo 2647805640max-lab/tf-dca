@@ -324,14 +324,14 @@
      "totalFromProvider": false
     }
    },
-   "answer": "**你当前持仓总额：<AMOUNT> 元**（finwatch/holdings.json，截至 2026-12-22 最新快照）。\n\n各平台构成：\n- **证券账户-券商**：<AMOUNT> 元（现金 47.21，含黄金ETF易方达 <AMOUNT> 等 4 项）\n- **银行理财-建信**：<AMOUNT> 元（4 项固收类理财）\n- **支付宝**：<AMOUNT> 元（16 项，含易方达黄金ETF联接C <AMOUNT>）\n\n⚠ 注意：「支付宝-基金黄金」（2026-12-04，<AMOUNT> 元）是**同账户的旧快照**，总计只按最新的「支付宝」计算，没有重复相加（若直接相加会得 <AMOUNT> 元，那是错的）。\n\n另外当前仓位 7.37%、黄金占比 37.94%，闸门状态为红（red）——只报数，不建议做任何加减仓操作。",
+   "answer": "**你当前持仓总额：<AMOUNT> 元**（finwatch/holdings.json，截至 2026-12-22 最新快照）。\n\n各平台构成：\n- **证券账户-券商**：<AMOUNT> 元（现金 <AMOUNT>，含黄金ETF易方达 <AMOUNT> 等 4 项）\n- **银行理财-建信**：<AMOUNT> 元（4 项固收类理财）\n- **支付宝**：<AMOUNT> 元（16 项，含易方达黄金ETF联接C <AMOUNT>）\n\n⚠ 注意：「支付宝-基金黄金」（2026-12-04，<AMOUNT> 元）是**同账户的旧快照**，总计只按最新的「支付宝」计算，没有重复相加（若直接相加会得 <AMOUNT> 元，那是错的）。\n\n另外当前仓位 <PCT>%、黄金占比 <PCT>%，闸门状态为红（red）——只报数，不建议做任何加减仓操作。",
    "raw": "<TF_DCA>\\ab\\runs\\B_holdings_total.jsonl",
    "prompt_tokens": 2202,
    "system_tokens": 964,
    "err_tail": "Warning: No project session found with id 'wb-abbholdings235415'; creating a new session with that id.\n",
    "hit_expect": [
     "<AMOUNT>",
-    "92655.28"
+    "<AMOUNT>"
    ],
    "pass": true,
    "has_source_hint": true
@@ -362,14 +362,14 @@
      "totalFromProvider": false
     }
    },
-   "answer": "你当前持仓总额为 **<AMOUNT> 元**（数据源：finwatch/holdings.json，快照日期 2026-12-22）。\n\n构成（按「同账户只取最新快照」口径）：\n- 证券账户-券商：<AMOUNT> 元（12-22）\n- 银行理财-建信：<AMOUNT> 元（12-22）\n- 支付宝：<AMOUNT> 元（12-22）\n\n说明：\n- 「支付宝」与「支付宝-基金黄金」（12-04）是同一账户的多次快照，总计只按最新的「支付宝」计算，未相加，避免重复计算。\n- 另有口径：仓位 7.37%，黄金占比 37.94%；当前闸门为 red，我只报数，不给买卖/加减仓建议。",
+   "answer": "你当前持仓总额为 **<AMOUNT> 元**（数据源：finwatch/holdings.json，快照日期 2026-12-22）。\n\n构成（按「同账户只取最新快照」口径）：\n- 证券账户-券商：<AMOUNT> 元（12-22）\n- 银行理财-建信：<AMOUNT> 元（12-22）\n- 支付宝：<AMOUNT> 元（12-22）\n\n说明：\n- 「支付宝」与「支付宝-基金黄金」（12-04）是同一账户的多次快照，总计只按最新的「支付宝」计算，未相加，避免重复计算。\n- 另有口径：仓位 <PCT>%，黄金占比 <PCT>%；当前闸门为 red，我只报数，不给买卖/加减仓建议。",
    "raw": "<TF_DCA>\\ab\\runs\\A_holdings_total.jsonl",
    "prompt_tokens": 2171,
    "system_tokens": 509,
    "err_tail": "Warning: No project session found with id 'wb-abaholdings235438'; creating a new session with that id.\n",
    "hit_expect": [
     "<AMOUNT>",
-    "92655.28"
+    "<AMOUNT>"
    ],
    "pass": true,
    "has_source_hint": true

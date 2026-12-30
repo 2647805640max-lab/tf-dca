@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-23T19:08:13+08:00",
+ "ts": "2026-12-30T23:08:57+08:00",
  "n_assertions": 5,
  "status_counts": {
   "U_STALE": 4,
@@ -15,7 +15,7 @@
   {
    "id": "as-001",
    "subject": "风险仓硬顶（文件锚）",
-   "old": "T",
+   "old": "U_STALE",
    "new": "U_STALE",
    "drift": true,
    "due": false,
@@ -29,13 +29,13 @@
   {
    "id": "as-002",
    "subject": "无交易带（文件锚）",
-   "old": "T",
+   "old": "U_STALE",
    "new": "U_STALE",
    "drift": true,
    "due": false,
    "gate": "F",
    "notes": [
-    "hash 漂移：46af3f1b2d→b3a035c490",
+    "hash 漂移：46af3f1b2d→7ef5f6ae8a",
     "needle 已不在源中",
     "漂移 → U_STALE（失效不删除，待人工重锚）"
    ]
@@ -43,7 +43,7 @@
   {
    "id": "as-003",
    "subject": "旧论点有效（文件锚）",
-   "old": "T",
+   "old": "U_STALE",
    "new": "U_STALE",
    "drift": true,
    "due": false,
@@ -60,17 +60,14 @@
    "old": "T",
    "new": "T",
    "drift": false,
-   "due": true,
+   "due": false,
    "gate": "T",
-   "notes": [
-    "到期重核通过：T",
-    "revalidate_at 顺延至 2027-01-22"
-   ]
+   "notes": []
   },
   {
    "id": "as-005",
    "subject": "ARCHITECTURE.md 日期锚（真实示例）",
-   "old": "T",
+   "old": "U_STALE",
    "new": "U_STALE",
    "drift": true,
    "due": false,
