@@ -1,7 +1,7 @@
 # 红队 / 泛化审计报告（修复复核版）：TF-DCA 命题编译层（2026-12-31）
 
 - 审计员：`reviewer`（独立于各模块 owner；task-5）
-- 仓库：`C:\Users\26478\projects\_publish\tf-dca`，分支 `feat/proposition-compiler`，HEAD `60813ac`（新模块尚未提交，以下用文件哈希锁定被审版本）
+- 仓库：`<repo>`，分支 `feat/proposition-compiler`，HEAD `60813ac`（新模块尚未提交，以下用文件哈希锁定被审版本）
 - 审计轮次：
   1. **初轮**（被审：`context_compiler.py` `FC738CF889D4F64B`、规格 `3E166107D4A8FFEA`、本测试 `D336A044F963F6B0`）：143 PASS / 0 FAIL / **6 XFAIL**（X1a、X1b、X2、X3、X4、X5）。
   2. **修复复核轮（本报告结论）**：compiler 修 X1/X3/X4/X5；lead 裁决 X2 为 §1 严格点值并修订规格 §4/§5；初轮后又发现 X6（候选自带 `assessment.as_of` 可覆盖「缺省当前时间」），lead 确认为真 bug，compiler 再修，X6 一并转正式断言。**最终 164 PASS / 0 FAIL / 0 XFAIL / 0 XPASS**。
@@ -166,7 +166,7 @@
 ## 7. 复现
 
 ```powershell
-cd C:\Users\26478\projects\_publish\tf-dca
+cd <repo>
 python tests/test_redteam_compiler.py
 # 最终：exit 0
 # PASSED (confirmed properties): 164

@@ -191,7 +191,8 @@ add(P("U-NOSRC", "文房制墨", "松烟墨坊", "老墨存世量", v_ns, "锭",
       evidence=[ev("E-NOSRC", "supports", trusted=True, verification="verified")],
       raw_text="松烟墨坊老墨存世量约%d锭，仅见于口述，未留下可追溯出处。" % v_ns,
       raw_source="", raw_locator=""),
-    "U_NOREF", "unverifiable", "verified")
+    # 2026-12-31 修订：无来源的自报 verified 不再把 verification_status 抬成 verified
+    "U_NOREF", "unverifiable", "unverified")
 add(P("U-UNVER-SUPPORT", "文房制墨", "松烟墨坊", "松烟产量", v_unver, "担",
       evidence=[ev("E-UNVER", "supports", trusted=True, verification="unverified",
                    source="老匠人口述", locator="录音:5")],
@@ -418,11 +419,19 @@ def oracle_es(ev_list):
 
 
 def oracle_vs(ev_list):
+    # 2026-12-31 修订：只有「有来源 + stance 合法 + 未失败」的 trusted+verified 证据
+    # 才能把 verification_status 抬成 verified（无来源/非法 stance 的自报 verified 不计）。
     def ver(e):
         return str(e.get("verification", "")).lower() if isinstance(e, dict) else ""
-    if any(isinstance(e, dict) and e.get("trusted") is True and ver(e) == "verified"
-           for e in ev_list):
-        return "verified"
+    for e in ev_list:
+        if not isinstance(e, dict) or not _src(e):
+            continue
+        if e.get("stance") not in ("supports", "opposes"):
+            continue
+        if ver(e) in ("failed", "timeout", "unparsed"):
+            continue
+        if e.get("trusted") is True and ver(e) == "verified":
+            return "verified"
     for v in ("failed", "timeout", "unparsed"):
         if any(ver(e) == v for e in ev_list):
             return v
@@ -480,6 +489,11 @@ def oracle_tag(pid, region):
     truth, es, vs, _tm = ORACLE[pid]
     p = PROPS[pid]
     if region == "core":
+        # 2026-12-31 修订：已核验的未来/无日期命题不再用裸 [T] 表达
+        if _tm == "future":
+            return "[T-未来]"
+        if _tm == "unknown":
+            return "[T-时间未明确]"
         return "[T]"
     if region == "conflict":
         return "[冲突]"
@@ -646,6 +660,8 @@ for _task_def in TASKS:
 
 HEADER_TO_REGION = {v: k for k, v in cc.REGION_HEADERS.items()}
 SUPPORT_TAGS = {"[支持-未核验]", "[S-过期]", "[反对-未核验]", "[反对-已核验]"}
+# 2026-12-31：core 区三种标签（[T] 仅限时间明确且非未来的已核验命题）
+CORE_TAGS = {"[T]", "[T-未来]", "[T-时间未明确]"}
 SUPP_TAGS = {"[背景]", "[约束]"}
 DEDUP_EXPECTED = {"DUP-1": "DUP-2"}
 
@@ -744,7 +760,7 @@ def audit_result(o, budget, task, ids, members, groups, expected_dedup):
                 tag = tag_of(l)
                 if not l.endswith("）"):
                     errs.append("entry line not closed (truncated?): %s" % l[:40])
-                if r == "core" and tag != "[T]":
+                if r == "core" and tag not in CORE_TAGS:
                     errs.append("core tag %s" % tag)
                 if r == "conflict" and tag != "[冲突]":
                     errs.append("conflict tag %s" % tag)
@@ -754,15 +770,15 @@ def audit_result(o, budget, task, ids, members, groups, expected_dedup):
                     errs.append("support tag %s" % tag)
                 if r == "supplement" and tag not in SUPP_TAGS:
                     errs.append("supplement tag %s" % tag)
-                if r != "core" and tag == "[T]":
-                    errs.append("[T] outside core (%s)" % r)
+                if r != "core" and tag in CORE_TAGS:
+                    errs.append("core tag %s outside core" % tag)
         ub = "\n".join(blocks["unknown"])
-        if "[T]" in ub or "[F]" in ub or "假" in ub:
+        if any(t in ub for t in CORE_TAGS) or "[F]" in ub or "假" in ub:
             errs.append("unknown block rendered as T/F/假")
         for r in ("support", "conflict", "unknown", "supplement"):
             for l in entry_lines(blocks, r):
-                if tag_of(l) == "[T]":
-                    errs.append("[T] entry outside core")
+                if tag_of(l) in CORE_TAGS:
+                    errs.append("core-tag entry outside core")
 
     # (b) 冲突组成对/整组原子性
     for grp in groups:
@@ -1401,11 +1417,11 @@ _q_es = _qa["assessment"]["evidence_status"]
 _q_vs = _qa["assessment"]["verification_status"]
 _x3_lines = [l for l in _qo["text"].splitlines() if l.startswith("- [") and "试墨作坊" in l]
 _x3_line = _x3_lines[0] if len(_x3_lines) == 1 else ""
-_x3_ok = (_q_es == "supported" and _q_vs == "verified" and
+_x3_ok = (_q_es == "supported" and _q_vs == "unverified" and
           _qo["regions"]["support"] == ["X3"] and not _qo["regions"]["core"] and
           _x3_line.startswith("- [支持-未核验] ") and
-          "[支持-已核验]" not in _qo["text"] and "证据：supported/verified" in _x3_line)
-check("X3 fixed: es=supported/vs=verified labeled [支持-未核验] and kept in support (not core)",
+          "[支持-已核验]" not in _qo["text"] and "证据：supported/unverified" in _x3_line)
+check("X3 fixed: es=supported/vs=unverified labeled [支持-未核验] and kept in support (not core)",
       _x3_ok, "es=%s vs=%s regions=%s line=%s" %
       (_q_es, _q_vs, {k: v for k, v in _qo["regions"].items() if v}, _x3_line[:100]))
 
@@ -1458,11 +1474,11 @@ _p5_props = asm.assess_many([_p5a, _p5b], as_of=AS_OF)
 _o5 = cc.compile_context({"id": "X5", "question": "清河文庙藏经阁存世宋版卷数",
                           "task_type": "lookup", "focus": ["清河文庙藏经阁", "存世宋版卷数"],
                           "as_of": AS_OF}, _p5_props, budget_tokens=900)
-_l5 = [l for l in _o5["text"].splitlines() if l.startswith("- [T] ")]
+_l5 = [l for l in _o5["text"].splitlines() if l.startswith("- [T")]
 _line5 = _l5[0] if len(_l5) == 1 else ""
 _x5_ok = (_o5["regions"]["core"] == ["X5-A"] and
           _o5["manifest"]["deduped"] == {"X5-B": "X5-A"} and
-          _line5.startswith("- [T] 清河文庙藏经阁存世宋版共%d卷。" % v_df1) and
+          _line5.startswith("- [T-时间未明确] 清河文庙藏经阁存世宋版共%d卷。" % v_df1) and
           "来源：SD-权威清点册 权威:1；另见来源：" in _line5 and
           "EV-权威清点册 ev:x5a" in _line5 and "SD-网络整理帖 转述:9" in _line5 and
           "EV-网络整理帖 ev:x5b" in _line5 and "尚未核对原册" not in _line5)

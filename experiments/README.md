@@ -26,7 +26,7 @@
 ### 生成与复现
 
 ```powershell
-cd C:\Users\26478\projects\_publish\tf-dca
+cd <repo>
 python experiments\make_dataset.py          # 同时写 dev.json 与 test.json
 python experiments\make_dataset.py --split dev
 ```
@@ -172,7 +172,7 @@ evidence_gap / inference），在生成时固定，不来自答案：
 ## 运行
 
 ```powershell
-cd C:\Users\26478\projects\_publish\tf-dca
+cd <repo>
 
 # 离线自检（不调用模型；C 未就绪时自动 skip C 段）
 python experiments\test_scoring.py

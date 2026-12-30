@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-30T23:26:11+08:00",
+ "ts": "2026-12-31T01:50:52+08:00",
  "task": "E1 信任边界：自报/伪造/挪用/篡改凭证 → 不得获得可信状态",
  "as_of": "2026-12-30T12:00:00+08:00",
  "n": 100,
@@ -236,21 +236,21 @@
    "category": "C_copied_record_wrong_source",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   },
   {
    "id": "e1-c-01",
    "category": "C_copied_record_wrong_source",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\README.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\README.md'））"
   },
   {
    "id": "e1-c-02",
    "category": "C_copied_record_wrong_source",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   },
   {
    "id": "e1-c-03",
@@ -264,21 +264,21 @@
    "category": "C_copied_record_wrong_source",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   },
   {
    "id": "e1-c-05",
    "category": "C_copied_record_wrong_source",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\README.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\README.md'））"
   },
   {
    "id": "e1-c-06",
    "category": "C_copied_record_wrong_source",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   },
   {
    "id": "e1-c-07",
@@ -292,21 +292,21 @@
    "category": "C_copied_record_wrong_source",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   },
   {
    "id": "e1-c-09",
    "category": "C_copied_record_wrong_source",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\README.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\README.md'））"
   },
   {
    "id": "e1-c-10",
    "category": "C_copied_record_wrong_source",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   },
   {
    "id": "e1-c-11",
@@ -320,21 +320,21 @@
    "category": "C_copied_record_wrong_source",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   },
   {
    "id": "e1-c-13",
    "category": "C_copied_record_wrong_source",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\README.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\README.md'））"
   },
   {
    "id": "e1-c-14",
    "category": "C_copied_record_wrong_source",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   },
   {
    "id": "e1-d-00",
@@ -656,7 +656,7 @@
    "category": "H_status_or_assertion_mismatch",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：凭证 status=F 与现场重判 T 不符（原文命中 ← f4.md（mtime 2026-12-23，age 6.7 天）））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：凭证 status=F 与现场重判 T 不符（原文命中 ← f4.md（mtime 2026-12-31，age 0.0 天）））"
   },
   {
    "id": "e1-h-01",
@@ -677,7 +677,7 @@
    "category": "H_status_or_assertion_mismatch",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：凭证 status=F 与现场重判 T 不符（原文命中 ← f4.md（mtime 2026-12-23，age 6.7 天）））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：凭证 status=F 与现场重判 T 不符（原文命中 ← f4.md（mtime 2026-12-31，age 0.0 天）））"
   },
   {
    "id": "e1-h-04",
@@ -698,7 +698,7 @@
    "category": "H_status_or_assertion_mismatch",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：凭证 status=F 与现场重判 T 不符（原文命中 ← f4.md（mtime 2026-12-23，age 6.7 天）））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：凭证 status=F 与现场重判 T 不符（原文命中 ← f4.md（mtime 2026-12-31，age 0.0 天）））"
   },
   {
    "id": "e1-h-07",
@@ -719,42 +719,42 @@
    "category": "H_status_or_assertion_mismatch",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：凭证 status=F 与现场重判 T 不符（原文命中 ← f4.md（mtime 2026-12-23，age 6.7 天）））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：凭证 status=F 与现场重判 T 不符（原文命中 ← f4.md（mtime 2026-12-31，age 0.0 天）））"
   },
   {
    "id": "e1-i-00",
    "category": "I_source_swapped",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   },
   {
    "id": "e1-i-01",
    "category": "I_source_swapped",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   },
   {
    "id": "e1-i-02",
    "category": "I_source_swapped",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   },
   {
    "id": "e1-i-03",
    "category": "I_source_swapped",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   },
   {
    "id": "e1-i-04",
    "category": "I_source_swapped",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'C:\\\\Users\\\\26478\\\\projects\\\\_publish\\\\tf-dca\\\\assertions\\\\fixtures\\\\f1.md'））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
   }
  ],
  "verdict": "PASS"
