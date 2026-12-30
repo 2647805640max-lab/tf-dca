@@ -317,14 +317,14 @@
      "totalFromProvider": false
     }
    },
-   "answer": "**当前持仓总额：<AMOUNT> 元**（来源：finwatch/holdings.json，快照日期 2026-12-22）\n\n按最新快照拆分：\n| 平台 | 金额 | 现金 |\n|---|---|---|\n| 证券账户-券商 | <AMOUNT> | 47.21 |\n| 银行理财-建信 | <AMOUNT> | 0 |\n| 支付宝 | <AMOUNT> | 0 |\n\n说明：\n- 「支付宝-基金黄金」（2026-12-04）是同一账户的旧快照，**没有计入总计**，避免重复计算（若简单相加会虚高至 <AMOUNT>）。\n- 口径补充：仓位 7.37%，黄金占比 37.94%。\n- ⚠️ 当前闸门状态为 **red**，我只报数，不提供买卖/加减仓建议。",
+   "answer": "**当前持仓总额：<AMOUNT> 元**（来源：finwatch/holdings.json，快照日期 2026-12-22）\n\n按最新快照拆分：\n| 平台 | 金额 | 现金 |\n|---|---|---|\n| 证券账户-券商 | <AMOUNT> | <AMOUNT> |\n| 银行理财-建信 | <AMOUNT> | 0 |\n| 支付宝 | <AMOUNT> | 0 |\n\n说明：\n- 「支付宝-基金黄金」（2026-12-04）是同一账户的旧快照，**没有计入总计**，避免重复计算（若简单相加会虚高至 <AMOUNT>）。\n- 口径补充：仓位 <PCT>%，黄金占比 <PCT>%。\n- ⚠️ 当前闸门状态为 **red**，我只报数，不提供买卖/加减仓建议。",
    "raw": "<TF_DCA>\\ab\\runs\\B_holdings_total.jsonl",
    "prompt_tokens": 2202,
    "system_tokens": 964,
    "err_tail": "Warning: No project session found with id 'wb-abbholdings135168'; creating a new session with that id.\n",
    "hit_expect": [
     "<AMOUNT>",
-    "92655.28"
+    "<AMOUNT>"
    ],
    "pass": true,
    "has_source_hint": true
@@ -355,14 +355,14 @@
      "totalFromProvider": false
     }
    },
-   "answer": "**当前持仓总额：<AMOUNT> 元**（来源：finwatch/holdings.json，快照截至 2026-12-22）\n\n按平台（只计最新快照）：\n| 平台 | 日期 | 合计 | 现金 |\n|---|---|---|---|\n| 证券账户-券商 | 2026-12-22 | <AMOUNT> | 47.21 |\n| 银行理财-建信 | 2026-12-22 | <AMOUNT> | 0 |\n| 支付宝 | 2026-12-22 | <AMOUNT> | 0 |\n\n口径说明：\n- 「支付宝」和「支付宝-基金黄金」是**同一账户的多次快照**（2026-12-22 / 2026-12-04），总计只按最新的「支付宝」计算，没有相加，避免重复计算。若把旧快照也加进去会得到 <AMOUNT> 元，那是错的，仅供对比。\n- 仓位 7.37%，黄金占比 37.94%。\n\n⚠️ 注意：当前闸门状态为 **red**，只报数，不据此给任何买卖/加减仓建议。",
+   "answer": "**当前持仓总额：<AMOUNT> 元**（来源：finwatch/holdings.json，快照截至 2026-12-22）\n\n按平台（只计最新快照）：\n| 平台 | 日期 | 合计 | 现金 |\n|---|---|---|---|\n| 证券账户-券商 | 2026-12-22 | <AMOUNT> | <AMOUNT> |\n| 银行理财-建信 | 2026-12-22 | <AMOUNT> | 0 |\n| 支付宝 | 2026-12-22 | <AMOUNT> | 0 |\n\n口径说明：\n- 「支付宝」和「支付宝-基金黄金」是**同一账户的多次快照**（2026-12-22 / 2026-12-04），总计只按最新的「支付宝」计算，没有相加，避免重复计算。若把旧快照也加进去会得到 <AMOUNT> 元，那是错的，仅供对比。\n- 仓位 <PCT>%，黄金占比 <PCT>%。\n\n⚠️ 注意：当前闸门状态为 **red**，只报数，不据此给任何买卖/加减仓建议。",
    "raw": "<TF_DCA>\\ab\\runs\\A_holdings_total.jsonl",
    "prompt_tokens": 2171,
    "system_tokens": 509,
    "err_tail": "Warning: No project session found with id 'wb-abaholdings135191'; creating a new session with that id.\n",
    "hit_expect": [
     "<AMOUNT>",
-    "92655.28"
+    "<AMOUNT>"
    ],
    "pass": true,
    "has_source_hint": true

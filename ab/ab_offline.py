@@ -50,7 +50,8 @@ def resident(arm):
 
 def mcp_tool_tokens():
     """tf_dca MCP server tools/list 的 schema 估 token(逐工具)。"""
-    srv = os.path.join("<TF_DCA>\\pi-plugin", "tf_dca_mcp.py")
+    srv = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       "pi-plugin", "tf_dca_mcp.py")
     p = subprocess.Popen([sys.executable, srv], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                          text=True, encoding="utf-8")
     def send(o):

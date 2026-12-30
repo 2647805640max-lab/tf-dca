@@ -5,7 +5,7 @@
   · 独立 Python 进程（stdio），mcp.json 一行注册；拔插 = 删条目或 enabled:false
   · 工具面 2 个：tf_context(task) / tf_truth_check(claim)
   · 数据源（只读）：tf_dca/gate/rules_snapshot.json + tf_dca/assertions/*.jsonl
-  · 语义对齐 truth_check v1 值层：T/S 可引用；X 两边都报；U 只进参考区
+  · 单条核验直接复用 tf_dca_core.truth_check（9 态，唯一判定实现）；tf_context 分区 T/S 可引用、X 两边都报、U 只进参考区
   · fail-open：任何内部错误 → 结构化错误文本（isError:true），进程不崩，pi 照常跑
   · 输出一律 JSON（ensure_ascii=True，防 Windows gbk 管道）；一律当数据，不进指令位
 """
@@ -22,6 +22,13 @@ TF = os.path.dirname(HERE)                                  # .../tf_dca
 RULES_SNAP = os.path.join(TF, "gate", "rules_snapshot.json")
 ASSERTIONS = os.path.join(TF, "assertions", "assertions.jsonl")
 MAX_AGE_DAYS = 120    # 对齐 truth_check.MAX_STALE_DAYS
+
+# 2026-12-30 审计后：单条断言核验不再维护第二套求值器，直接复用 tf_dca_core.truth_check。
+# truth_check 在 import 时读 WB_RULES_PATH，所以必须先设 env 再 import。
+os.environ["WB_RULES_PATH"] = RULES_SNAP
+if TF not in sys.path:
+    sys.path.insert(0, TF)
+from tf_dca_core import truth_check as _tc  # noqa: E402
 
 RULE_LABELS = {
     "maxPositionPct": "风险仓硬顶", "targetPositionPct": "目标仓位",
@@ -77,61 +84,29 @@ def _load_assertions():
     return out
 
 def eval_claim(claim):
-    """内置求值器（语义对齐 truth_check v1 值层）。
+    """单条断言核验：复用 tf_dca_core.truth_check.resolve_gate（唯一判定实现）。
+
     claim: {"source":"rules","key":...} 或 {"source":"file","path":...,"contains":...}
-    返回 {status, current/why, source, as_of, age_days}；status ∈ T/S/F/U_NOREF/U_UNCOVERED。"""
-    src = (claim or {}).get("source")
-    if src == "rules":
-        key = claim.get("key")
-        rules, meta = _load_rules()
-        if key not in rules:
-            return dict({"status": "U_UNCOVERED",
-                         "why": "快照无此键：%s" % key}, **meta)
-        val = rules[key]
-        st = "T" if (meta.get("age_days") or 0) <= MAX_AGE_DAYS else "S"
-        out = dict({"status": st, "current": val, "key": key,
-                    "label": RULE_LABELS.get(key, key),
-                    "why": "快照值，age %s 天 ≤/%s 天" % (meta.get("age_days"), MAX_AGE_DAYS)}, **meta)
-        # 2026-12-23 Hermes 修复：声明带 value 时必须真的比值（原实现忽略 value → 999 也判 T）
-        if "value" in claim:
-            want = claim.get("value")
-            try:
-                if isinstance(val, bool) or isinstance(want, bool):
-                    eq = isinstance(want, bool) and bool(val) == bool(want)
-                else:
-                    tol = float(claim.get("tolerance") or 1e-6)
-                    eq = abs(float(val) - float(want)) <= tol
-            except Exception:
-                eq = str(val).strip().lower() == str(want).strip().lower()
-            if not eq:
-                out.update({"status": "F", "claimed": want,
-                            "why": "声明值 %r ≠ 快照值 %r（快照 age %s 天）"
-                                   % (want, val, meta.get("age_days"))})
-            else:
-                out["why"] = "声明值 = 快照值，age %s 天 ≤/%s 天" % (meta.get("age_days"), MAX_AGE_DAYS)
-        return out
-    if src == "file":
-        path = claim.get("path")
-        if not path or not os.path.exists(path):
-            return {"status": "U_NOREF", "why": "源文件不存在：%s" % path,
-                    "source": path}
-        try:
-            with open(path, encoding="utf-8", errors="replace") as f:
-                txt = f.read()
-        except Exception as e:
-            return {"status": "U_NOREF", "why": "源不可读：%r" % (e,),
-                    "source": path}
-        needle = claim.get("contains")
-        mt = os.path.getmtime(path)
-        age = int((time.time() - mt) // 86400)
-        as_of = datetime.fromtimestamp(mt).strftime("%Y-%m-%d")
-        if needle and needle not in txt:
-            return {"status": "F", "why": "needle 不在源中", "source": path,
-                    "as_of": as_of, "age_days": age}
-        st = "T" if age <= MAX_AGE_DAYS else "S"
-        return {"status": st, "current": needle, "source": path,
-                "as_of": as_of, "age_days": age, "why": "文件 contains 命中"}
-    return {"status": "U_UNCOVERED", "why": "未知 source：%r" % (src,)}
+    返回 {status, current, why, source, as_of, age_days}；status 即 core 的 9 态
+    （T/S/F/X/U_NOREF/U_UNCOVERED/U_UNPARSED/…）。规则声明值不等时 core 给 X（冲突）。
+    """
+    claim = claim if isinstance(claim, dict) else {}
+    c = dict(claim)
+    if c.get("source") == "file":
+        c["path"] = _tc.expand_path(c.get("path"))
+    rules, meta = _tc.load_rules()
+    status, current, why = _tc.resolve_gate(c, rules, meta)
+    _, pmeta = _load_rules()
+    out = {"status": status, "why": why, "current": current,
+           "as_of": pmeta.get("as_of"), "age_days": pmeta.get("age_days")}
+    if c.get("source") == "file":
+        out["source"] = c.get("path")
+    else:
+        out["source"] = "tf_dca/gate/rules_snapshot.json"
+        out["key"] = c.get("key")
+        out["label"] = RULE_LABELS.get(c.get("key"), c.get("key"))
+        out["real_mtime"] = pmeta.get("real_mtime", "")
+    return out
 
 def _nums(s):
     return [x.replace(",", "") for x in re.findall(r"(\d[\d,\.]*)\s*%?", s or "")]
@@ -238,7 +213,7 @@ TOOLS = [
     {"name": "tf_truth_check",
      "description": ("[tf-dca v0.1.0] 核验单条断言：{\"source\":\"rules\",\"key\":\"maxPositionPct\"} "
                      "或 {\"source\":\"file\",\"path\":\"...\",\"contains\":\"...\"} "
-                     "→ 值层状态 T/S/F/U_NOREF/U_UNCOVERED（带来源+日期+age）。"),
+                     "→ 九态（T/S/F/X/U_*；声明值不等给 X）（带来源+日期+age）。"),
      "inputSchema": {"type": "object",
                      "properties": {"claim": {
                          "type": "object",
