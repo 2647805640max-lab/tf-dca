@@ -29,9 +29,8 @@
      → 若它 stance=supports 且有来源，则是「未核验支持」→ supported/U_UNCOVERED；
      不是 unverifiable。只有 verification 为 failed/timeout/unparsed 或 stance
      非法/非 dict 才不参与计数。
-  3. verification_status 按字面「所有证据里只要是 trusted+verified → verified」：
-     不看 source（无来源的 verified 项仍可让 verification_status=verified，但
-     evidence_status 会是 unverifiable，九态按规则 3 → U_NOREF）。
+  3. verification_status 只由可用证据产生：必须有来源、合法 stance、且不属于
+     failed/timeout/unparsed；无来源或非法 stance 的自报 verified 不得影响它。
   4. 旧九态规则 1「任一 evidence verification in ("timeout",) → U_TIMEOUT」优先于
      其它所有规则，且不要求 source/trusted；timeout 先于 unparsed。verification
      = "failed" 不在规则 1 里，只会让 verification_status=failed。
@@ -212,9 +211,6 @@ def _scan(evidence, require_trusted=True):
             info["unparsed"] += 1
         elif ver == "failed":
             info["failed"] += 1
-        verified = _is_verified(ev, ver, require_trusted)
-        if verified:
-            info["any_trusted_verified"] = True
         if not _has_source(ev):
             info["no_source"] += 1
             continue
@@ -225,6 +221,11 @@ def _scan(evidence, require_trusted=True):
         if ver in _FAILED_VERIFICATIONS:
             continue                     # 失败/超时/未解析：不作为支持或反对
         info["usable"] += 1
+        verified = _is_verified(ev, ver, require_trusted)
+        # 只有来源、stance 均有效且未失败的证据，才有资格影响核验状态。
+        # 无来源/非法方向的自报 verified 不能给另一条未核验证据“借用”核验资格。
+        if verified:
+            info["any_trusted_verified"] = True
         if stance == _SUPPORTS:
             info["supports"] += 1
             if verified:
@@ -324,9 +325,12 @@ def derive_legacy(assessment, prop):
     es = a.get("evidence_status")
     if es is None:
         es = evidence_status(ev)
+    # 对 F 必须使用本次从原始 evidence 得到的“已核验反对”计数。
+    # 不允许调用方提供的全局 verification_status 被未核验 opposed 借用。
+    scan_info = _scan(ev)
     vs = a.get("verification_status")
     if vs is None:
-        vs = _verification_status(_scan(ev))
+        vs = _verification_status(scan_info)
     ts = a.get("temporal_status")
     if ts is None:
         ts = temporal_status(p, as_of=a.get("as_of"))
@@ -339,7 +343,7 @@ def derive_legacy(assessment, prop):
         return "S"
     if es == "verified":                 # 规则 5
         return "T"
-    if es == "opposed" and vs == "verified":  # 规则 6
+    if es == "opposed" and scan_info["verified_opposes"] > 0:  # 规则 6
         return "F"
     return "U_UNCOVERED"                 # 规则 7（supported / 未核验 opposed / 其它）
 
