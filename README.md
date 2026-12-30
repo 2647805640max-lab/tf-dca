@@ -21,6 +21,43 @@ server so the decision logic can be read, run and tested on its own:
 - `truth_gate.py`, `contract.py` at the repo root are one-line **compatibility shims**
   (attribute forwarding) for old import paths.
 
+### Proposition compiler (v0.1, 2026-12-31)
+
+`tf_dca_core/` also carries the first version of the information-compiler layer; it is
+pure stdlib and does not depend on any host:
+
+| module | what it does |
+|---|---|
+| `proposition.py` | 命题 is the unit: raw span + normalized `(subject, predicate, object, polarity, scope, time_scope, conditions)`; numeric intervals; `compare_props` → equivalent / contradicts / implies / implied_by / compatible / unrelated |
+| `logic.py` | truth-functional layer (Wittgenstein-style): 3-valued Kleene AND / OR / NOT / IMPLIES / IFF, formula parser, truth tables; `X`/conflict never becomes F, it maps to U at the logic level |
+| `assessment.py` | orthogonal dimensions (`logical_relation`, `evidence_status`, `verification_status`, `temporal_status`) → legacy nine-state projection; only trusted+verified evidence can yield T; unverified support stays `U_UNCOVERED`; unknown is not false |
+| `context_compiler.py` | five regions (core / support / conflict / unknown / supplement) + deterministic `estimate_tokens` + greedy budget + dedupe + conflict-pair atomicity + manifest; never truncates a proposition; never writes U as F |
+
+Design contract: `docs/COMPILER-SPEC-20261231.md`. Tests:
+
+    python tests/test_proposition_logic.py    # 236
+    python tests/test_assessment.py           # 154
+    python tests/test_context_compiler.py     # 191
+    python tests/test_redteam_compiler.py     # 164 independent red-team properties
+    python experiments/test_scoring.py        # offline harness checks (292 assertions)
+
+Real-machine A/B/C evaluation (same local model, same token budget) lives in `experiments/`:
+see `experiments/README.md`, `experiments/results/`.
+
+### Real-machine results so far (2026-12-31, qwen4-local / Qwen4-35B, budget 700 tokens)
+
+| arm | dev (20 Q) | test (20 Q, run once) |
+|---|---|---|
+| A raw concatenation | 0.80 | 0.85 |
+| B generic compression | 0.85 | 0.95 |
+| C TF-DCA compiler | 1.00 | **1.00** |
+
+Caveat: the 20-question test set is synthetic (template-generated, 12 non-investment domains,
+held-out entities) and 5 of 7 categories hit a ceiling for all arms; C's advantage over B on
+test is 1 question (stale: 3/3 vs 2/3). This is **not** proof of open-world generalization or
+statistical superiority — see `experiments/results/RESULTS-test.md`. Dev was used for
+debugging; the test split was frozen and run once by the lead.
+
 Supporting material:
 
 | path | what | runs without a host? |

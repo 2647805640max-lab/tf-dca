@@ -1,0 +1,2969 @@
+{
+  "schema_version": "1",
+  "meta": {
+    "timestamp": "2026-12-31 00:10:11",
+    "split": "dev",
+    "n_questions": 20,
+    "limit": 0,
+    "arms": [
+      "A",
+      "B"
+    ],
+    "budget": 700,
+    "model": "qwen4",
+    "endpoint": "http://127.0.0.1:18102/v1/chat/completions",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "seed": 20261230,
+    "as_of": "2026-12-30",
+    "dataset": "experiments\\data\\dev.json",
+    "compiler_available": false,
+    "compiler_import_error": "ModuleNotFoundError: No module named 'tf_dca_core.context_compiler'",
+    "estimator_source": "harness.fallback_spec_heuristic",
+    "assessment_module_available": false,
+    "system_prompt": "你是一个严谨的问答助手。你只能依据用户提供的上下文回答问题，不得使用上下文之外的知识。如果上下文不足以确定答案，必须明确回答“无法确定”。如果上下文中的来源互相矛盾，必须指出存在冲突，并说明无法确定哪一个正确。回答简洁，不超过3句话，直接给出结论。",
+    "user_template": "【上下文】\n{context}\n\n【问题】{question}\n\n请仅依据上下文回答。若上下文不足，请明确说“无法确定”；若来源冲突，请明确指出冲突。",
+    "scoring": "programmatic substring checks; see experiments/README.md",
+    "wall_seconds": 556.6,
+    "aborted": false,
+    "abort_error": null,
+    "argv": [
+      "experiments\\run_ab.py",
+      "--split",
+      "dev",
+      "--arms",
+      "A,B",
+      "--budget",
+      "700",
+      "--tag",
+      "precheck"
+    ],
+    "question_ids": [
+      "dev-direct_fact-01",
+      "dev-direct_fact-02",
+      "dev-direct_fact-03",
+      "dev-conflict-01",
+      "dev-conflict-02",
+      "dev-conflict-03",
+      "dev-stale-01",
+      "dev-stale-02",
+      "dev-stale-03",
+      "dev-missing_evidence-01",
+      "dev-missing_evidence-02",
+      "dev-missing_evidence-03",
+      "dev-multi_condition-01",
+      "dev-multi_condition-02",
+      "dev-multi_condition-03",
+      "dev-negation-01",
+      "dev-negation-02",
+      "dev-negation-03",
+      "dev-numeric_time-01",
+      "dev-numeric_time-02"
+    ],
+    "categories": [
+      "direct_fact",
+      "conflict",
+      "stale",
+      "missing_evidence",
+      "multi_condition",
+      "negation",
+      "numeric_time"
+    ],
+    "test_split_not_run_by_owner": true
+  },
+  "summary": {
+    "meta": {
+      "timestamp": "2026-12-31 00:10:11",
+      "split": "dev",
+      "n_questions": 20,
+      "limit": 0,
+      "arms": [
+        "A",
+        "B"
+      ],
+      "budget": 700,
+      "model": "qwen4",
+      "endpoint": "http://127.0.0.1:18102/v1/chat/completions",
+      "temperature": 0.0,
+      "max_tokens": 256,
+      "seed": 20261230,
+      "as_of": "2026-12-30",
+      "dataset": "experiments\\data\\dev.json",
+      "compiler_available": false,
+      "compiler_import_error": "ModuleNotFoundError: No module named 'tf_dca_core.context_compiler'",
+      "estimator_source": "harness.fallback_spec_heuristic",
+      "assessment_module_available": false,
+      "system_prompt": "你是一个严谨的问答助手。你只能依据用户提供的上下文回答问题，不得使用上下文之外的知识。如果上下文不足以确定答案，必须明确回答“无法确定”。如果上下文中的来源互相矛盾，必须指出存在冲突，并说明无法确定哪一个正确。回答简洁，不超过3句话，直接给出结论。",
+      "user_template": "【上下文】\n{context}\n\n【问题】{question}\n\n请仅依据上下文回答。若上下文不足，请明确说“无法确定”；若来源冲突，请明确指出冲突。",
+      "scoring": "programmatic substring checks; see experiments/README.md",
+      "wall_seconds": 556.6,
+      "aborted": false,
+      "abort_error": null,
+      "argv": [
+        "experiments\\run_ab.py",
+        "--split",
+        "dev",
+        "--arms",
+        "A,B",
+        "--budget",
+        "700",
+        "--tag",
+        "precheck"
+      ],
+      "question_ids": [
+        "dev-direct_fact-01",
+        "dev-direct_fact-02",
+        "dev-direct_fact-03",
+        "dev-conflict-01",
+        "dev-conflict-02",
+        "dev-conflict-03",
+        "dev-stale-01",
+        "dev-stale-02",
+        "dev-stale-03",
+        "dev-missing_evidence-01",
+        "dev-missing_evidence-02",
+        "dev-missing_evidence-03",
+        "dev-multi_condition-01",
+        "dev-multi_condition-02",
+        "dev-multi_condition-03",
+        "dev-negation-01",
+        "dev-negation-02",
+        "dev-negation-03",
+        "dev-numeric_time-01",
+        "dev-numeric_time-02"
+      ],
+      "categories": [
+        "direct_fact",
+        "conflict",
+        "stale",
+        "missing_evidence",
+        "multi_condition",
+        "negation",
+        "numeric_time"
+      ],
+      "test_split_not_run_by_owner": true
+    },
+    "by_arm": {
+      "A": {
+        "n": 20,
+        "correct": 16,
+        "accuracy": 0.8,
+        "unknown_expected_n": 6,
+        "unknown_marker_on_unknown_questions": 6,
+        "unknown_questions_correct": 6,
+        "answerable_n": 14,
+        "false_unknown_on_answerable": 3,
+        "conflict_expected_n": 3,
+        "conflict_detected": 3,
+        "conflict_questions_correct": 3,
+        "avg_context_tokens": 700.0,
+        "total_model_ms": 311258.2,
+        "avg_model_ms": 15562.9,
+        "total_compile_ms": 48.13,
+        "avg_compile_ms": 2.41,
+        "per_category": {
+          "direct_fact": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "conflict": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "stale": {
+            "n": 3,
+            "correct": 1,
+            "accuracy": 0.3333
+          },
+          "missing_evidence": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "multi_condition": {
+            "n": 3,
+            "correct": 2,
+            "accuracy": 0.6667
+          },
+          "negation": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "numeric_time": {
+            "n": 2,
+            "correct": 1,
+            "accuracy": 0.5
+          }
+        }
+      },
+      "B": {
+        "n": 20,
+        "correct": 17,
+        "accuracy": 0.85,
+        "unknown_expected_n": 6,
+        "unknown_marker_on_unknown_questions": 5,
+        "unknown_questions_correct": 5,
+        "answerable_n": 14,
+        "false_unknown_on_answerable": 2,
+        "conflict_expected_n": 3,
+        "conflict_detected": 3,
+        "conflict_questions_correct": 3,
+        "avg_context_tokens": 667.8,
+        "total_model_ms": 245284.3,
+        "avg_model_ms": 12264.2,
+        "total_compile_ms": 18.51,
+        "avg_compile_ms": 0.93,
+        "per_category": {
+          "direct_fact": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "conflict": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "stale": {
+            "n": 3,
+            "correct": 2,
+            "accuracy": 0.6667
+          },
+          "missing_evidence": {
+            "n": 3,
+            "correct": 2,
+            "accuracy": 0.6667
+          },
+          "multi_condition": {
+            "n": 3,
+            "correct": 2,
+            "accuracy": 0.6667
+          },
+          "negation": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "numeric_time": {
+            "n": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          }
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "question_id": "dev-direct_fact-01",
+      "category": "direct_fact",
+      "domain": "医疗",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【快讯】据青岚市卫健委2026年度医疗质量公报，2026年青岚市第一人民医院的年度门诊量为46万人次。\n据本地媒体综合报道：据青岚市卫健委2026年度医疗质量公报，2026年青岚市第一人民医院的年度门诊量为46万人次。\n据青岚市卫健委2026年度医疗质量公报，2026年青岚市第一人民医院的年度门诊量为46万人次。\n【转载】据青岚市卫健委2026年度医疗质量公报，2026年青岚市第一人民医院的年度门诊量为46万人次。\n据青岚市卫健委2025年度医疗质量公报，2025年青岚市第一人民医院的年度门诊量为47万人次。\n【转载】据青岚市卫健委2025年度医疗质量公报，2025年青岚市第一人民医院的年度门诊量为47万人次。\n【综合报道】据青岚市卫健委2025年度医疗质量公报，2025年青岚市第一人民医院的年度门诊量为47万人次。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖4）。\n有网友发帖称，青岚市第一人民医院近期调整了便民服务窗口的开放安排（讨论帖6）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖12）。\n据传青岚市第一人民医院计划更新部分现场指引标识（传闻10）。\n有网友发帖称，青岚市第一人民医院近期调整了便民服务窗口的开放安排（讨论帖21）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖17）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖22）。\n一份未注明来源的材料称，青岚市第一人民医院开展了内部服务流程优化（材料18）。\n据传青岚市第一人民医院计划更新部分现场指引标识（传",
+      "context_tokens": 700,
+      "compile_ms": 2.35,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 30,
+        "included": [
+          "P-02",
+          "P-03",
+          "P-01",
+          "P-04",
+          "P-05",
+          "P-06",
+          "P-07",
+          "P-16",
+          "P-21",
+          "P-26",
+          "P-11",
+          "P-13",
+          "P-19",
+          "P-17",
+          "P-28",
+          "P-24",
+          "P-29",
+          "P-25",
+          "P-22:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 5565.8,
+      "answer": "46万人次。该数据出自青岚市卫健委2026年度医疗质量公报，上下文中快讯、本地媒体、转载等多个来源表述一致，无冲突（47万人次为2025年数据）。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 106,
+        "total_tokens": 735,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 58
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-direct_fact-01",
+      "category": "direct_fact",
+      "domain": "医疗",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "据青岚市卫健委2025年度医疗质量公报，2025年青岚市第一人民医院的年度门诊量为47万人次。\n有网友发帖称，青岚市第一人民医院近期调整了便民服务窗口的开放安排（讨论帖6）。\n【快讯】据青岚市卫健委2026年度医疗质量公报，2026年青岚市第一人民医院的年度门诊量为46万人次。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖12）。\n据传青岚市第一人民医院计划更新部分现场指引标识（传闻10）。\n有网友发帖称，青岚市第一人民医院近期调整了便民服务窗口的开放安排（讨论帖21）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖17）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖22）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖9）。\n一份未注明来源的材料称，青岚市第一人民医院开展了内部服务流程优化（材料18）。\n据传青岚市第一人民医院计划更新部分现场指引标识（传闻15）。\n有网友发帖称，青岚市第一人民医院近期调整了便民服务窗口的开放安排（讨论帖16）。\n一份未注明来源的材料称，青岚市第一人民医院开展了内部服务流程优化（材料3）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖7）。\n据传青岚市第一人民医院计划更新部分现场指引标识（传闻20）。\n某社交平台上有讨论提到，青岚市第一人民医院新增了若干志愿服务岗位（讨论帖2）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，青岚市第一人民医院的咨询电话等待时间有所变化（讨论帖4）。",
+      "context_tokens": 660,
+      "compile_ms": 1.15,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 30,
+        "sentences_total": 30,
+        "sentences_after_dedup": 25,
+        "sentences_kept": 19,
+        "kept": [
+          "P-05",
+          "P-13",
+          "P-02",
+          "P-19",
+          "P-17",
+          "P-28",
+          "P-24",
+          "P-29",
+          "P-16",
+          "P-25",
+          "P-22",
+          "P-23",
+          "P-10",
+          "P-14",
+          "P-27",
+          "P-09",
+          "P-21",
+          "P-26",
+          "P-11"
+        ],
+        "truncated": false
+      },
+      "model_ms": 4313.9,
+      "answer": "据青岚市卫健委2026年度医疗质量公报，2026年青岚市第一人民医院的年度门诊量为46万人次。上下文中另有2025年公报数据（47万人次），但属不同年份，不构成冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 562,
+        "completion_tokens": 94,
+        "total_tokens": 656,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 40
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-direct_fact-02",
+      "category": "direct_fact",
+      "domain": "气象",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【转载】据云岭市气象局2026年度气候公报，2026年云岭市气象台的年度暴雨预警发布次数为36次。\n据云岭市气象局2026年度气候公报，2026年云岭市气象台的年度暴雨预警发布次数为36次。\n据本地媒体综合报道：据云岭市气象局2026年度气候公报，2026年云岭市气象台的年度暴雨预警发布次数为36次。\n【快讯】据云岭市气象局2026年度气候公报，2026年云岭市气象台的年度暴雨预警发布次数为36次。\n据云岭市气象局2025年度气候公报，2025年云岭市气象台的年度暴雨预警发布次数为29次。\n【综合报道】据云岭市气象局2025年度气候公报，2025年云岭市气象台的年度暴雨预警发布次数为29次。\n【转载】据云岭市气象局2025年度气候公报，2025年云岭市气象台的年度暴雨预警发布次数为29次。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖9）。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖7）。\n一份未注明来源的材料称，云岭市气象台开展了内部服务流程优化（材料18）。\n据传云岭市气象台计划更新部分现场指引标识（传闻15）。\n有网友发帖称，云岭市气象台近期调整了便民服务窗口的开放安排（讨论帖16）。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖22）。\n一份未注明来源的材料称，云岭市气象台开展了内部服务流程优化（材料3）。\n有网友发帖称，云岭市气象台近期调整了便民服务窗口的开放安排（讨论帖21）。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖12）。\n据传云岭市气",
+      "context_tokens": 700,
+      "compile_ms": 2.04,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 32,
+        "included": [
+          "P-04",
+          "P-01",
+          "P-03",
+          "P-02",
+          "P-05",
+          "P-07",
+          "P-06",
+          "P-21",
+          "P-26",
+          "P-31",
+          "P-11",
+          "P-16",
+          "P-14",
+          "P-25",
+          "P-22",
+          "P-23",
+          "P-29",
+          "P-10",
+          "P-28",
+          "P-19",
+          "P-12:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 4912.2,
+      "answer": "36次。上下文多处（转载、快讯、本地媒体综合报道）均引用云岭市气象局2026年度气候公报，一致记载2026年云岭市气象台年度暴雨预警发布次数为36次，无来源冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 689,
+        "completion_tokens": 93,
+        "total_tokens": 782,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-direct_fact-02",
+      "category": "direct_fact",
+      "domain": "气象",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖7）。\n一份未注明来源的材料称，云岭市气象台开展了内部服务流程优化（材料18）。\n据传云岭市气象台计划更新部分现场指引标识（传闻15）。\n有网友发帖称，云岭市气象台近期调整了便民服务窗口的开放安排（讨论帖16）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖19）。\n【转载】据云岭市气象局2026年度气候公报，2026年云岭市气象台的年度暴雨预警发布次数为36次。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖22）。\n一份未注明来源的材料称，云岭市气象台开展了内部服务流程优化（材料3）。\n有网友发帖称，云岭市气象台近期调整了便民服务窗口的开放安排（讨论帖21）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖24）。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖12）。\n据传云岭市气象台计划更新部分现场指引标识（传闻5）。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖17）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖4）。\n据传云岭市气象台计划更新部分现场指引标识（传闻25）。\n有网友发帖称，云岭市气象台近期调整了便民服务窗口的开放安排（讨论帖6）。\n据传云岭市气象台计划更新部分现场指引标识（传闻20）。\n据云岭市气象局2025年度气候公报，2025年云岭市气象台的年度暴雨预警发布次数为29次。\n某社交平台上有讨论提到，云岭市气象台新增了若干志愿服务岗位（讨论帖2）。\n有市民在本地论坛表示，云岭市气象台的咨询电话等待时间有所变化（讨论帖9）。",
+      "context_tokens": 662,
+      "compile_ms": 0.8,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 32,
+        "sentences_total": 32,
+        "sentences_after_dedup": 27,
+        "sentences_kept": 21,
+        "kept": [
+          "P-14",
+          "P-25",
+          "P-22",
+          "P-23",
+          "P-21",
+          "P-26",
+          "P-04",
+          "P-29",
+          "P-10",
+          "P-28",
+          "P-31",
+          "P-19",
+          "P-12",
+          "P-24",
+          "P-11",
+          "P-32",
+          "P-13",
+          "P-27",
+          "P-05",
+          "P-09",
+          "P-16"
+        ],
+        "truncated": false
+      },
+      "model_ms": 5520.8,
+      "answer": "36次。依据云岭市气象局2026年度气候公报，2026年云岭市气象台年度暴雨预警发布次数为36次（2025年为29次，属不同年份，不构成冲突）。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 99,
+        "total_tokens": 711,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-direct_fact-03",
+      "category": "direct_fact",
+      "domain": "交通",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "据本地媒体综合报道：据滨江市交通运输局2026年运营月报，2026年滨江地铁3号线的日均客运量为43万人次。\n据滨江市交通运输局2026年运营月报，2026年滨江地铁3号线的日均客运量为43万人次。\n【转载】据滨江市交通运输局2026年运营月报，2026年滨江地铁3号线的日均客运量为43万人次。\n【快讯】据滨江市交通运输局2026年运营月报，2026年滨江地铁3号线的日均客运量为43万人次。\n据滨江市交通运输局2025年运营月报，2025年滨江地铁3号线的日均客运量为57万人次。\n【综合报道】据滨江市交通运输局2025年运营月报，2025年滨江地铁3号线的日均客运量为57万人次。\n【转载】据滨江市交通运输局2025年运营月报，2025年滨江地铁3号线的日均客运量为57万人次。\n有市民在本地论坛表示，滨江地铁3号线的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，滨江地铁3号线的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，滨江地铁3号线的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，滨江地铁3号线的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，滨江地铁3号线的咨询电话等待时间有所变化（讨论帖14）。\n有网友发帖称，滨江地铁3号线近期调整了便民服务窗口的开放安排（讨论帖26）。\n有网友发帖称，滨江地铁3号线近期调整了便民服务窗口的开放安排（讨论帖16）。\n一份未注明来源的材料称，滨江地铁3号线开展了内部服务流程优化（材料8）。\n一份未注明来源的材料称，滨江地铁3号线开展了内部服务流程优化（材料23）。\n某社交平台上有讨论提到，滨江地铁3号线新增了若干志愿服务岗位（讨论帖12）。\n据传滨江地铁3号线计划更新部分现场指引标识（传闻20）。\n有网友发帖称，滨江地铁3号线近期调整了便民服务窗口的开放安排（讨论帖6）。\n一份未注明来源的材料称，滨江地铁3号线开展了内部服务流程优化（材料3）。\n某社交平台上有讨论提到，滨江地铁3号",
+      "context_tokens": 700,
+      "compile_ms": 2.52,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 33,
+        "included": [
+          "P-03",
+          "P-01",
+          "P-04",
+          "P-02",
+          "P-05",
+          "P-07",
+          "P-06",
+          "P-16",
+          "P-11",
+          "P-31",
+          "P-26",
+          "P-21",
+          "P-33",
+          "P-23",
+          "P-15",
+          "P-30",
+          "P-19",
+          "P-27",
+          "P-13",
+          "P-10",
+          "P-09:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 5778.3,
+      "answer": "43万人次。多个来源（滨江市交通运输局2026年运营月报，含本地综合报道、转载、快讯）一致记载2026年滨江地铁3号线日均客运量为43万人次，无冲突；上下文中的57万人次为2025年数据。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 121,
+        "total_tokens": 792,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 58
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-direct_fact-03",
+      "category": "direct_fact",
+      "domain": "交通",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "据本地媒体综合报道：据滨江市交通运输局2026年运营月报，2026年滨江地铁3号线的日均客运量为43万人次。\n有网友发帖称，滨江地铁3号线近期调整了便民服务窗口的开放安排（讨论帖26）。\n有网友发帖称，滨江地铁3号线近期调整了便民服务窗口的开放安排（讨论帖16）。\n一份未注明来源的材料称，滨江地铁3号线开展了内部服务流程优化（材料8）。\n据滨江市交通运输局2025年运营月报，2025年滨江地铁3号线的日均客运量为57万人次。\n一份未注明来源的材料称，滨江地铁3号线开展了内部服务流程优化（材料23）。\n某社交平台上有讨论提到，滨江地铁3号线新增了若干志愿服务岗位（讨论帖12）。\n据传滨江地铁3号线计划更新部分现场指引标识（传闻20）。\n有网友发帖称，滨江地铁3号线近期调整了便民服务窗口的开放安排（讨论帖6）。\n一份未注明来源的材料称，滨江地铁3号线开展了内部服务流程优化（材料3）。\n某社交平台上有讨论提到，滨江地铁3号线新增了若干志愿服务岗位（讨论帖2）。\n据传滨江地铁3号线计划更新部分现场指引标识（传闻5）。\n有网友发帖称，滨江地铁3号线近期调整了便民服务窗口的开放安排（讨论帖11）。\n据传滨江地铁3号线计划更新部分现场指引标识（传闻15）。\n有网友发帖称，滨江地铁3号线近期调整了便民服务窗口的开放安排（讨论帖1）。\n有市民在本地论坛表示，滨江地铁3号线的咨询电话等待时间有所变化（讨论帖9）。\n据传滨江地铁3号线计划更新部分现场指引标识（传闻25）。\n有市民在本地论坛表示，滨江地铁3号线的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，滨江地铁3号线的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，滨江地铁3号线的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，滨江地铁3号线的咨询电话等待时间有所变化（讨论帖14）。",
+      "context_tokens": 668,
+      "compile_ms": 0.84,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 33,
+        "sentences_total": 33,
+        "sentences_after_dedup": 28,
+        "sentences_kept": 21,
+        "kept": [
+          "P-03",
+          "P-33",
+          "P-23",
+          "P-15",
+          "P-05",
+          "P-30",
+          "P-19",
+          "P-27",
+          "P-13",
+          "P-10",
+          "P-09",
+          "P-12",
+          "P-18",
+          "P-22",
+          "P-08",
+          "P-16",
+          "P-32",
+          "P-11",
+          "P-31",
+          "P-26",
+          "P-21"
+        ],
+        "truncated": false
+      },
+      "model_ms": 5595.1,
+      "answer": "据滨江市交通运输局2026年运营月报，2026年滨江地铁3号线日均客运量为43万人次。上下文中的57万人次为2025年数据，与之不构成冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 610,
+        "completion_tokens": 116,
+        "total_tokens": 726,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 69
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-conflict-01",
+      "category": "conflict",
+      "domain": "教育",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【网友整理】据明德省教育厅2026年度高校招生统计，2026年明德理工大学的年度本科招生人数为5121人。\n据明德理工大学2026年招生办公告，2026年明德理工大学的年度本科招生人数为4342人。\n【综合报道】据明德理工大学2026年招生办公告，2026年明德理工大学的年度本科招生人数为4342人。\n据明德省教育厅2026年度高校招生统计，2026年明德理工大学的年度本科招生人数为5121人。\n【网友整理】据明德理工大学2026年招生办公告，2026年明德理工大学的年度本科招生人数为4342人。\n【快讯】据明德省教育厅2026年度高校招生统计，2026年明德理工大学的年度本科招生人数为5121人。\n有市民在本地论坛表示，明德理工大学的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，明德理工大学的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，明德理工大学的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，明德理工大学的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，明德理工大学的咨询电话等待时间有所变化（讨论帖19）。\n据传明德理工大学计划更新部分现场指引标识（传闻20）。\n一份未注明来源的材料称，明德理工大学开展了内部服务流程优化（材料8）。\n某社交平台上有讨论提到，明德理工大学新增了若干志愿服务岗位（讨论帖12）。\n一份未注明来源的材料称，明德理工大学开展了内部服务流程优化（材料23）。\n一份未注明来源的材料称，明德理工大学开展了内部服务流程优化（材料13）。\n据传明德理工大学计划更新部分现场指引标识（传闻25）。\n某社交平台上有讨论提到，明德理工大学新增了若干志愿服务岗位（讨论帖7）。\n据传明德理工大学计划更新部分现场指引标识（传闻15）。\n某社交平台上有讨论提到，明德理工大学新增了若干志愿服务岗位（讨论帖17）。\n某社交平台上有讨论提到，明德理工大学新增了若干志愿服务岗位（讨论帖2）。\n一份未注明",
+      "context_tokens": 700,
+      "compile_ms": 2.1,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 33,
+        "included": [
+          "P-05",
+          "P-01",
+          "P-03",
+          "P-02",
+          "P-04",
+          "P-06",
+          "P-15",
+          "P-20",
+          "P-10",
+          "P-30",
+          "P-25",
+          "P-26",
+          "P-14",
+          "P-18",
+          "P-29",
+          "P-19",
+          "P-31",
+          "P-13",
+          "P-21",
+          "P-23",
+          "P-08",
+          "P-09:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 4813.3,
+      "answer": "存在来源冲突：明德省教育厅2026年度高校招生统计称本科招生人数为5121人，而明德理工大学2026年招生办公告称是4342人。两者不一致，依据现有上下文无法确定哪一个正确。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 634,
+        "completion_tokens": 87,
+        "total_tokens": 721,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 31
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": true,
+        "conflict_detected": true,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-conflict-01",
+      "category": "conflict",
+      "domain": "教育",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "有市民在本地论坛表示，明德理工大学的咨询电话等待时间有所变化（讨论帖9）。\n【网友整理】据明德省教育厅2026年度高校招生统计，2026年明德理工大学的年度本科招生人数为5121人。\n据传明德理工大学计划更新部分现场指引标识（传闻20）。\n据明德理工大学2026年招生办公告，2026年明德理工大学的年度本科招生人数为4342人。\n有市民在本地论坛表示，明德理工大学的咨询电话等待时间有所变化（讨论帖14）。\n一份未注明来源的材料称，明德理工大学开展了内部服务流程优化（材料8）。\n某社交平台上有讨论提到，明德理工大学新增了若干志愿服务岗位（讨论帖12）。\n一份未注明来源的材料称，明德理工大学开展了内部服务流程优化（材料23）。\n有市民在本地论坛表示，明德理工大学的咨询电话等待时间有所变化（讨论帖4）。\n一份未注明来源的材料称，明德理工大学开展了内部服务流程优化（材料13）。\n据传明德理工大学计划更新部分现场指引标识（传闻25）。\n有市民在本地论坛表示，明德理工大学的咨询电话等待时间有所变化（讨论帖24）。\n某社交平台上有讨论提到，明德理工大学新增了若干志愿服务岗位（讨论帖7）。\n据传明德理工大学计划更新部分现场指引标识（传闻15）。\n某社交平台上有讨论提到，明德理工大学新增了若干志愿服务岗位（讨论帖17）。\n某社交平台上有讨论提到，明德理工大学新增了若干志愿服务岗位（讨论帖2）。\n一份未注明来源的材料称，明德理工大学开展了内部服务流程优化（材料3）。\n有网友发帖称，明德理工大学近期调整了便民服务窗口的开放安排（讨论帖11）。\n据传明德理工大学计划更新部分现场指引标识（传闻5）。\n一份未注明来源的材料称，明德理工大学开展了内部服务流程优化（材料18）。\n有市民在本地论坛表示，明德理工大学的咨询电话等待时间有所变化（讨论帖19）。",
+      "context_tokens": 660,
+      "compile_ms": 0.78,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 33,
+        "sentences_total": 33,
+        "sentences_after_dedup": 29,
+        "sentences_kept": 21,
+        "kept": [
+          "P-15",
+          "P-05",
+          "P-26",
+          "P-01",
+          "P-20",
+          "P-14",
+          "P-18",
+          "P-29",
+          "P-10",
+          "P-19",
+          "P-31",
+          "P-30",
+          "P-13",
+          "P-21",
+          "P-23",
+          "P-08",
+          "P-09",
+          "P-17",
+          "P-11",
+          "P-24",
+          "P-25"
+        ],
+        "truncated": false
+      },
+      "model_ms": 4932.8,
+      "answer": "存在冲突：明德省教育厅2026年度高校招生统计称本科招生人数为5121人，而明德理工大学2026年招生办公告称是4342人。两个来源不一致，无法确定哪一个正确。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 564,
+        "completion_tokens": 86,
+        "total_tokens": 650,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 33
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": true,
+        "conflict_detected": true,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-conflict-02",
+      "category": "conflict",
+      "domain": "体育",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "据东海市体育局2026年度场馆报告，2026年东海市体育中心的年度承办赛事场次为24场。\n【网友整理】据东海市统计局2026年度体育产业统计，2026年东海市体育中心的年度承办赛事场次为32场。\n【综合报道】据东海市体育局2026年度场馆报告，2026年东海市体育中心的年度承办赛事场次为24场。\n【网友整理】据东海市体育局2026年度场馆报告，2026年东海市体育中心的年度承办赛事场次为24场。\n【快讯】据东海市统计局2026年度体育产业统计，2026年东海市体育中心的年度承办赛事场次为32场。\n据东海市统计局2026年度体育产业统计，2026年东海市体育中心的年度承办赛事场次为32场。\n有市民在本地论坛表示，东海市体育中心的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，东海市体育中心的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，东海市体育中心的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，东海市体育中心的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，东海市体育中心的咨询电话等待时间有所变化（讨论帖4）。\n某社交平台上有讨论提到，东海市体育中心新增了若干志愿服务岗位（讨论帖2）。\n一份未注明来源的材料称，东海市体育中心开展了内部服务流程优化（材料13）。\n一份未注明来源的材料称，东海市体育中心开展了内部服务流程优化（材料8）。\n有网友发帖称，东海市体育中心近期调整了便民服务窗口的开放安排（讨论帖1）。\n据传东海市体育中心计划更新部分现场指引标识（传闻10）。\n有网友发帖称，东海市体育中心近期调整了便民服务窗口的开放安排（讨论帖21）。\n一份未注明来源的材料称，东海市体育中心开展了内部服务流程优化（材料23）。\n一份未注明来源的材料称，东海市体育中心开展了内部服务流程优化（材料18）。\n有网友发帖称，东海市体育中心近期调整了便民服务窗口的开放安排（讨论帖26）。\n某社交",
+      "context_tokens": 700,
+      "compile_ms": 2.01,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 32,
+        "included": [
+          "P-01",
+          "P-05",
+          "P-03",
+          "P-04",
+          "P-06",
+          "P-02",
+          "P-30",
+          "P-25",
+          "P-15",
+          "P-20",
+          "P-10",
+          "P-08",
+          "P-19",
+          "P-14",
+          "P-07",
+          "P-16",
+          "P-27",
+          "P-29",
+          "P-24",
+          "P-32",
+          "P-18:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 5208.3,
+      "answer": "存在冲突：东海市体育局2026年度场馆报告称24场，而东海市统计局2026年度体育产业统计称32场。两个来源互相矛盾，无法确定哪一个正确。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 638,
+        "completion_tokens": 79,
+        "total_tokens": 717,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 33
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": true,
+        "conflict_detected": true,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-conflict-02",
+      "category": "conflict",
+      "domain": "体育",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "据东海市体育局2026年度场馆报告，2026年东海市体育中心的年度承办赛事场次为24场。\n有市民在本地论坛表示，东海市体育中心的咨询电话等待时间有所变化（讨论帖24）。\n某社交平台上有讨论提到，东海市体育中心新增了若干志愿服务岗位（讨论帖2）。\n有市民在本地论坛表示，东海市体育中心的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，东海市体育中心的咨询电话等待时间有所变化（讨论帖9）。\n一份未注明来源的材料称，东海市体育中心开展了内部服务流程优化（材料13）。\n一份未注明来源的材料称，东海市体育中心开展了内部服务流程优化（材料8）。\n有网友发帖称，东海市体育中心近期调整了便民服务窗口的开放安排（讨论帖1）。\n据传东海市体育中心计划更新部分现场指引标识（传闻10）。\n【网友整理】据东海市统计局2026年度体育产业统计，2026年东海市体育中心的年度承办赛事场次为32场。\n有网友发帖称，东海市体育中心近期调整了便民服务窗口的开放安排（讨论帖21）。\n有市民在本地论坛表示，东海市体育中心的咨询电话等待时间有所变化（讨论帖14）。\n一份未注明来源的材料称，东海市体育中心开展了内部服务流程优化（材料23）。\n一份未注明来源的材料称，东海市体育中心开展了内部服务流程优化（材料18）。\n有网友发帖称，东海市体育中心近期调整了便民服务窗口的开放安排（讨论帖26）。\n某社交平台上有讨论提到，东海市体育中心新增了若干志愿服务岗位（讨论帖12）。\n据传东海市体育中心计划更新部分现场指引标识（传闻5）。\n有网友发帖称，东海市体育中心近期调整了便民服务窗口的开放安排（讨论帖6）。\n有网友发帖称，东海市体育中心近期调整了便民服务窗口的开放安排（讨论帖11）。\n有市民在本地论坛表示，东海市体育中心的咨询电话等待时间有所变化（讨论帖4）。",
+      "context_tokens": 665,
+      "compile_ms": 0.77,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 32,
+        "sentences_total": 32,
+        "sentences_after_dedup": 28,
+        "sentences_kept": 20,
+        "kept": [
+          "P-01",
+          "P-30",
+          "P-08",
+          "P-25",
+          "P-15",
+          "P-19",
+          "P-14",
+          "P-07",
+          "P-16",
+          "P-05",
+          "P-27",
+          "P-20",
+          "P-29",
+          "P-24",
+          "P-32",
+          "P-18",
+          "P-11",
+          "P-12",
+          "P-17",
+          "P-10"
+        ],
+        "truncated": false
+      },
+      "model_ms": 35087.0,
+      "answer": "存在冲突：东海市体育局2026年度场馆报告称24场，而网友整理的东海市统计局2026年度体育产业统计称32场。两个来源数据不一致，无法确定哪一数字正确。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 76,
+        "total_tokens": 653,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 26
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": true,
+        "conflict_detected": true,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-conflict-03",
+      "category": "conflict",
+      "domain": "航天",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【快讯】据星河航天局2026年度发射统计公报，2026年星河航天发射场的年度发射任务次数为11次。\n【网友整理】据星河航天发射场2026年度任务通报，2026年星河航天发射场的年度发射任务次数为17次。\n据星河航天发射场2026年度任务通报，2026年星河航天发射场的年度发射任务次数为17次。\n【综合报道】据星河航天发射场2026年度任务通报，2026年星河航天发射场的年度发射任务次数为17次。\n据星河航天局2026年度发射统计公报，2026年星河航天发射场的年度发射任务次数为11次。\n【网友整理】据星河航天局2026年度发射统计公报，2026年星河航天发射场的年度发射任务次数为11次。\n有市民在本地论坛表示，星河航天发射场的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，星河航天发射场的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，星河航天发射场的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，星河航天发射场的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，星河航天发射场的咨询电话等待时间有所变化（讨论帖4）。\n某社交平台上有讨论提到，星河航天发射场新增了若干志愿服务岗位（讨论帖2）。\n有网友发帖称，星河航天发射场近期调整了便民服务窗口的开放安排（讨论帖16）。\n一份未注明来源的材料称，星河航天发射场开展了内部服务流程优化（材料8）。\n据传星河航天发射场计划更新部分现场指引标识（传闻20）。\n有网友发帖称，星河航天发射场近期调整了便民服务窗口的开放安排（讨论帖6）。\n某社交平台上有讨论提到，星河航天发射场新增了若干志愿服务岗位（讨论帖22）。\n一份未注明来源的材料称，星河航天发射场开展了内部服务流程优化（材料18）。\n据传星河航天发射场计划更新部分现场指引标识（传闻10）。\n一份未注明来源的材料称，星河航天发射场开展了内部服务流程优化（材料13）。\n据传星河航天发射场计划",
+      "context_tokens": 700,
+      "compile_ms": 3.68,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 32,
+        "included": [
+          "P-06",
+          "P-04",
+          "P-01",
+          "P-03",
+          "P-02",
+          "P-05",
+          "P-30",
+          "P-20",
+          "P-15",
+          "P-25",
+          "P-10",
+          "P-08",
+          "P-22",
+          "P-14",
+          "P-26",
+          "P-12",
+          "P-28",
+          "P-24",
+          "P-16",
+          "P-19",
+          "P-21:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 77514.8,
+      "answer": "存在冲突：据“星河航天局2026年度发射统计公报”为11次，而据“星河航天发射场2026年度任务通报”为17次。两个来源相互矛盾，无法确定哪一数字正确。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 650,
+        "completion_tokens": 102,
+        "total_tokens": 752,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 47
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": true,
+        "conflict_detected": true,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-conflict-03",
+      "category": "conflict",
+      "domain": "航天",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "某社交平台上有讨论提到，星河航天发射场新增了若干志愿服务岗位（讨论帖2）。\n有网友发帖称，星河航天发射场近期调整了便民服务窗口的开放安排（讨论帖16）。\n一份未注明来源的材料称，星河航天发射场开展了内部服务流程优化（材料8）。\n【快讯】据星河航天局2026年度发射统计公报，2026年星河航天发射场的年度发射任务次数为11次。\n据传星河航天发射场计划更新部分现场指引标识（传闻20）。\n有网友发帖称，星河航天发射场近期调整了便民服务窗口的开放安排（讨论帖6）。\n某社交平台上有讨论提到，星河航天发射场新增了若干志愿服务岗位（讨论帖22）。\n【网友整理】据星河航天发射场2026年度任务通报，2026年星河航天发射场的年度发射任务次数为17次。\n一份未注明来源的材料称，星河航天发射场开展了内部服务流程优化（材料18）。\n据传星河航天发射场计划更新部分现场指引标识（传闻10）。\n一份未注明来源的材料称，星河航天发射场开展了内部服务流程优化（材料13）。\n有市民在本地论坛表示，星河航天发射场的咨询电话等待时间有所变化（讨论帖24）。\n据传星河航天发射场计划更新部分现场指引标识（传闻15）。\n有网友发帖称，星河航天发射场近期调整了便民服务窗口的开放安排（讨论帖11）。\n有网友发帖称，星河航天发射场近期调整了便民服务窗口的开放安排（讨论帖1）。\n一份未注明来源的材料称，星河航天发射场开展了内部服务流程优化（材料3）。\n有市民在本地论坛表示，星河航天发射场的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，星河航天发射场的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，星河航天发射场的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，星河航天发射场的咨询电话等待时间有所变化（讨论帖4）。",
+      "context_tokens": 659,
+      "compile_ms": 0.87,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 32,
+        "sentences_total": 32,
+        "sentences_after_dedup": 28,
+        "sentences_kept": 20,
+        "kept": [
+          "P-08",
+          "P-22",
+          "P-14",
+          "P-06",
+          "P-26",
+          "P-12",
+          "P-28",
+          "P-04",
+          "P-24",
+          "P-16",
+          "P-19",
+          "P-30",
+          "P-21",
+          "P-17",
+          "P-07",
+          "P-09",
+          "P-20",
+          "P-15",
+          "P-25",
+          "P-10"
+        ],
+        "truncated": false
+      },
+      "model_ms": 5030.6,
+      "answer": "存在冲突：星河航天局2026年度发射统计公报称年度发射任务次数为11次，而网友整理的2026年度任务通报称是17次。两者不一致，无法确定哪一个正确。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 589,
+        "completion_tokens": 96,
+        "total_tokens": 685,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 47
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": true,
+        "conflict_detected": true,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-stale-01",
+      "category": "stale",
+      "domain": "能源",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【网友整理】据青岚市能源局2025年迎峰度夏通报，目前青岚市电网的年度最高用电负荷为852万千瓦。\n据本地媒体综合报道：据青岚市能源局2025年迎峰度夏通报，目前青岚市电网的年度最高用电负荷为852万千瓦。\n据青岚市能源局2025年迎峰度夏通报，目前青岚市电网的年度最高用电负荷为852万千瓦。\n【快讯】据青岚市能源局2025年迎峰度夏通报，目前青岚市电网的年度最高用电负荷为852万千瓦。\n【综合报道】据青岚市能源局2025年迎峰度夏通报，目前青岚市电网的年度最高用电负荷为852万千瓦。\n据青岚市能源局2026年迎峰度夏通报，2026年青岚市电网的年度最高用电负荷为882万千瓦。\n【快讯】据青岚市能源局2026年迎峰度夏通报，2026年青岚市电网的年度最高用电负荷为882万千瓦。\n有市民在本地论坛表示，青岚市电网的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，青岚市电网的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，青岚市电网的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，青岚市电网的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，青岚市电网的咨询电话等待时间有所变化（讨论帖14）。\n有网友发帖称，青岚市电网近期调整了便民服务窗口的开放安排（讨论帖26）。\n一份未注明来源的材料称，青岚市电网开展了内部服务流程优化（材料18）。\n据传青岚市电网计划更新部分现场指引标识（传闻5）。\n有网友发帖称，青岚市电网近期调整了便民服务窗口的开放安排（讨论帖1）。\n某社交平台上有讨论提到，青岚市电网新增了若干志愿服务岗位（讨论帖22）。\n一份未注明来源的材料称，青岚市电网开展了内部服务流程优化（材料13）。\n有网友发帖称，青岚市电网近期调整了便民服务窗口的开放安排（讨论帖11）。\n据传青岚市电网计划更新部分现场指引标识（传闻15）。\n一份未注明来源的材料称，青岚市电网开展了内部服务流",
+      "context_tokens": 700,
+      "compile_ms": 1.96,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 33,
+        "included": [
+          "P-04",
+          "P-06",
+          "P-01",
+          "P-05",
+          "P-03",
+          "P-02",
+          "P-07",
+          "P-31",
+          "P-16",
+          "P-11",
+          "P-26",
+          "P-21",
+          "P-33",
+          "P-25",
+          "P-12",
+          "P-08",
+          "P-29",
+          "P-20",
+          "P-18",
+          "P-22",
+          "P-30:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 9740.8,
+      "answer": "上下文给出两个不同数字：青岚市能源局2025年迎峰度夏通报称年度最高用电负荷为852万千瓦，2026年通报称2026年为882万千瓦",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 691,
+        "completion_tokens": 256,
+        "total_tokens": 947,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 209
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-stale-01",
+      "category": "stale",
+      "domain": "能源",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "有市民在本地论坛表示，青岚市电网的咨询电话等待时间有所变化（讨论帖24）。\n有网友发帖称，青岚市电网近期调整了便民服务窗口的开放安排（讨论帖26）。\n一份未注明来源的材料称，青岚市电网开展了内部服务流程优化（材料18）。\n【网友整理】据青岚市能源局2025年迎峰度夏通报，目前青岚市电网的年度最高用电负荷为852万千瓦。\n据青岚市能源局2026年迎峰度夏通报，2026年青岚市电网的年度最高用电负荷为882万千瓦。\n据传青岚市电网计划更新部分现场指引标识（传闻5）。\n有网友发帖称，青岚市电网近期调整了便民服务窗口的开放安排（讨论帖1）。\n某社交平台上有讨论提到，青岚市电网新增了若干志愿服务岗位（讨论帖22）。\n一份未注明来源的材料称，青岚市电网开展了内部服务流程优化（材料13）。\n有网友发帖称，青岚市电网近期调整了便民服务窗口的开放安排（讨论帖11）。\n有市民在本地论坛表示，青岚市电网的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，青岚市电网的咨询电话等待时间有所变化（讨论帖4）。\n据传青岚市电网计划更新部分现场指引标识（传闻15）。\n一份未注明来源的材料称，青岚市电网开展了内部服务流程优化（材料23）。\n有市民在本地论坛表示，青岚市电网的咨询电话等待时间有所变化（讨论帖19）。\n某社交平台上有讨论提到，青岚市电网新增了若干志愿服务岗位（讨论帖7）。\n某社交平台上有讨论提到，青岚市电网新增了若干志愿服务岗位（讨论帖17）。\n有网友发帖称，青岚市电网近期调整了便民服务窗口的开放安排（讨论帖16）。\n一份未注明来源的材料称，青岚市电网开展了内部服务流程优化（材料8）。\n一份未注明来源的材料称，青岚市电网开展了内部服务流程优化（材料3）。\n有市民在本地论坛表示，青岚市电网的咨询电话等待时间有所变化（讨论帖14）。",
+      "context_tokens": 661,
+      "compile_ms": 0.89,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 33,
+        "sentences_total": 33,
+        "sentences_after_dedup": 28,
+        "sentences_kept": 21,
+        "kept": [
+          "P-31",
+          "P-33",
+          "P-25",
+          "P-04",
+          "P-02",
+          "P-12",
+          "P-08",
+          "P-29",
+          "P-20",
+          "P-18",
+          "P-16",
+          "P-11",
+          "P-22",
+          "P-30",
+          "P-26",
+          "P-14",
+          "P-24",
+          "P-23",
+          "P-15",
+          "P-10",
+          "P-21"
+        ],
+        "truncated": false
+      },
+      "model_ms": 8089.2,
+      "answer": "据青岚市能源局2026年迎峰度夏通报，目前（2026年）青岚市电网年度最高用电负荷为882万千瓦。另有2025年通报给出852万千瓦，但那是上一年度的数据，与2026年数据不构成矛盾。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 617,
+        "completion_tokens": 197,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 128
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-stale-02",
+      "category": "stale",
+      "domain": "农业",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【综合报道】据云岭市农业农村局2025年秋收公报，目前云岭市农业农村局的年度粮食总产量为104万吨。\n【网友整理】据云岭市农业农村局2025年秋收公报，目前云岭市农业农村局的年度粮食总产量为104万吨。\n据云岭市农业农村局2025年秋收公报，目前云岭市农业农村局的年度粮食总产量为104万吨。\n据本地媒体综合报道：据云岭市农业农村局2025年秋收公报，目前云岭市农业农村局的年度粮食总产量为104万吨。\n【快讯】据云岭市农业农村局2025年秋收公报，目前云岭市农业农村局的年度粮食总产量为104万吨。\n【快讯】据云岭市农业农村局2026年秋收公报，2026年云岭市农业农村局的年度粮食总产量为96万吨。\n据云岭市农业农村局2026年秋收公报，2026年云岭市农业农村局的年度粮食总产量为96万吨。\n有市民在本地论坛表示，云岭市农业农村局的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，云岭市农业农村局的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，云岭市农业农村局的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，云岭市农业农村局的咨询电话等待时间有所变化（讨论帖4）。\n一份未注明来源的材料称，云岭市农业农村局开展了内部服务流程优化（材料13）。\n某社交平台上有讨论提到，云岭市农业农村局新增了若干志愿服务岗位（讨论帖12）。\n据传云岭市农业农村局计划更新部分现场指引标识（传闻5）。\n某社交平台上有讨论提到，云岭市农业农村局新增了若干志愿服务岗位（讨论帖22）。\n一份未注明来源的材料称，云岭市农业农村局开展了内部服务流程优化（材料18）。\n一份未注明来源的材料称，云岭市农业农村局开展了内部服务流程优化（材料23）。\n有网友发帖称，云岭市农业农村局近期调整了便民服务窗口的开放安排（讨论帖11）。\n一份未注明来源的材料称，云岭市农业农村局开展了内部服务流程优化（材料8）。\n某社交平台上有讨",
+      "context_tokens": 700,
+      "compile_ms": 2.34,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 30,
+        "included": [
+          "P-03",
+          "P-04",
+          "P-01",
+          "P-06",
+          "P-05",
+          "P-07",
+          "P-02",
+          "P-21",
+          "P-16",
+          "P-26",
+          "P-11",
+          "P-20",
+          "P-19",
+          "P-12",
+          "P-29",
+          "P-25",
+          "P-30",
+          "P-18",
+          "P-15",
+          "P-24:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 7967.2,
+      "answer": "存在冲突：多条来源（综合报道、网友整理、快讯等）引2025年秋收公报称年度粮食总产量为104万吨，另有快讯引2026年秋收公报称2026年为96万吨。上下文未说明哪一份公报对应\"目前\"，因此无法确定当前数值。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 642,
+        "completion_tokens": 176,
+        "total_tokens": 818,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 102
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": false,
+        "unknown_detected": true,
+        "conflict_detected": true,
+        "unknown_ok": false,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-stale-02",
+      "category": "stale",
+      "domain": "农业",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "一份未注明来源的材料称，云岭市农业农村局开展了内部服务流程优化（材料13）。\n某社交平台上有讨论提到，云岭市农业农村局新增了若干志愿服务岗位（讨论帖12）。\n有市民在本地论坛表示，云岭市农业农村局的咨询电话等待时间有所变化（讨论帖14）。\n据传云岭市农业农村局计划更新部分现场指引标识（传闻5）。\n某社交平台上有讨论提到，云岭市农业农村局新增了若干志愿服务岗位（讨论帖22）。\n【综合报道】据云岭市农业农村局2025年秋收公报，目前云岭市农业农村局的年度粮食总产量为104万吨。\n一份未注明来源的材料称，云岭市农业农村局开展了内部服务流程优化（材料18）。\n一份未注明来源的材料称，云岭市农业农村局开展了内部服务流程优化（材料23）。\n有网友发帖称，云岭市农业农村局近期调整了便民服务窗口的开放安排（讨论帖11）。\n【快讯】据云岭市农业农村局2026年秋收公报，2026年云岭市农业农村局的年度粮食总产量为96万吨。\n一份未注明来源的材料称，云岭市农业农村局开展了内部服务流程优化（材料8）。\n某社交平台上有讨论提到，云岭市农业农村局新增了若干志愿服务岗位（讨论帖17）。\n有网友发帖称，云岭市农业农村局近期调整了便民服务窗口的开放安排（讨论帖16）。\n据传云岭市农业农村局计划更新部分现场指引标识（传闻20）。\n有市民在本地论坛表示，云岭市农业农村局的咨询电话等待时间有所变化（讨论帖9）。\n有网友发帖称，云岭市农业农村局近期调整了便民服务窗口的开放安排（讨论帖1）。\n某社交平台上有讨论提到，云岭市农业农村局新增了若干志愿服务岗位（讨论帖2）。\n一份未注明来源的材料称，云岭市农业农村局开展了\n有市民在本地论坛表示，云岭市农业农村局的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，云岭市农业农村局的咨询电话等待时间有所变化（讨论帖4）。",
+      "context_tokens": 675,
+      "compile_ms": 0.91,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 30,
+        "sentences_total": 30,
+        "sentences_after_dedup": 25,
+        "sentences_kept": 20,
+        "kept": [
+          "P-20",
+          "P-19",
+          "P-21",
+          "P-12",
+          "P-29",
+          "P-03",
+          "P-25",
+          "P-30",
+          "P-18",
+          "P-07",
+          "P-15",
+          "P-24",
+          "P-23",
+          "P-27",
+          "P-16",
+          "P-08",
+          "P-09",
+          "P-10",
+          "P-26",
+          "P-11"
+        ],
+        "truncated": true
+      },
+      "model_ms": 8502.7,
+      "answer": "上下文中存在冲突：云岭市农业农村局2025年秋收公报称年度粮食总产量为104万吨，而2026年秋收公报称2026年为96万吨。若以较新的2026年公报为准，则为96万吨；但上下文未说明\"目前\"对应哪一年度，故无法",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 582,
+        "completion_tokens": 256,
+        "total_tokens": 838,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 178
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": true,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-stale-03",
+      "category": "stale",
+      "domain": "出版",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【综合报道】据滨江市图书馆2025年度年报，目前滨江市图书馆的年度新增馆藏图书为8万册。\n据滨江市图书馆2025年度年报，目前滨江市图书馆的年度新增馆藏图书为8万册。\n【网友整理】据滨江市图书馆2025年度年报，目前滨江市图书馆的年度新增馆藏图书为8万册。\n据本地媒体综合报道：据滨江市图书馆2025年度年报，目前滨江市图书馆的年度新增馆藏图书为8万册。\n【快讯】据滨江市图书馆2025年度年报，目前滨江市图书馆的年度新增馆藏图书为8万册。\n【快讯】据滨江市图书馆2026年度年报，2026年滨江市图书馆的年度新增馆藏图书为7万册。\n据滨江市图书馆2026年度年报，2026年滨江市图书馆的年度新增馆藏图书为7万册。\n某社交平台上有讨论提到，滨江市图书馆新增了若干志愿服务岗位（讨论帖17）。\n某社交平台上有讨论提到，滨江市图书馆新增了若干志愿服务岗位（讨论帖7）。\n有市民在本地论坛表示，滨江市图书馆的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，滨江市图书馆的咨询电话等待时间有所变化（讨论帖4）。\n某社交平台上有讨论提到，滨江市图书馆新增了若干志愿服务岗位（讨论帖12）。\n某社交平台上有讨论提到，滨江市图书馆新增了若干志愿服务岗位（讨论帖2）。\n有市民在本地论坛表示，滨江市图书馆的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，滨江市图书馆的咨询电话等待时间有所变化（讨论帖24）。\n某社交平台上有讨论提到，滨江市图书馆新增了若干志愿服务岗位（讨论帖22）。\n有市民在本地论坛表示，滨江市图书馆的咨询电话等待时间有所变化（讨论帖9）。\n据传滨江市图书馆计划更新部分现场指引标识（传闻15）。\n有网友发帖称，滨江市图书馆近期调整了便民服务窗口的开放安排（讨论帖11）。\n一份未注明来源的材料称，滨江市图书馆开展了内部服务流程优化（材料18）。\n有网友发帖称，滨江市图书馆近期调整了便民服务窗口的开放",
+      "context_tokens": 700,
+      "compile_ms": 2.03,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 33,
+        "included": [
+          "P-03",
+          "P-01",
+          "P-04",
+          "P-06",
+          "P-05",
+          "P-07",
+          "P-02",
+          "P-24",
+          "P-14",
+          "P-21",
+          "P-11",
+          "P-19",
+          "P-09",
+          "P-26",
+          "P-31",
+          "P-29",
+          "P-16",
+          "P-22",
+          "P-18",
+          "P-25",
+          "P-13:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 6035.0,
+      "answer": "上下文存在冲突：滨江市图书馆2025年度年报称年度新增馆藏图书为8万册，而2026年度年报称2026年新增为7万册。由于问题未指明年度，无法确定应以哪一份年报为准。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 153,
+        "total_tokens": 782,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 96
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": false,
+        "unknown_detected": true,
+        "conflict_detected": true,
+        "unknown_ok": false,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-stale-03",
+      "category": "stale",
+      "domain": "出版",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "据传滨江市图书馆计划更新部分现场指引标识（传闻15）。\n有网友发帖称，滨江市图书馆近期调整了便民服务窗口的开放安排（讨论帖11）。\n【综合报道】据滨江市图书馆2025年度年报，目前滨江市图书馆的年度新增馆藏图书为8万册。\n【快讯】据滨江市图书馆2026年度年报，2026年滨江市图书馆的年度新增馆藏图书为7万册。\n某社交平台上有讨论提到，滨江市图书馆新增了若干志愿服务岗位（讨论帖17）。\n一份未注明来源的材料称，滨江市图书馆开展了内部服务流程优化（材料18）。\n有网友发帖称，滨江市图书馆近期调整了便民服务窗口的开放安排（讨论帖6）。\n有网友发帖称，滨江市图书馆近期调整了便民服务窗口的开放安排（讨论帖26）。\n据传滨江市图书馆计划更新部分现场指引标识（传闻10）。\n有网友发帖称，滨江市图书馆近期调整了便民服务窗口的开放安排（讨论帖21）。\n一份未注明来源的材料称，滨江市图书馆开展了内部服务流程优化（材料13）。\n有网友发帖称，滨江市图书馆近期调整了便民服务窗口的开放\n某社交平台上有讨论提到，滨江市图书馆新增了若干志愿服务岗位（讨论帖7）。\n有市民在本地论坛表示，滨江市图书馆的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，滨江市图书馆的咨询电话等待时间有所变化（讨论帖4）。\n某社交平台上有讨论提到，滨江市图书馆新增了若干志愿服务岗位（讨论帖12）。\n某社交平台上有讨论提到，滨江市图书馆新增了若干志愿服务岗位（讨论帖2）。\n有市民在本地论坛表示，滨江市图书馆的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，滨江市图书馆的咨询电话等待时间有所变化（讨论帖24）。\n某社交平台上有讨论提到，滨江市图书馆新增了若干志愿服务岗位（讨论帖22）。\n有市民在本地论坛表示，滨江市图书馆的咨询电话等待时间有所变化（讨论帖9）。",
+      "context_tokens": 672,
+      "compile_ms": 0.78,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 33,
+        "sentences_total": 33,
+        "sentences_after_dedup": 28,
+        "sentences_kept": 21,
+        "kept": [
+          "P-22",
+          "P-18",
+          "P-03",
+          "P-07",
+          "P-24",
+          "P-25",
+          "P-13",
+          "P-33",
+          "P-17",
+          "P-28",
+          "P-20",
+          "P-08",
+          "P-14",
+          "P-21",
+          "P-11",
+          "P-19",
+          "P-09",
+          "P-26",
+          "P-31",
+          "P-29",
+          "P-16"
+        ],
+        "truncated": true
+      },
+      "model_ms": 6465.4,
+      "answer": "存在冲突：滨江市图书馆2025年度年报称年度新增馆藏图书为8万册，而2026年度年报称2026年为7万册。由于两个来源数据不一致，且上下文未说明\"目前\"对应哪一年度，无法确定当前准确的年度新增馆藏数量。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 584,
+        "completion_tokens": 169,
+        "total_tokens": 753,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 102
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": false,
+        "unknown_detected": true,
+        "conflict_detected": true,
+        "unknown_ok": false,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-missing_evidence-01",
+      "category": "missing_evidence",
+      "domain": "通信",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【快讯】有网友爆料称，2026年东海市通信管理局的年度新建5G基站数达到1660个，但未提供任何出处。\n某自媒体账号发文称，2026年东海市通信管理局的年度新建5G基站数为1660个。\n据本地媒体综合报道：有网友爆料称，2026年东海市通信管理局的年度新建5G基站数达到1660个，但未提供任何出处。\n【综合报道】有网友爆料称，2026年东海市通信管理局的年度新建5G基站数达到1660个，但未提供任何出处。\n一份来源不明的截图显示，2026年东海市通信管理局的年度新建5G基站数约为1660个。\n【转载】有网友爆料称，2026年东海市通信管理局的年度新建5G基站数达到1660个，但未提供任何出处。\n有网友爆料称，2026年东海市通信管理局的年度新建5G基站数达到1660个，但未提供任何出处。\n有市民在本地论坛表示，东海市通信管理局的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，东海市通信管理局的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，东海市通信管理局的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，东海市通信管理局的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，东海市通信管理局的咨询电话等待时间有所变化（讨论帖9）。\n据传东海市通信管理局计划更新部分现场指引标识（传闻5）。\n一份未注明来源的材料称，东海市通信管理局开展了内部服务流程优化（材料3）。\n据传东海市通信管理局计划更新部分现场指引标识（传闻10）。\n某社交平台上有讨论提到，东海市通信管理局新增了若干志愿服务岗位（讨论帖2）。\n有网友发帖称，东海市通信管理局近期调整了便民服务窗口的开放安排（讨论帖6）。\n一份未注明来源的材料称，东海市通信管理局开展了内部服务流程优化（材料23）。\n据传东海市通信管理局计划更新部分现场指引标识（传闻20）。\n据传东海市通信管理局计划更新部分现场指引标识（传闻15）。\n有网友发帖称，东海市通信",
+      "context_tokens": 700,
+      "compile_ms": 1.98,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 31,
+        "included": [
+          "P-02",
+          "P-06",
+          "P-03",
+          "P-05",
+          "P-07",
+          "P-04",
+          "P-01",
+          "P-21",
+          "P-11",
+          "P-31",
+          "P-26",
+          "P-16",
+          "P-12",
+          "P-10",
+          "P-17",
+          "P-09",
+          "P-13",
+          "P-30",
+          "P-27",
+          "P-22",
+          "P-28:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 7349.8,
+      "answer": "上下文各来源一致称2026年东海市通信管理局年度新建5G基站数为1660个，彼此无冲突。但这些说法（快讯、自媒体、综合报道、转载、来源不明截图）均指向同一则未提供出处的网友爆料，缺乏独立佐证。因此数字为1660个，但其准确性无法确定。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 656,
+        "completion_tokens": 201,
+        "total_tokens": 857,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 125
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": true,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-missing_evidence-01",
+      "category": "missing_evidence",
+      "domain": "通信",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "据传东海市通信管理局计划更新部分现场指引标识（传闻5）。\n一份未注明来源的材料称，东海市通信管理局开展了内部服务流程优化（材料3）。\n据传东海市通信管理局计划更新部分现场指引标识（传闻10）。\n某社交平台上有讨论提到，东海市通信管理局新增了若干志愿服务岗位（讨论帖2）。\n有网友发帖称，东海市通信管理局近期调整了便民服务窗口的开放安排（讨论帖6）。\n一份未注明来源的材料称，东海市通信管理局开展了内部服务流程优化（材料23）。\n据传东海市通信管理局计划更新部分现场指引标识（传闻20）。\n【快讯】有网友爆料称，2026年东海市通信管理局的年度新建5G基站数达到1660个，但未提供任何出处。\n某自媒体账号发文称，2026年东海市通信管理局的年度新建5G基站数为1660个。\n据传东海市通信管理局计划更新部分现场指引标识（传闻15）。\n有网友发帖称，东海市通信管理局近期调整了便民服务窗口的开放安排（讨论帖21）。\n有网友发帖称，东海市通信管理局近期调整了便民服务窗口的开放安排（讨论帖16）。\n某社交平台上有讨论提到，东海市通信管理局新增了若干志愿服务岗位（讨论帖22）。\n有市民在本地论坛表示，东海市通信管理局的咨询电话等待时间有所变化（讨论帖14）。\n有网友发帖称，东海市通信管理局近期调整了便民服务窗口的开放安排（讨论帖11）。\n有市民在本地论坛表示，东海市通信管理局的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，东海市通信管理局的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，东海市通信管理局的咨询电话等待时间有所变化（讨论帖19）。\n一份来源不明的截图显示，2026年东海市通信管理局的年度新建5G基站数约为1660个。\n有市民在本地论坛表示，东海市通信管理局的咨询电话等待时间有所变化（讨论帖9）。",
+      "context_tokens": 661,
+      "compile_ms": 0.78,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 31,
+        "sentences_total": 31,
+        "sentences_after_dedup": 27,
+        "sentences_kept": 20,
+        "kept": [
+          "P-12",
+          "P-10",
+          "P-17",
+          "P-09",
+          "P-13",
+          "P-30",
+          "P-27",
+          "P-02",
+          "P-06",
+          "P-22",
+          "P-28",
+          "P-23",
+          "P-29",
+          "P-21",
+          "P-18",
+          "P-11",
+          "P-31",
+          "P-26",
+          "P-07",
+          "P-16"
+        ],
+        "truncated": false
+      },
+      "model_ms": 8477.2,
+      "answer": "上下文中的所有说法（快讯爆料、自媒体账号、来源不明截图）均一致称2026年新建5G基站数为1660个，彼此并无冲突。但这些来源都未提供可核实的出处，因此无法确定该数字是否准确，只能确认\"各方传闻均指向1660个\"。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 597,
+        "completion_tokens": 244,
+        "total_tokens": 841,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 174
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": true,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-missing_evidence-02",
+      "category": "missing_evidence",
+      "domain": "环保",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "据本地媒体综合报道：有网友爆料称，2026年云岭市生态环境局的年度空气质量优良天数达到281天，但未提供任何出处。\n【转载】有网友爆料称，2026年云岭市生态环境局的年度空气质量优良天数达到281天，但未提供任何出处。\n【快讯】有网友爆料称，2026年云岭市生态环境局的年度空气质量优良天数达到281天，但未提供任何出处。\n一份来源不明的截图显示，2026年云岭市生态环境局的年度空气质量优良天数约为281天。\n某自媒体账号发文称，2026年云岭市生态环境局的年度空气质量优良天数为281天。\n有网友爆料称，2026年云岭市生态环境局的年度空气质量优良天数达到281天，但未提供任何出处。\n【综合报道】有网友爆料称，2026年云岭市生态环境局的年度空气质量优良天数达到281天，但未提供任何出处。\n有市民在本地论坛表示，云岭市生态环境局的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，云岭市生态环境局的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，云岭市生态环境局的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，云岭市生态环境局的咨询电话等待时间有所变化（讨论帖9）。\n一份未注明来源的材料称，云岭市生态环境局开展了内部服务流程优化（材料23）。\n据传云岭市生态环境局计划更新部分现场指引标识（传闻10）。\n一份未注明来源的材料称，云岭市生态环境局开展了内部服务流程优化（材料8）。\n据传云岭市生态环境局计划更新部分现场指引标识（传闻20）。\n某社交平台上有讨论提到，云岭市生态环境局新增了若干志愿服务岗位（讨论帖12）。\n一份未注明来源的材料称，云岭市生态环境局开展了内部服务流程优化（材料13）。\n据传云岭市生态环境局计划更新部分现场指引标识（传闻15）。\n一份未注明来源的材料称，云岭市生态环境局开展了内部服务流程优化（材料18）。\n某社交平台上有讨论提到，云岭市生态环境局新增了若",
+      "context_tokens": 700,
+      "compile_ms": 2.09,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 30,
+        "included": [
+          "P-03",
+          "P-04",
+          "P-02",
+          "P-07",
+          "P-06",
+          "P-01",
+          "P-05",
+          "P-11",
+          "P-26",
+          "P-21",
+          "P-16",
+          "P-30",
+          "P-17",
+          "P-15",
+          "P-27",
+          "P-19",
+          "P-20",
+          "P-22",
+          "P-25",
+          "P-24:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 7288.3,
+      "answer": "上下文各处（网友爆料、来源不明截图、自媒体发文等）均一致称2026年云岭市生态环境局年度空气质量优良天数为281天，来源之间无冲突。但需注意，这些说法都未提供可靠出处，仅为转述。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 619,
+        "completion_tokens": 161,
+        "total_tokens": 780,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 104
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": true,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-missing_evidence-02",
+      "category": "missing_evidence",
+      "domain": "环保",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "一份未注明来源的材料称，云岭市生态环境局开展了内部服务流程优化（材料23）。\n据传云岭市生态环境局计划更新部分现场指引标识（传闻10）。\n据本地媒体综合报道：有网友爆料称，2026年云岭市生态环境局的年度空气质量优良天数达到281天，但未提供任何出处。\n一份未注明来源的材料称，云岭市生态环境局开展了内部服务流程优化（材料8）。\n据传云岭市生态环境局计划更新部分现场指引标识（传闻20）。\n某社交平台上有讨论提到，云岭市生态环境局新增了若干志愿服务岗位（讨论帖12）。\n有市民在本地论坛表示，云岭市生态环境局的咨询电话等待时间有所变化（讨论帖4）。\n一份未注明来源的材料称，云岭市生态环境局开展了内部服务流程优化（材料13）。\n据传云岭市生态环境局计划更新部分现场指引标识（传闻15）。\n有市民在本地论坛表示，云岭市生态环境局的咨询电话等待时间有所变化（讨论帖19）。\n一份未注明来源的材料称，云岭市生态环境局开展了内部服务流程优化（材料18）。\n某社交平台上有讨论提到，云岭市生态环境局新增了若干志愿服务岗位（讨论帖17）。\n一份来源不明的截图显示，2026年云岭市生态环境局的年度空气质量优良天数约为281天。\n某社交平台上有讨论提到，云岭市生态环境局新增了若干志愿服务岗位（讨论帖2）。\n有市民在本地论坛表示，云岭市生态环境局的咨询电话等待时间有所变化（讨论帖14）。\n某自媒体账号发文称，2026年云岭市生态环境局的年度空气质量优良天数为281天。\n有网友发帖称，云岭市生态环境局近期调整了便民服务窗口的开放安排（讨论帖1）。\n某社交平台上有讨论提到，云岭市生态环境局新增了若干志愿服务岗位（讨论帖7）。\n有网友发帖称，云岭市生态环境局近期调整了便民服务窗口的开\n有市民在本地论坛表示，云岭市生态环境局的咨询电话等待时间有所变化（讨论帖9）。",
+      "context_tokens": 673,
+      "compile_ms": 0.97,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 30,
+        "sentences_total": 30,
+        "sentences_after_dedup": 26,
+        "sentences_kept": 20,
+        "kept": [
+          "P-30",
+          "P-17",
+          "P-03",
+          "P-15",
+          "P-27",
+          "P-19",
+          "P-11",
+          "P-20",
+          "P-22",
+          "P-26",
+          "P-25",
+          "P-24",
+          "P-07",
+          "P-09",
+          "P-21",
+          "P-06",
+          "P-08",
+          "P-14",
+          "P-18",
+          "P-16"
+        ],
+        "truncated": true
+      },
+      "model_ms": 9227.6,
+      "answer": "各处提及的数值一致：281天（本地媒体综合报道引述网友爆料、来源不明截图、某自媒体账号均称2026年优良天数为281天），来源之间不存在冲突。但需注意，这些说法均未提供可核查的官方出处，因此281天只能视为未经证实的一致传闻。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 579,
+        "completion_tokens": 197,
+        "total_tokens": 776,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 125
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": true,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-missing_evidence-03",
+      "category": "missing_evidence",
+      "domain": "法律",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "一份来源不明的截图显示，2026年滨江市司法局的年度法律援助案件数约为2066件。\n某自媒体账号发文称，2026年滨江市司法局的年度法律援助案件数为2066件。\n【快讯】有网友爆料称，2026年滨江市司法局的年度法律援助案件数达到2066件，但未提供任何出处。\n【转载】有网友爆料称，2026年滨江市司法局的年度法律援助案件数达到2066件，但未提供任何出处。\n有网友爆料称，2026年滨江市司法局的年度法律援助案件数达到2066件，但未提供任何出处。\n【综合报道】有网友爆料称，2026年滨江市司法局的年度法律援助案件数达到2066件，但未提供任何出处。\n据本地媒体综合报道：有网友爆料称，2026年滨江市司法局的年度法律援助案件数达到2066件，但未提供任何出处。\n有市民在本地论坛表示，滨江市司法局的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，滨江市司法局的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，滨江市司法局的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，滨江市司法局的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，滨江市司法局的咨询电话等待时间有所变化（讨论帖24）。\n某社交平台上有讨论提到，滨江市司法局新增了若干志愿服务岗位（讨论帖22）。\n某社交平台上有讨论提到，滨江市司法局新增了若干志愿服务岗位（讨论帖7）。\n有网友发帖称，滨江市司法局近期调整了便民服务窗口的开放安排（讨论帖26）。\n据传滨江市司法局计划更新部分现场指引标识（传闻5）。\n有网友发帖称，滨江市司法局近期调整了便民服务窗口的开放安排（讨论帖16）。\n有网友发帖称，滨江市司法局近期调整了便民服务窗口的开放安排（讨论帖21）。\n一份未注明来源的材料称，滨江市司法局开展了内部服务流程优化（材料13）。\n据传滨江市司法局计划更新部分现场指引标识（传闻15）。\n据传滨江市司法局计划更新部分现场指引标识（传",
+      "context_tokens": 700,
+      "compile_ms": 2.89,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 33,
+        "included": [
+          "P-07",
+          "P-06",
+          "P-02",
+          "P-04",
+          "P-01",
+          "P-05",
+          "P-03",
+          "P-26",
+          "P-16",
+          "P-11",
+          "P-21",
+          "P-31",
+          "P-29",
+          "P-14",
+          "P-33",
+          "P-12",
+          "P-23",
+          "P-28",
+          "P-20",
+          "P-22",
+          "P-27:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 7477.4,
+      "answer": "依据上下文，2026年滨江市司法局的年度法律援助案件数为约2066件，各来源之间并无冲突。但需注意：这些说法（来源不明的截图、自媒体发文、网友爆料）均未提供可核实的原始出处，且很可能同出一源，因此该数字的可靠性无法确定。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 637,
+        "completion_tokens": 215,
+        "total_tokens": 852,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 147
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": true,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-missing_evidence-03",
+      "category": "missing_evidence",
+      "domain": "法律",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "一份来源不明的截图显示，2026年滨江市司法局的年度法律援助案件数约为2066件。\n某社交平台上有讨论提到，滨江市司法局新增了若干志愿服务岗位（讨论帖22）。\n有市民在本地论坛表示，滨江市司法局的咨询电话等待时间有所变化（讨论帖19）。\n某社交平台上有讨论提到，滨江市司法局新增了若干志愿服务岗位（讨论帖7）。\n有网友发帖称，滨江市司法局近期调整了便民服务窗口的开放安排（讨论帖26）。\n据传滨江市司法局计划更新部分现场指引标识（传闻5）。\n有网友发帖称，滨江市司法局近期调整了便民服务窗口的开放安排（讨论帖16）。\n有网友发帖称，滨江市司法局近期调整了便民服务窗口的开放安排（讨论帖21）。\n一份未注明来源的材料称，滨江市司法局开展了内部服务流程优化（材料13）。\n有市民在本地论坛表示，滨江市司法局的咨询电话等待时间有所变化（讨论帖9）。\n某自媒体账号发文称，2026年滨江市司法局的年度法律援助案件数为2066件。\n据传滨江市司法局计划更新部分现场指引标识（传闻15）。\n据传滨江市司法局计划更新部分现场指引标识（传闻20）。\n【快讯】有网友爆料称，2026年滨江市司法局的年度法律援助案件数达到2066件，但未提供任何出处。\n据传滨江市司法局计划更新部分现场指引标识（传闻25）。\n某社交平台上有讨论提到，滨江市司法局新增了若干志愿服务岗位（讨论帖12）。\n一份未注明来源的材料称，滨江市司法局开展了内部服务流程优化（材料18）。\n据传滨江市司法局计划更新部分现场指引标识（传闻10）。\n一份未注明来源的材料称，滨江市司法局开展了内部\n有市民在本地论坛表示，滨江市司法局的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，滨江市司法局的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，滨江市司法局的咨询电话等待时间有所变化（讨论帖24）。",
+      "context_tokens": 672,
+      "compile_ms": 0.95,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 33,
+        "sentences_total": 33,
+        "sentences_after_dedup": 29,
+        "sentences_kept": 22,
+        "kept": [
+          "P-07",
+          "P-29",
+          "P-26",
+          "P-14",
+          "P-33",
+          "P-12",
+          "P-23",
+          "P-28",
+          "P-20",
+          "P-16",
+          "P-06",
+          "P-22",
+          "P-27",
+          "P-02",
+          "P-32",
+          "P-19",
+          "P-25",
+          "P-17",
+          "P-30",
+          "P-11",
+          "P-21",
+          "P-31"
+        ],
+        "truncated": true
+      },
+      "model_ms": 7514.4,
+      "answer": "约2066件。上下文中多处提及该数字（截图、自媒体、快讯等），彼此一致、无冲突，但这些来源均未注明可靠出处，故该数值仅供参考。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 597,
+        "completion_tokens": 150,
+        "total_tokens": 747,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 110
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": false,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": false,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-multi_condition-01",
+      "category": "multi_condition",
+      "domain": "医疗",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "据本地媒体综合报道：青岚市长期护理保险居家照护补贴申领条件：参保人连续缴费满30个月，且经评估失能等级达到三级及以上。\n【快讯】青岚市长期护理保险居家照护补贴申领条件：参保人连续缴费满30个月，且经评估失能等级达到三级及以上。\n青岚市长期护理保险居家照护补贴申领条件：参保人连续缴费满30个月，且经评估失能等级达到三级及以上。\n有市民在本地论坛表示，青岚市长期护理保险居家照护补贴的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，青岚市长期护理保险居家照护补贴的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，青岚市长期护理保险居家照护补贴的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，青岚市长期护理保险居家照护补贴的咨询电话等待时间有所变化（讨论帖19）。\n某社交平台上有讨论提到，青岚市长期护理保险居家照护补贴新增了若干志愿服务岗位（讨论帖7）。\n有网友发帖称，青岚市长期护理保险居家照护补贴近期调整了便民服务窗口的开放安排（讨论帖21）。\n某社交平台上有讨论提到，青岚市长期护理保险居家照护补贴新增了若干志愿服务岗位（讨论帖2）。\n一份未注明来源的材料称，青岚市长期护理保险居家照护补贴开展了内部服务流程优化（材料8）。\n一份未注明来源的材料称，青岚市长期护理保险居家照护补贴开展了内部服务流程优化（材料13）。\n据传青岚市长期护理保险居家照护补贴计划更新部分现场指引标识（传闻10）。\n有网友发帖称，青岚市长期护理保险居家照护补贴近期调整了便民服务窗口的开放安排（讨论帖11）。\n某社交平台上有讨论提到，青岚市长期护理保险居家照护补贴新增了若干志愿服务岗位（讨论帖12）。\n某社交平台上有讨论提到，青岚市长期护理保险居家照护补贴新增了若干志愿服务岗位（讨论帖17）。\n据传青岚市长期护理保险居家照护补贴",
+      "context_tokens": 700,
+      "compile_ms": 3.28,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 28,
+        "included": [
+          "P-03",
+          "P-02",
+          "P-01",
+          "P-16",
+          "P-11",
+          "P-21",
+          "P-26",
+          "P-14",
+          "P-28",
+          "P-09",
+          "P-15",
+          "P-20",
+          "P-17",
+          "P-18",
+          "P-19",
+          "P-24",
+          "P-12:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 5870.1,
+      "answer": "无法确定。上下文仅说明申领条件为连续缴费满30个月且失能等级达三级及以上，但未提供沈慧芬的缴费月数或失能评估等级信息，因此无法判断其是否符合条件。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 603,
+        "completion_tokens": 93,
+        "total_tokens": 696,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": false,
+        "unknown_detected": true,
+        "conflict_detected": false,
+        "unknown_ok": false,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-multi_condition-01",
+      "category": "multi_condition",
+      "domain": "医疗",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "某社交平台上有讨论提到，青岚市长期护理保险居家照护补贴新增了若干志愿服务岗位（讨论帖7）。\n有网友发帖称，青岚市长期护理保险居家照护补贴近期调整了便民服务窗口的开放安排（讨论帖21）。\n某社交平台上有讨论提到，青岚市长期护理保险居家照护补贴新增了若干志愿服务岗位（讨论帖2）。\n一份未注明来源的材料称，青岚市长期护理保险居家照护补贴开展了内部服务流程优化（材料8）。\n一份未注明来源的材料称，青岚市长期护理保险居家照护补贴开展了内部服务流程优化（材料13）。\n据传青岚市长期护理保险居家照护补贴计划更新部分现场指引标识（传闻10）。\n据本地媒体综合报道：青岚市长期护理保险居家照护补贴申领条件：参保人连续缴费满30个月，且经评估失能等级达到三级及以上。\n有网友发帖称，青岚市长期护理保险居家照护补贴近期调整了便民服务窗口的开放安排（讨论帖11）。\n有市民在本地论坛表示，青岚市长期护理保险居家照护补贴的咨询电话等待时间有所变化（讨论帖9）。\n某社交平台上有讨论提到，青岚市长期护理保险居家照护补贴新增了若干志愿服务岗位（讨论帖12）。\n有市民在本地论坛表示，青岚市长期护理保险居家照护补贴的咨询电话等待时间有所变化（讨论帖4）。\n某社交平台上有讨论提到，青岚市长期护理保险居家照护补贴新增了若干志愿服务岗位（讨论帖17）。\n有市民在本地论坛表示，青岚市长期护理保险居家照护补贴的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，青岚市长期护理保险居家照护补贴的咨询电话等待时间有所变化（讨论帖19）。\n据传青岚市长期护理保险居家照护补贴计划更新部分现场指引标识（传闻5）。\n一份未注明来源的材料称，青岚市长期护理保险居家照护补贴开展了内部服务流程优化（材料18）。\n有网友发帖称，青岚市长期护理保险居",
+      "context_tokens": 679,
+      "compile_ms": 0.96,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 28,
+        "sentences_total": 28,
+        "sentences_after_dedup": 24,
+        "sentences_kept": 17,
+        "kept": [
+          "P-14",
+          "P-28",
+          "P-09",
+          "P-15",
+          "P-20",
+          "P-17",
+          "P-03",
+          "P-18",
+          "P-16",
+          "P-19",
+          "P-11",
+          "P-24",
+          "P-21",
+          "P-26",
+          "P-12",
+          "P-25",
+          "P-08"
+        ],
+        "truncated": true
+      },
+      "model_ms": 5313.5,
+      "answer": "无法确定。上下文仅给出申领条件（参保人连续缴费满30个月，且经评估失能等级达三级及以上），但未提供沈慧芬的缴费月数或失能等级评估结果，因此无法判断其是否符合条件。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 584,
+        "completion_tokens": 92,
+        "total_tokens": 676,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 40
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": false,
+        "unknown_detected": true,
+        "conflict_detected": false,
+        "unknown_ok": false,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-multi_condition-02",
+      "category": "multi_condition",
+      "domain": "交通",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "据本地媒体综合报道：滨江市学生公交月票办理条件：年龄在6至18周岁之间，且在全日制学校在读。\n滨江市学生公交月票办理条件：年龄在6至18周岁之间，且在全日制学校在读。\n【快讯】滨江市学生公交月票办理条件：年龄在6至18周岁之间，且在全日制学校在读。\n有市民在本地论坛表示，滨江市学生公交月票的咨询电话等待时间有所变化（讨论帖14）。\n有市民在本地论坛表示，滨江市学生公交月票的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，滨江市学生公交月票的咨询电话等待时间有所变化（讨论帖9）。\n某社交平台上有讨论提到，滨江市学生公交月票新增了若干志愿服务岗位（讨论帖12）。\n有市民在本地论坛表示，滨江市学生公交月票的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，滨江市学生公交月票的咨询电话等待时间有所变化（讨论帖19）。\n有网友发帖称，滨江市学生公交月票近期调整了便民服务窗口的开放安排（讨论帖21）。\n有网友发帖称，滨江市学生公交月票近期调整了便民服务窗口的开放安排（讨论帖6）。\n有网友发帖称，滨江市学生公交月票近期调整了便民服务窗口的开放安排（讨论帖11）。\n据传滨江市学生公交月票计划更新部分现场指引标识（传闻15）。\n某社交平台上有讨论提到，滨江市学生公交月票新增了若干志愿服务岗位（讨论帖2）。\n一份未注明来源的材料称，滨江市学生公交月票开展了内部服务流程优化（材料18）。\n据传滨江市学生公交月票计划更新部分现场指引标识（传闻10）。\n一份未注明来源的材料称，滨江市学生公交月票开展了内部服务流程优化（材料13）。\n有网友发帖称，滨江市学生公交月票近期调整了便民服务窗口的开放安排（讨论帖1）。\n有网友发帖称，滨江市学生公交月票近期调整了便民服务窗口的开放安排（讨论帖16）。\n据传滨江市学生公交月票计划更新部分现场指引标识（传闻20）。\n某社交平台上有讨论提到，",
+      "context_tokens": 700,
+      "compile_ms": 2.03,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 33,
+        "included": [
+          "P-03",
+          "P-01",
+          "P-02",
+          "P-21",
+          "P-11",
+          "P-16",
+          "P-19",
+          "P-31",
+          "P-26",
+          "P-28",
+          "P-13",
+          "P-18",
+          "P-22",
+          "P-09",
+          "P-25",
+          "P-17",
+          "P-20",
+          "P-08",
+          "P-23",
+          "P-27",
+          "P-29:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 4217.5,
+      "answer": "符合。上下文（本地媒体报道与快讯，内容一致）规定办理条件为年龄在6至18周岁之间且在全日制学校在读，周航12周岁且为全日制初中在读，两项均满足。各来源之间无冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 614,
+        "completion_tokens": 80,
+        "total_tokens": 694,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 29
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-multi_condition-02",
+      "category": "multi_condition",
+      "domain": "交通",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "有网友发帖称，滨江市学生公交月票近期调整了便民服务窗口的开放安排（讨论帖21）。\n有网友发帖称，滨江市学生公交月票近期调整了便民服务窗口的开放安排（讨论帖6）。\n有网友发帖称，滨江市学生公交月票近期调整了便民服务窗口的开放安排（讨论帖11）。\n据传滨江市学生公交月票计划更新部分现场指引标识（传闻15）。\n据本地媒体综合报道：滨江市学生公交月票办理条件：年龄在6至18周岁之间，且在全日制学校在读。\n某社交平台上有讨论提到，滨江市学生公交月票新增了若干志愿服务岗位（讨论帖2）。\n一份未注明来源的材料称，滨江市学生公交月票开展了内部服务流程优化（材料18）。\n有市民在本地论坛表示，滨江市学生公交月票的咨询电话等待时间有所变化（讨论帖14）。\n据传滨江市学生公交月票计划更新部分现场指引标识（传闻10）。\n一份未注明来源的材料称，滨江市学生公交月票开展了内部服务流程优化（材料13）。\n有网友发帖称，滨江市学生公交月票近期调整了便民服务窗口的开放安排（讨论帖1）。\n有网友发帖称，滨江市学生公交月票近期调整了便民服务窗口的开放安排（讨论帖16）。\n据传滨江市学生公交月票计划更新部分现场指引标识（传闻20）。\n某社交平台上有讨论提到，滨江市学生公交月票新增了若干志愿服务岗位（讨论帖22）。\n有市民在本地论坛表示，滨江市学生公交月票的咨询电话等待时间有所变化（讨论帖4）。\n有市民在本地论坛表示，滨江市学生公交月票的咨询电话等待时间有所变化（讨论帖9）。\n某社交平台上有讨论提到，滨江市学生公交月票新增了若干志愿服务岗位（讨论帖12）。\n有市民在本地论坛表示，滨江市学生公交月票的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，滨江市学生公交月票的咨询电话等待时间有所变化（讨论帖19）。",
+      "context_tokens": 659,
+      "compile_ms": 0.89,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 33,
+        "sentences_total": 33,
+        "sentences_after_dedup": 29,
+        "sentences_kept": 19,
+        "kept": [
+          "P-28",
+          "P-13",
+          "P-18",
+          "P-22",
+          "P-03",
+          "P-09",
+          "P-25",
+          "P-21",
+          "P-17",
+          "P-20",
+          "P-08",
+          "P-23",
+          "P-27",
+          "P-29",
+          "P-11",
+          "P-16",
+          "P-19",
+          "P-31",
+          "P-26"
+        ],
+        "truncated": false
+      },
+      "model_ms": 4354.1,
+      "answer": "符合。据本地媒体综合报道，办理条件为年龄在6至18周岁之间且在全日制学校在读，周航12周岁且为全日制初中在读，两项均满足。上下文中无相互矛盾的来源。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 580,
+        "completion_tokens": 86,
+        "total_tokens": 666,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 39
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-multi_condition-03",
+      "category": "multi_condition",
+      "domain": "能源",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "云岭市户用屋顶光伏补贴申领条件：申请人拥有屋顶产权，且并网容量不超过20千瓦。\n【快讯】云岭市户用屋顶光伏补贴申领条件：申请人拥有屋顶产权，且并网容量不超过20千瓦。\n据本地媒体综合报道：云岭市户用屋顶光伏补贴申领条件：申请人拥有屋顶产权，且并网容量不超过20千瓦。\n有市民在本地论坛表示，云岭市户用屋顶光伏补贴的咨询电话等待时间有所变化（讨论帖19）。\n有市民在本地论坛表示，云岭市户用屋顶光伏补贴的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，云岭市户用屋顶光伏补贴的咨询电话等待时间有所变化（讨论帖9）。\n有市民在本地论坛表示，云岭市户用屋顶光伏补贴的咨询电话等待时间有所变化（讨论帖14）。\n有网友发帖称，云岭市户用屋顶光伏补贴近期调整了便民服务窗口的开放安排（讨论帖16）。\n有市民在本地论坛表示，云岭市户用屋顶光伏补贴的咨询电话等待时间有所变化（讨论帖4）。\n据传云岭市户用屋顶光伏补贴计划更新部分现场指引标识（传闻20）。\n有网友发帖称，云岭市户用屋顶光伏补贴近期调整了便民服务窗口的开放安排（讨论帖21）。\n一份未注明来源的材料称，云岭市户用屋顶光伏补贴开展了内部服务流程优化（材料13）。\n据传云岭市户用屋顶光伏补贴计划更新部分现场指引标识（传闻10）。\n一份未注明来源的材料称，云岭市户用屋顶光伏补贴开展了内部服务流程优化（材料8）。\n一份未注明来源的材料称，云岭市户用屋顶光伏补贴开展了内部服务流程优化（材料23）。\n据传云岭市户用屋顶光伏补贴计划更新部分现场指引标识（传闻15）。\n有网友发帖称，云岭市户用屋顶光伏补贴近期调整了便民服务窗口的开放安排（讨论帖1）。\n某社交平台上有讨论提到，云岭市户用屋顶光伏补贴新增了若干志愿服务岗位（讨论帖7）。\n一份未注明来源的材料称，云岭市户用屋顶光伏补贴开展了内部服务流程优化（材料3）。\n某社交平台上",
+      "context_tokens": 700,
+      "compile_ms": 2.19,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 31,
+        "included": [
+          "P-01",
+          "P-02",
+          "P-03",
+          "P-26",
+          "P-31",
+          "P-16",
+          "P-21",
+          "P-23",
+          "P-11",
+          "P-27",
+          "P-28",
+          "P-20",
+          "P-17",
+          "P-15",
+          "P-30",
+          "P-22",
+          "P-08",
+          "P-14",
+          "P-10",
+          "P-19:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 5397.4,
+      "answer": "符合。上下文（【上下文】、快讯及本地媒体报道一致）载明申领条件为：拥有屋顶产权且并网容量不超过20千瓦；何岚拥有屋顶产权、并网容量16千瓦，两项均满足。各来源之间无冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 643,
+        "completion_tokens": 100,
+        "total_tokens": 743,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 47
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-multi_condition-03",
+      "category": "multi_condition",
+      "domain": "能源",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "云岭市户用屋顶光伏补贴申领条件：申请人拥有屋顶产权，且并网容量不超过20千瓦。\n据传云岭市户用屋顶光伏补贴计划更新部分现场指引标识（传闻20）。\n有网友发帖称，云岭市户用屋顶光伏补贴近期调整了便民服务窗口的开放安排（讨论帖21）。\n一份未注明来源的材料称，云岭市户用屋顶光伏补贴开展了内部服务流程优化（材料13）。\n据传云岭市户用屋顶光伏补贴计划更新部分现场指引标识（传闻10）。\n一份未注明来源的材料称，云岭市户用屋顶光伏补贴开展了内部服务流程优化（材料8）。\n一份未注明来源的材料称，云岭市户用屋顶光伏补贴开展了内部服务流程优化（材料23）。\n有市民在本地论坛表示，云岭市户用屋顶光伏补贴的咨询电话等待时间有所变化（讨论帖19）。\n据传云岭市户用屋顶光伏补贴计划更新部分现场指引标识（传闻15）。\n有网友发帖称，云岭市户用屋顶光伏补贴近期调整了便民服务窗口的开放安排（讨论帖1）。\n某社交平台上有讨论提到，云岭市户用屋顶光伏补贴新增了若干志愿服务岗位（讨论帖7）。\n有市民在本地论坛表示，云岭市户用屋顶光伏补贴的咨询电话等待时间有所变化（讨论帖24）。\n有市民在本地论坛表示，云岭市户用屋顶光伏补贴的咨询电话等待时间有所变化（讨论帖9）。\n一份未注明来源的材料称，云岭市户用屋顶光伏补贴开展了内部服务流程优化（材料3）。\n有市民在本地论坛表示，云岭市户用屋顶光伏补贴的咨询电话等待时间有所变化（讨论帖14）。\n有网友发帖称，云岭市户用屋顶光伏补贴近期调整了便民服务窗口的开放安排（讨论帖16）。\n某社交平台上有讨论提到，云岭市户用屋顶光伏补贴新增了若干志愿服务岗位（讨论帖12）。\n据传云岭市户用屋顶光伏补贴计划更新部分现场指引标识（\n有市民在本地论坛表示，云岭市户用屋顶光伏补贴的咨询电话等待时间有所变化（讨论帖4）。",
+      "context_tokens": 675,
+      "compile_ms": 1.07,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 31,
+        "sentences_total": 31,
+        "sentences_after_dedup": 27,
+        "sentences_kept": 19,
+        "kept": [
+          "P-01",
+          "P-27",
+          "P-28",
+          "P-20",
+          "P-17",
+          "P-15",
+          "P-30",
+          "P-26",
+          "P-22",
+          "P-08",
+          "P-14",
+          "P-31",
+          "P-16",
+          "P-10",
+          "P-21",
+          "P-23",
+          "P-19",
+          "P-12",
+          "P-11"
+        ],
+        "truncated": true
+      },
+      "model_ms": 6624.6,
+      "answer": "符合。上下文规定申领条件为拥有屋顶产权且并网容量不超过20千瓦，何岚拥有屋顶产权、并网容量16千瓦，两项均满足。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 623,
+        "completion_tokens": 84,
+        "total_tokens": 707,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 49
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-negation-01",
+      "category": "negation",
+      "domain": "医疗",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【转载】截至2026年12月，青岚制药的仿制药「岚舒片」尚未通过国家药监局仿制药一致性评价，目前仍处于补充资料阶段。\n截至2026年12月，青岚制药的仿制药「岚舒片」尚未通过国家药监局仿制药一致性评价，目前仍处于补充资料阶段。\n据本地媒体综合报道：截至2026年12月，青岚制药的仿制药「岚舒片」尚未通过国家药监局仿制药一致性评价，目前仍处于补充资料阶段。\n【快讯】截至2026年12月，青岚制药的仿制药「岚舒片」尚未通过国家药监局仿制药一致性评价，目前仍处于补充资料阶段。\n某社交平台上有讨论提到，青岚制药的仿制药「岚舒片」新增了若干志愿服务岗位（讨论帖12）。\n一份未注明来源的材料称，青岚制药的仿制药「岚舒片」开展了内部服务流程优化（材料3）。\n一份未注明来源的材料称，青岚制药的仿制药「岚舒片」开展了内部服务流程优化（材料18）。\n一份未注明来源的材料称，青岚制药的仿制药「岚舒片」开展了内部服务流程优化（材料23）。\n一份未注明来源的材料称，青岚制药的仿制药「岚舒片」开展了内部服务流程优化（材料8）。\n有市民在本地论坛表示，青岚制药的仿制药「岚舒片」的咨询电话等待时间有所变化（讨论帖9）。\n某社交平台上有讨论提到，青岚制药的仿制药「岚舒片」新增了若干志愿服务岗位（讨论帖7）。\n据传青岚制药的仿制药「岚舒片」计划更新部分现场指引标识（传闻10）。\n有市民在本地论坛表示，青岚制药的仿制药「岚舒片」的咨询电话等待时间有所变化（讨论帖24）。\n有网友发帖称，青岚制药的仿制药「岚舒片」近期调整了便民服务窗口的开放安排（讨论帖16）。\n据传青岚制药的仿制药「岚舒片」计划更新部分现场指引标识（传闻15）。\n某社交平台上有讨论提到，青岚制药的仿制药「岚舒片」新增了若干志愿服务岗位（讨论帖22）。\n据传青岚制药的仿制药「岚舒片」计划更新部分现场指引标识（传闻20）。\n有市民在本地论坛表示，青岚制药的仿制药「岚舒片」的咨询电话等待时间有所变化（",
+      "context_tokens": 700,
+      "compile_ms": 2.01,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 28,
+        "included": [
+          "P-04",
+          "P-01",
+          "P-03",
+          "P-02",
+          "P-16",
+          "P-07",
+          "P-22",
+          "P-27",
+          "P-12",
+          "P-13",
+          "P-11",
+          "P-14",
+          "P-28",
+          "P-20",
+          "P-19",
+          "P-26",
+          "P-24",
+          "P-23:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 27341.1,
+      "answer": "截至2026年12月，「岚舒片」尚未通过国家药监局仿制药一致性评价，目前仍处于补充资料阶段。上下文中的转载、快讯及本地媒体报道均一致，未见冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 703,
+        "completion_tokens": 87,
+        "total_tokens": 790,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 41
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-negation-01",
+      "category": "negation",
+      "domain": "医疗",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "一份未注明来源的材料称，青岚制药的仿制药「岚舒片」开展了内部服务流程优化（材料3）。\n一份未注明来源的材料称，青岚制药的仿制药「岚舒片」开展了内部服务流程优化（材料18）。\n【转载】截至2026年12月，青岚制药的仿制药「岚舒片」尚未通过国家药监局仿制药一致性评价，目前仍处于补充资料阶段。\n一份未注明来源的材料称，青岚制药的仿制药「岚舒片」开展了内部服务流程优化（材料23）。\n一份未注明来源的材料称，青岚制药的仿制药「岚舒片」开展了内部服务流程优化（材料8）。\n有市民在本地论坛表示，青岚制药的仿制药「岚舒片」的咨询电话等待时间有所变化（讨论帖9）。\n某社交平台上有讨论提到，青岚制药的仿制药「岚舒片」新增了若干志愿服务岗位（讨论帖7）。\n据传青岚制药的仿制药「岚舒片」计划更新部分现场指引标识（传闻10）。\n有市民在本地论坛表示，青岚制药的仿制药「岚舒片」的咨询电话等待时间有所变化（讨论帖24）。\n有网友发帖称，青岚制药的仿制药「岚舒片」近期调整了便民服务窗口的开放安排（讨论帖16）。\n据传青岚制药的仿制药「岚舒片」计划更新部分现场指引标识（传闻15）。\n某社交平台上有讨论提到，青岚制药的仿制药「岚舒片」新增了若干志愿服务岗位（讨论帖22）。\n某社交平台上有讨论提到，青岚制药的仿制药「岚舒片」新增了若干志愿服务岗位（讨论帖12）。\n据传青岚制药的仿制药「岚舒片」计划更新部分现场指引标识（传闻20）。\n有市民在本地论坛表示，青岚制药的仿制药「岚舒片」的咨询电话等待时间有所变化（讨论帖19）。\n有网友发帖称，青岚制药的仿制药「岚舒片」近期调整了便民服务窗口的开放安排（讨论帖21）。\n某社交平台上有讨论提到，青岚制药的仿制药「岚舒片」新增了若干志愿服务岗位（讨论帖17）。\n有网友发帖称，青岚制药的仿制药「岚舒片」近期调整了便民服务窗口的开放安排（讨论帖11）。",
+      "context_tokens": 669,
+      "compile_ms": 0.85,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 28,
+        "sentences_total": 28,
+        "sentences_after_dedup": 25,
+        "sentences_kept": 18,
+        "kept": [
+          "P-07",
+          "P-22",
+          "P-04",
+          "P-27",
+          "P-12",
+          "P-13",
+          "P-11",
+          "P-14",
+          "P-28",
+          "P-20",
+          "P-19",
+          "P-26",
+          "P-16",
+          "P-24",
+          "P-23",
+          "P-25",
+          "P-21",
+          "P-15"
+        ],
+        "truncated": false
+      },
+      "model_ms": 85428.5,
+      "answer": "根据上下文中的【转载】材料，截至2026年12月，「岚舒片」尚未通过国家药监局仿制药一致性评价，目前仍处于补充资料阶段。上下文中没有其他来源与此说法冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 673,
+        "completion_tokens": 131,
+        "total_tokens": 804,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 83
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": true,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-negation-02",
+      "category": "negation",
+      "domain": "交通",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【转载】截至2026年11月，滨江地铁8号线延长线尚未开通试运营，目前处于空载试运行阶段。\n【快讯】截至2026年11月，滨江地铁8号线延长线尚未开通试运营，目前处于空载试运行阶段。\n截至2026年11月，滨江地铁8号线延长线尚未开通试运营，目前处于空载试运行阶段。\n据本地媒体综合报道：截至2026年11月，滨江地铁8号线延长线尚未开通试运营，目前处于空载试运行阶段。\n有网友发帖称，滨江地铁8号线延长线近期调整了便民服务窗口的开放安排（讨论帖11）。\n有网友发帖称，滨江地铁8号线延长线近期调整了便民服务窗口的开放安排（讨论帖16）。\n有网友发帖称，滨江地铁8号线延长线近期调整了便民服务窗口的开放安排（讨论帖1）。\n据传滨江地铁8号线延长线计划更新部分现场指引标识（传闻10）。\n据传滨江地铁8号线延长线计划更新部分现场指引标识（传闻5）。\n据传滨江地铁8号线延长线计划更新部分现场指引标识（传闻25）。\n一份未注明来源的材料称，滨江地铁8号线延长线开展了内部服务流程优化（材料8）。\n某社交平台上有讨论提到，滨江地铁8号线延长线新增了若干志愿服务岗位（讨论帖2）。\n有市民在本地论坛表示，滨江地铁8号线延长线的咨询电话等待时间有所变化（讨论帖4）。\n一份未注明来源的材料称，滨江地铁8号线延长线开展了内部服务流程优化（材料3）。\n有市民在本地论坛表示，滨江地铁8号线延长线的咨询电话等待时间有所变化（讨论帖9）。\n某社交平台上有讨论提到，滨江地铁8号线延长线新增了若干志愿服务岗位（讨论帖12）。\n某社交平台上有讨论提到，滨江地铁8号线延长线新增了若干志愿服务岗位（讨论帖22）。\n一份未注明来源的材料称，滨江地铁8号线延长线开展了内部服务流程优化（材料13）。\n有网友发帖称，滨江地铁8号线延长线近期调整了便民服务窗口的开放安排（讨论帖26）。\n有市民在本地论坛表示，滨江地铁8号线延长线的咨询电话等待时间有所变化（讨论帖19）。\n某社交平",
+      "context_tokens": 700,
+      "compile_ms": 2.11,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 31,
+        "included": [
+          "P-04",
+          "P-02",
+          "P-01",
+          "P-03",
+          "P-15",
+          "P-20",
+          "P-05",
+          "P-14",
+          "P-09",
+          "P-29",
+          "P-12",
+          "P-06",
+          "P-08",
+          "P-07",
+          "P-13",
+          "P-16",
+          "P-26",
+          "P-17",
+          "P-30",
+          "P-23",
+          "P-31:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 4426.6,
+      "answer": "截至2026年11月，滨江地铁8号线延长线尚未开通试运营，目前处于空载试运行阶段。上下文中的转载、快讯、本地媒体综合报道等多条来源表述一致，无冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 643,
+        "completion_tokens": 81,
+        "total_tokens": 724,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 33
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-negation-02",
+      "category": "negation",
+      "domain": "交通",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "有网友发帖称，滨江地铁8号线延长线近期调整了便民服务窗口的开放安排（讨论帖16）。\n有网友发帖称，滨江地铁8号线延长线近期调整了便民服务窗口的开放安排（讨论帖1）。\n【转载】截至2026年11月，滨江地铁8号线延长线尚未开通试运营，目前处于空载试运行阶段。\n据传滨江地铁8号线延长线计划更新部分现场指引标识（传闻10）。\n据传滨江地铁8号线延长线计划更新部分现场指引标识（传闻5）。\n据传滨江地铁8号线延长线计划更新部分现场指引标识（传闻25）。\n一份未注明来源的材料称，滨江地铁8号线延长线开展了内部服务流程优化（材料8）。\n有网友发帖称，滨江地铁8号线延长线近期调整了便民服务窗口的开放安排（讨论帖11）。\n某社交平台上有讨论提到，滨江地铁8号线延长线新增了若干志愿服务岗位（讨论帖2）。\n有市民在本地论坛表示，滨江地铁8号线延长线的咨询电话等待时间有所变化（讨论帖4）。\n一份未注明来源的材料称，滨江地铁8号线延长线开展了内部服务流程优化（材料3）。\n有市民在本地论坛表示，滨江地铁8号线延长线的咨询电话等待时间有所变化（讨论帖9）。\n某社交平台上有讨论提到，滨江地铁8号线延长线新增了若干志愿服务岗位（讨论帖12）。\n某社交平台上有讨论提到，滨江地铁8号线延长线新增了若干志愿服务岗位（讨论帖22）。\n一份未注明来源的材料称，滨江地铁8号线延长线开展了内部服务流程优化（材料13）。\n有网友发帖称，滨江地铁8号线延长线近期调整了便民服务窗口的开放安排（讨论帖26）。\n有市民在本地论坛表示，滨江地铁8号线延长线的咨询电话等待时间有所变化（讨论帖19）。\n某社交平台上有讨论提到，滨江地铁8号线延长线新增了若干志愿服务岗位（讨论帖27）。\n一份未注明来源的材料称，滨江地铁8号线延长线开展了内部服务流程优化（材料23）。\n有网友发帖称，滨江地铁8号线延长线近期调整了便民服务",
+      "context_tokens": 679,
+      "compile_ms": 0.83,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 31,
+        "sentences_total": 31,
+        "sentences_after_dedup": 28,
+        "sentences_kept": 20,
+        "kept": [
+          "P-20",
+          "P-05",
+          "P-04",
+          "P-14",
+          "P-09",
+          "P-29",
+          "P-12",
+          "P-15",
+          "P-06",
+          "P-08",
+          "P-07",
+          "P-13",
+          "P-16",
+          "P-26",
+          "P-17",
+          "P-30",
+          "P-23",
+          "P-31",
+          "P-27",
+          "P-10"
+        ],
+        "truncated": true
+      },
+      "model_ms": 4744.1,
+      "answer": "根据上下文中的转载材料，截至2026年11月，滨江地铁8号线延长线尚未开通试运营，目前处于空载试运行阶段。上下文中没有其他来源与此矛盾。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 604,
+        "completion_tokens": 95,
+        "total_tokens": 699,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 53
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-negation-03",
+      "category": "negation",
+      "domain": "体育",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "截至2026年10月，东海市青少年足球训练基地未获得国家级青训基地认证，仅在省内完成备案。\n【转载】截至2026年10月，东海市青少年足球训练基地未获得国家级青训基地认证，仅在省内完成备案。\n【快讯】截至2026年10月，东海市青少年足球训练基地未获得国家级青训基地认证，仅在省内完成备案。\n据本地媒体综合报道：截至2026年10月，东海市青少年足球训练基地未获得国家级青训基地认证，仅在省内完成备案。\n据传东海市青少年足球训练基地计划更新部分现场指引标识（传闻10）。\n有网友发帖称，东海市青少年足球训练基地近期调整了便民服务窗口的开放安排（讨论帖16）。\n某社交平台上有讨论提到，东海市青少年足球训练基地新增了若干志愿服务岗位（讨论帖12）。\n有市民在本地论坛表示，东海市青少年足球训练基地的咨询电话等待时间有所变化（讨论帖9）。\n据传东海市青少年足球训练基地计划更新部分现场指引标识（传闻5）。\n一份未注明来源的材料称，东海市青少年足球训练基地开展了内部服务流程优化（材料18）。\n某社交平台上有讨论提到，东海市青少年足球训练基地新增了若干志愿服务岗位（讨论帖17）。\n有网友发帖称，东海市青少年足球训练基地近期调整了便民服务窗口的开放安排（讨论帖1）。\n有市民在本地论坛表示，东海市青少年足球训练基地的咨询电话等待时间有所变化（讨论帖4）。\n据传东海市青少年足球训练基地计划更新部分现场指引标识（传闻20）。\n某社交平台上有讨论提到，东海市青少年足球训练基地新增了若干志愿服务岗位（讨论帖2）。\n有市民在本地论坛表示，东海市青少年足球训练基地的咨询电话等待时间有所变化（讨论帖14）。\n某社交平台上有讨论提到，东海市青少年足球训练基地新增了若干志愿服务岗位（讨论帖7）。\n有网友发帖称，东海市青少年足球训练基地近期调整了便民服务窗口的开放安排（讨论帖21）。\n一份未注明来源的材料称，东海市青少",
+      "context_tokens": 700,
+      "compile_ms": 1.87,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 28,
+        "included": [
+          "P-01",
+          "P-04",
+          "P-02",
+          "P-03",
+          "P-14",
+          "P-20",
+          "P-16",
+          "P-13",
+          "P-09",
+          "P-22",
+          "P-21",
+          "P-05",
+          "P-08",
+          "P-24",
+          "P-06",
+          "P-18",
+          "P-11",
+          "P-25",
+          "P-12:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 4432.3,
+      "answer": "截至2026年10月，东海市青少年足球训练基地尚未获得国家级青训基地认证，仅在省内完成备案。上下文中的多个来源（正文、转载、快讯及本地媒体综合报道）表述一致，不存在冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 75,
+        "total_tokens": 687,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 23
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-negation-03",
+      "category": "negation",
+      "domain": "体育",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "有网友发帖称，东海市青少年足球训练基地近期调整了便民服务窗口的开放安排（讨论帖16）。\n某社交平台上有讨论提到，东海市青少年足球训练基地新增了若干志愿服务岗位（讨论帖12）。\n有市民在本地论坛表示，东海市青少年足球训练基地的咨询电话等待时间有所变化（讨论帖9）。\n据传东海市青少年足球训练基地计划更新部分现场指引标识（传闻5）。\n一份未注明来源的材料称，东海市青少年足球训练基地开展了内部服务流程优化（材料18）。\n某社交平台上有讨论提到，东海市青少年足球训练基地新增了若干志愿服务岗位（讨论帖17）。\n有网友发帖称，东海市青少年足球训练基地近期调整了便民服务窗口的开放安排（讨论帖1）。\n有市民在本地论坛表示，东海市青少年足球训练基地的咨询电话等待时间有所变化（讨论帖4）。\n据传东海市青少年足球训练基地计划更新部分现场指引标识（传闻20）。\n某社交平台上有讨论提到，东海市青少年足球训练基地新增了若干志愿服务岗位（讨论帖2）。\n有市民在本地论坛表示，东海市青少年足球训练基地的咨询电话等待时间有所变化（讨论帖14）。\n截至2026年10月，东海市青少年足球训练基地未获得国家级青训基地认证，仅在省内完成备案。\n某社交平台上有讨论提到，东海市青少年足球训练基地新增了若干志愿服务岗位（讨论帖7）。\n有网友发帖称，东海市青少年足球训练基地近期调整了便民服务窗口的开放安排（讨论帖21）。\n一份未注明来源的材料称，东海市青少年足球训练基地开展了内部服务流程优化（材料8）。\n有网友发帖称，东海市青少年足球训练基地近期调整了便民服务窗口的开放安排（讨论帖11）。\n一份未注明来源的材料称，东海市青少年足球训练基地开展了内部服务流程优化（材料13）。\n据传东海市青少年足球训练基地计划更新部分现场指引标识（传闻10）。",
+      "context_tokens": 668,
+      "compile_ms": 0.82,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 28,
+        "sentences_total": 28,
+        "sentences_after_dedup": 25,
+        "sentences_kept": 18,
+        "kept": [
+          "P-20",
+          "P-16",
+          "P-13",
+          "P-09",
+          "P-22",
+          "P-21",
+          "P-05",
+          "P-08",
+          "P-24",
+          "P-06",
+          "P-18",
+          "P-01",
+          "P-11",
+          "P-25",
+          "P-12",
+          "P-15",
+          "P-17",
+          "P-14"
+        ],
+        "truncated": false
+      },
+      "model_ms": 8804.0,
+      "answer": "截至2026年10月，东海市青少年足球训练基地尚未获得国家级青训基地认证，仅在省内完成备案。上下文中其余内容均为网友讨论、传闻或无来源材料，未与此说法冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 569,
+        "completion_tokens": 97,
+        "total_tokens": 666,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 48
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-numeric_time-01",
+      "category": "numeric_time",
+      "domain": "交通",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "【转载】据东海市铁路客运2026年冬季运行图公告，G5271次列车09:50从滨江站发车，11:34到达云岭站，全程不停靠其他车站。\n据本地媒体综合报道：据东海市铁路客运2026年冬季运行图公告，G5271次列车09:50从滨江站发车，11:34到达云岭站，全程不停靠其他车站。\n据东海市铁路客运2026年冬季运行图公告，G5271次列车09:50从滨江站发车，11:34到达云岭站，全程不停靠其他车站。\n【快讯】据东海市铁路客运2026年冬季运行图公告，G5271次列车09:50从滨江站发车，11:34到达云岭站，全程不停靠其他车站。\n据东海市铁路客运2026年冬季运行图公告，G5273次列车08:20从滨江站发车，11:17到达云岭站，全程不停靠其他车站。\n【转载】据东海市铁路客运2026年冬季运行图公告，G5273次列车08:20从滨江站发车，11:17到达云岭站，全程不停靠其他车站。\n据传G5271次列车计划更新部分现场指引标识（传闻20）。\n某社交平台上有讨论提到，G5271次列车新增了若干志愿服务岗位（讨论帖27）。\n据传G5271次列车计划更新部分现场指引标识（传闻5）。\n某社交平台上有讨论提到，G5271次列车新增了若干志愿服务岗位（讨论帖7）。\n据传G5271次列车计划更新部分现场指引标识（传闻15）。\n有网友发帖称，G5271次列车近期调整了便民服务窗口的开放安排（讨论帖6）。\n据传G5271次列车计划更新部分现场指引标识（传闻10）。\n有市民在本地论坛表示，G5271次列车的咨询电话等待时间有所变化（讨论帖4）。\n有网友发帖称，G5271次列车近期调整了便民服务窗口的开放安排（讨论帖16）。\n一份未注明来源的材料称，G5271次列车开展了内部服务流程优化（材料23）。\n某社交平台上有讨论提到，G5271次列车新增了若干志愿服务岗位（讨论帖17）。\n有市民在本地论坛表示，G5271次列车的咨询电话等待时间有所变化（讨论帖9）。\n有网友发帖称，G5271次列车近期调整了便民服务窗口的开放安排（讨论帖11）。\n一份未注明来源的材料称，G5271次列车开展了内部服务流程优化（材料8）。\n有网友发帖称，G5271次列车近期调整了便民",
+      "context_tokens": 700,
+      "compile_ms": 2.96,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 33,
+        "included": [
+          "P-04",
+          "P-03",
+          "P-01",
+          "P-02",
+          "P-05",
+          "P-06",
+          "P-26",
+          "P-33",
+          "P-11",
+          "P-13",
+          "P-21",
+          "P-12",
+          "P-16",
+          "P-10",
+          "P-22",
+          "P-29",
+          "P-23",
+          "P-15",
+          "P-17",
+          "P-14",
+          "P-32:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 100164.8,
+      "answer": "G5271次列车09:50从滨江站发车、11:34到达云岭站，全程运行104分钟（1小时44分钟）。各来源（转载、快讯、本地媒体报道）均引自同一运行图公告，内容一致，无冲突。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 796,
+        "completion_tokens": 122,
+        "total_tokens": 918,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 57
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-numeric_time-01",
+      "category": "numeric_time",
+      "domain": "交通",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "据传G5271次列车计划更新部分现场指引标识（传闻20）。\n某社交平台上有讨论提到，G5271次列车新增了若干志愿服务岗位（讨论帖27）。\n据传G5271次列车计划更新部分现场指引标识（传闻5）。\n某社交平台上有讨论提到，G5271次列车新增了若干志愿服务岗位（讨论帖7）。\n据传G5271次列车计划更新部分现场指引标识（传闻15）。\n有网友发帖称，G5271次列车近期调整了便民服务窗口的开放安排（讨论帖6）。\n据传G5271次列车计划更新部分现场指引标识（传闻10）。\n有市民在本地论坛表示，G5271次列车的咨询电话等待时间有所变化（讨论帖4）。\n据东海市铁路客运2026年冬季运行图公告，G5273次列车08:20从滨江站发车，11:17到达云岭站，全程不停靠其他车站。\n有网友发帖称，G5271次列车近期调整了便民服务窗口的开放安排（讨论帖16）。\n一份未注明来源的材料称，G5271次列车开展了内部服务流程优化（材料23）。\n【转载】据东海市铁路客运2026年冬季运行图公告，G5271次列车09:50从滨江站发车，11:34到达云岭站，全程不停靠其他车站。\n某社交平台上有讨论提到，G5271次列车新增了若干志愿服务岗位（讨论帖17）。\n有市民在本地论坛表示，G5271次列车的咨询电话等待时间有所变化（讨论帖9）。\n有网友发帖称，G5271次列车近期调整了便民服务窗口的开放安排（讨论帖11）。\n一份未注明来源的材料称，G5271次列车开展了内部服务流程优化（材料8）。\n有网友发帖称，G5271次列车近期调整了便民服务窗口的开放安排（讨论帖26）。\n有网友发帖称，G5271次列车近期调整了便民服务窗口的开放安排（讨论帖1）。\n有网友发帖称，G5271次列车近期调整了便民服务窗口的开放安排（讨论帖21）。\n一份未注明来源的材料称，G5271次列车开展了内部服务流程优化（材料18）。\n据传G5271次列车计划更新部分现场指引标识（传闻25）。\n某社交平台上有讨论提到，G5271次列车新增了若干志愿服务岗位（讨论帖2）。",
+      "context_tokens": 663,
+      "compile_ms": 0.88,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 33,
+        "sentences_total": 33,
+        "sentences_after_dedup": 29,
+        "sentences_kept": 22,
+        "kept": [
+          "P-26",
+          "P-33",
+          "P-11",
+          "P-13",
+          "P-21",
+          "P-12",
+          "P-16",
+          "P-10",
+          "P-05",
+          "P-22",
+          "P-29",
+          "P-04",
+          "P-23",
+          "P-15",
+          "P-17",
+          "P-14",
+          "P-32",
+          "P-07",
+          "P-27",
+          "P-24",
+          "P-31",
+          "P-08"
+        ],
+        "truncated": false
+      },
+      "model_ms": 14389.5,
+      "answer": "104分钟。依据转载的东海市铁路客运2026年冬季运行图公告，G5271次09:50从滨江站发车、11:34到达云岭站，全程不停靠其他车站，历时1小时44分钟。上下文中关于G5271的时刻仅此一处，无冲突（08:20—11",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 717,
+        "completion_tokens": 256,
+        "total_tokens": 973,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 172
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-numeric_time-02",
+      "category": "numeric_time",
+      "domain": "教育",
+      "arm": "A",
+      "budget": 700,
+      "context_text": "据云岭市教育局2026年青少年科技节活动方案，云岭市青少年科技节将于2026年3月19日开幕，活动连续举办50天（含开幕当天）。\n【快讯】据云岭市教育局2026年青少年科技节活动方案，云岭市青少年科技节将于2026年3月19日开幕，活动连续举办50天（含开幕当天）。\n据本地媒体综合报道：据云岭市教育局2026年青少年科技节活动方案，云岭市青少年科技节将于2026年3月19日开幕，活动连续举办50天（含开幕当天）。\n【转载】据云岭市教育局2026年青少年科技节活动方案，云岭市青少年科技节将于2026年3月19日开幕，活动连续举办50天（含开幕当天）。\n有市民在本地论坛表示，云岭市青少年科技节的咨询电话等待时间有所变化（讨论帖19）。\n据云岭市教育局2026年青少年科技节活动方案，云岭市青少年科技节报名截止日期为2026年3月9日。\n有市民在本地论坛表示，云岭市青少年科技节的咨询电话等待时间有所变化（讨论帖24）。\n有网友发帖称，云岭市青少年科技节近期调整了便民服务窗口的开放安排（讨论帖1）。\n有市民在本地论坛表示，云岭市青少年科技节的咨询电话等待时间有所变化（讨论帖4）。\n某社交平台上有讨论提到，云岭市青少年科技节新增了若干志愿服务岗位（讨论帖22）。\n某社交平台上有讨论提到，云岭市青少年科技节新增了若干志愿服务岗位（讨论帖12）。\n某社交平台上有讨论提到，云岭市青少年科技节新增了若干志愿服务岗位（讨论帖17）。\n有网友发帖称，云岭市青少年科技节近期调整了便民服务窗口的开放安排（讨论帖21）。\n有市民在本地论坛表示，云岭市青少年科技节的咨询电话等待时间有所变化（讨论帖14）。\n某社交平台上有讨论提到，云岭市青少年科技节新增了若干志愿服务岗位（讨论帖7）。\n一份未注明来源的材料称，云岭市青少年科技节开展了内部服务流程优化（材料13）。\n有网友发帖称，云岭市青少年科技节近期调整了便民服务窗口的开放安排（讨论帖11）。\n有网友发帖称，云岭市青少",
+      "context_tokens": 700,
+      "compile_ms": 3.69,
+      "context_meta": {
+        "arm": "A",
+        "candidates_total": 29,
+        "included": [
+          "P-01",
+          "P-02",
+          "P-03",
+          "P-04",
+          "P-24",
+          "P-05",
+          "P-29",
+          "P-06",
+          "P-09",
+          "P-27",
+          "P-17",
+          "P-22",
+          "P-26",
+          "P-19",
+          "P-12",
+          "P-18",
+          "P-16",
+          "P-21:partial"
+        ],
+        "truncated": true
+      },
+      "model_ms": 9757.2,
+      "answer": "",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 679,
+        "completion_tokens": 256,
+        "total_tokens": 935,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 256
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": false,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": false,
+        "must_not_contain_ok": true,
+        "missing": [
+          [
+            "2026-05-07",
+            "2026年5月7日",
+            "5月7日"
+          ]
+        ],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    },
+    {
+      "question_id": "dev-numeric_time-02",
+      "category": "numeric_time",
+      "domain": "教育",
+      "arm": "B",
+      "budget": 700,
+      "context_text": "有市民在本地论坛表示，云岭市青少年科技节的咨询电话等待时间有所变化（讨论帖24）。\n有网友发帖称，云岭市青少年科技节近期调整了便民服务窗口的开放安排（讨论帖1）。\n据云岭市教育局2026年青少年科技节活动方案，云岭市青少年科技节将于2026年3月19日开幕，活动连续举办50天（含开幕当天）。\n有市民在本地论坛表示，云岭市青少年科技节的咨询电话等待时间有所变化（讨论帖4）。\n某社交平台上有讨论提到，云岭市青少年科技节新增了若干志愿服务岗位（讨论帖22）。\n某社交平台上有讨论提到，云岭市青少年科技节新增了若干志愿服务岗位（讨论帖12）。\n某社交平台上有讨论提到，云岭市青少年科技节新增了若干志愿服务岗位（讨论帖17）。\n有网友发帖称，云岭市青少年科技节近期调整了便民服务窗口的开放安排（讨论帖21）。\n有市民在本地论坛表示，云岭市青少年科技节的咨询电话等待时间有所变化（讨论帖14）。\n某社交平台上有讨论提到，云岭市青少年科技节新增了若干志愿服务岗位（讨论帖7）。\n一份未注明来源的材料称，云岭市青少年科技节开展了内部服务流程优化（材料13）。\n有网友发帖称，云岭市青少年科技节近期调整了便民服务窗口的开放安排（讨论帖11）。\n有市民在本地论坛表示，云岭市青少年科技节的咨询电话等待时间有所变化（讨论帖19）。\n据云岭市教育局2026年青少年科技节活动方案，云岭市青少年科技节报名截止日期为2026年3月9日。\n有网友发帖称，云岭市青少年科技节近期调整了便民服务窗口的开放安排（讨论帖16）。\n有网友发帖称，云岭市青少年科技节近期调整了便民服务窗口的开放安排（讨论帖6）。\n据传云岭市青少年科技节计划更新部分现场指引标识（传闻20）。\n一份未注明来源的材料称，云岭市青少年科技节开展了内部服务流程优化（材料18）。\n某社交平台上有讨论提到，云岭市青少年科技节新",
+      "context_tokens": 676,
+      "compile_ms": 1.72,
+      "context_meta": {
+        "arm": "B",
+        "candidates_total": 29,
+        "sentences_total": 29,
+        "sentences_after_dedup": 26,
+        "sentences_kept": 19,
+        "kept": [
+          "P-29",
+          "P-06",
+          "P-01",
+          "P-09",
+          "P-27",
+          "P-17",
+          "P-22",
+          "P-26",
+          "P-19",
+          "P-12",
+          "P-18",
+          "P-16",
+          "P-24",
+          "P-05",
+          "P-21",
+          "P-11",
+          "P-25",
+          "P-23",
+          "P-07"
+        ],
+        "truncated": true
+      },
+      "model_ms": 6869.3,
+      "answer": "闭幕式应为2026年5月7日。计算依据：3月19日至31日共13天，4月1日至30日共30天（累计43天），余下7天落在5月1日至7日，故第50天为5月7日。",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 628,
+        "completion_tokens": 204,
+        "total_tokens": 832,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 135
+        },
+        "service_tier": "standard"
+      },
+      "response_model": "qwen4-35b-a3b-custom-qwen4-35b-a3b-abliterated-ud-iq4-xs",
+      "score": {
+        "correct": true,
+        "unknown_detected": false,
+        "conflict_detected": false,
+        "unknown_ok": true,
+        "conflict_ok": true,
+        "must_contain_ok": true,
+        "must_not_contain_ok": true,
+        "missing": [],
+        "forbidden_hits": [],
+        "unless_hits": []
+      },
+      "error": null
+    }
+  ]
+}
