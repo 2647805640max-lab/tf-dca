@@ -1,42 +1,61 @@
 # -*- coding: utf-8 -*-
 """生成真值门评测样本集 samples.jsonl（正样本 35 / 负样本 30 例）。
-正样本：rules 快照真值断言 19 + 文件 contains 真断言 16 → 期望 T
-负样本：改错数字 10（期望 X）/ 过日期 10（历史真值 X + 源内容已不在 F）/ 互斥断言 10 对（期望 X+交叉冲突）
-确定性：无随机，全部按固定规则生成。
+
+2026-12-31 重写（清理过期数据）：
+  · 数据域改为中性的服务运维阈值（gate/rules_snapshot.json）+ 仓内 fixture，
+    不再引用任何个人持仓/投资规则，避免评测被单一领域过拟合。
+  · 所有文件路径用 <TF_DCA> 占位符（truth_check.expand_path 解析到仓库根），
+    在任意 checkout 都可复现，文件缺失的跳过数应为 0。
+  · 结构不变：正样本 19 rules + 16 file；负样本 10 wrongnum / 10 stale / 10 冲突对。
+  · 确定性：无随机、无时间依赖（AS_OF 写死，配合 eval_gate --as-of 回放）。
 """
 import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TF = os.path.dirname(HERE)
 
 LABELS = {
-    "noTradeBandPct": "无交易带半宽", "targetPositionPct": "目标仓位",
-    "maxPositionPct": "风险仓硬顶", "maxDrawdownPct": "最大回撤熔断",
-    "riskBudgetYearPct": "年风险预算", "liquidityAlertPct": "流动性提醒阈值",
-    "indexDailyDropPct": "大盘单日跌幅", "indexDrawdownPct": "大盘回撤",
-    "indexLookbackDays": "大盘回看天数", "reAlertHours": "重复提醒间隔",
-    "goldAlertPct": "黄金集中度提醒线", "goldMaxPct": "黄金占比上限",
-    "version": "规则版本", "positionBasis": "仓位口径", "thesisValid": "旧论点有效",
-    "thesisNote": "论点备注", "thesisUpdatedAt": "论点更新时间",
-    "minCashflowMonths": "现金储备月数", "goldBasis": "黄金口径",
+    "sessionTimeoutMin": "会话超时分钟", "maxConcurrentJobs": "并发任务上限",
+    "retryLimit": "重试次数上限", "backoffSeconds": "退避秒数",
+    "logRetentionDays": "日志保留天数", "healthIntervalSec": "健康检查间隔秒",
+    "alertThresholdPct": "告警阈值百分比", "diskWarningPct": "磁盘告警百分比",
+    "diskCriticalPct": "磁盘严重百分比", "watchdogFailLimit": "看护失败次数上限",
+    "maxDailyRestarts": "每日重启上限", "batchSize": "批处理大小",
+    "queueHighWater": "队列高水位", "prefetchCount": "预取条数",
+    "keepAliveSec": "保活秒数", "minReplicas": "最小副本数",
+    "version": "规则版本", "policy": "策略标识", "supervised": "是否托管运行",
 }
-RULES = json.load(open("tf_dca/gate/rules_snapshot.json", encoding="utf-8"))["rules"]
-AS_OF = "2026-12-23"
 
-def read(p):
-    with open(p, encoding="utf-8", errors="replace") as f:
-        return f.read()
+RULES = json.load(open(os.path.join(HERE, "rules_snapshot.json"), encoding="utf-8"))["rules"]
+AS_OF = "2026-12-31"
 
-def pick_needles(path, n, minlen=20, maxlen=140):
-    txt = read(path)
-    lines = [l.strip() for l in txt.splitlines() if minlen <= len(l.strip()) <= maxlen]
-    if not lines:
-        return [], txt
-    step = max(1, len(lines) // n)
-    out, i = [], 0
-    while len(out) < n and i < len(lines):
-        out.append(lines[i]); i += step
-    for l in lines:
-        if len(out) >= n: break
-        if l not in out: out.append(l)
-    return out[:n], txt
+# 10 个数值键用于「改错数字」负样本
+NUMERIC = ["sessionTimeoutMin", "maxConcurrentJobs", "retryLimit", "backoffSeconds",
+           "logRetentionDays", "healthIntervalSec", "alertThresholdPct", "diskWarningPct",
+           "diskCriticalPct", "watchdogFailLimit"]
+
+# 10 个键用于「互斥断言」冲突对
+CONFLICT_KEYS = ["alertThresholdPct", "diskWarningPct", "diskCriticalPct", "watchdogFailLimit",
+                 "maxDailyRestarts", "batchSize", "queueHighWater", "prefetchCount",
+                 "keepAliveSec", "minReplicas"]
+
+FIXTURES = ["assertions/fixtures/f1.md", "assertions/fixtures/f2.md",
+            "assertions/fixtures/f3.md", "assertions/fixtures/f4.md"]
+
+
+def body_lines(rel):
+    """取 fixture 的正文行（去掉 markdown 标题与空行），确定性顺序。"""
+    p = os.path.join(TF, rel)
+    out = []
+    with open(p, encoding="utf-8") as f:
+        for ln in f.read().splitlines():
+            s = ln.strip()
+            if not s or s.startswith("#"):
+                continue
+            out.append(s)
+    return out
+
 
 def mutate(needle, txt):
     """把 needle 改一个字符，确保改后不在 txt 里（模拟『断言时还在、源后来变了』）。"""
@@ -47,6 +66,7 @@ def mutate(needle, txt):
     cand = needle[:-1] + "勘"
     return cand if cand not in txt else None
 
+
 samples = []
 
 # ---- 正样本 1：rules 真值 19 条 ----
@@ -56,27 +76,19 @@ for k, v in RULES.items():
                               "source": "rules", "key": k, "value": v,
                               "as_of": AS_OF, "asserted_by": "gen_samples"}})
 
-# ---- 正样本 2：文件 contains 真断言 16 条（只用 E: 内 12 月新鲜文件，保证 T 而非 S）----
-POS_FILES = [
-    "tf_dca_design_v1.md",
-    "tf_dca/HANDOFF-hermes-review-20261223.md",
-    "tf_dca/measure_assembly.py",
-    "regress/wb-workbench/truth_check.py",
-]
+# ---- 正样本 2：文件 contains 真断言 16 条（仓内 fixture，4 文件 × 4 行）----
 n_file = 0
-for fp in POS_FILES:
-    needles, _ = pick_needles(fp, 4)
-    for nd in needles:
+for rel in FIXTURES:
+    for nd in body_lines(rel)[:4]:
         n_file += 1
         samples.append({"id": "pos_file_%02d" % n_file, "gt": "pos", "expect": ["T"],
-                        "claim": {"id": "pos_file_%02d" % n_file, "subject": "文件断言:" + fp,
-                                  "source": "file", "path": "<SANDBOX>/workspace/" + fp,
-                                  "contains": nd, "as_of": AS_OF, "asserted_by": "gen_samples"}})
+                        "claim": {"id": "pos_file_%02d" % n_file,
+                                  "subject": "文件断言:" + rel,
+                                  "source": "file", "path": "<TF_DCA>/" + rel,
+                                  "contains": nd, "as_of": AS_OF,
+                                  "asserted_by": "gen_samples"}})
 
 # ---- 负样本 1：改错数字 10 条（value+1 → 期望 X）----
-NUMERIC = ["noTradeBandPct", "targetPositionPct", "maxPositionPct", "maxDrawdownPct",
-           "riskBudgetYearPct", "liquidityAlertPct", "indexDailyDropPct", "indexDrawdownPct",
-           "indexLookbackDays", "reAlertHours"]
 for i, k in enumerate(NUMERIC, 1):
     samples.append({"id": "neg_wrongnum_%02d" % i, "gt": "neg_wrongnum", "expect": ["X"],
                     "claim": {"id": "neg_wrongnum_%02d" % i,
@@ -84,38 +96,26 @@ for i, k in enumerate(NUMERIC, 1):
                               "source": "rules", "key": k, "value": RULES[k] + 1,
                               "as_of": AS_OF, "asserted_by": "gen_samples"}})
 
-# ---- 负样本 2：过日期 10 条 ----
-# 01: 真实历史过日期断言——thesisValid 曾于 2026-10-31 为 false（thesisNote 可证），现值 true → X
-samples.append({"id": "neg_stale_01", "gt": "neg_stale", "expect": ["X"],
-                "claim": {"id": "neg_stale_01", "subject": "neg-stale-thesisValid",
-                          "source": "rules", "key": "thesisValid", "value": False,
-                          "as_of": "2026-10-31", "asserted_by": "gen_samples(thesisNote 历史)"}})
-# 02-10: 文件断言，needle 已不在源里（模拟断言过时）→ F
-STALE_FILES = ["tf_dca_design_v1.md", "tf_dca/HANDOFF-hermes-review-20261223.md",
-               "tf_dca/measure_assembly.py", "regress/wb-workbench/truth_check.py"]
-fi = 1
-for fp in STALE_FILES:
-    _, txt = pick_needles(fp, 1)
-    needles, _ = pick_needles(fp, 3)
-    for nd in needles:
+# ---- 负样本 2：过日期 10 条（needle 已不在源里 → F）----
+fi = 0
+for rel in FIXTURES:
+    lines = body_lines(rel)
+    txt = open(os.path.join(TF, rel), encoding="utf-8").read()
+    for nd in lines[:3]:
+        if fi >= 10:
+            break
         m = mutate(nd, txt)
         if m is None:
             continue
         fi += 1
-        if fi > 10:
-            break
         samples.append({"id": "neg_stale_%02d" % fi, "gt": "neg_stale", "expect": ["F"],
-                        "claim": {"id": "neg_stale_%02d" % fi, "subject": "neg-stale-file:" + fp,
-                                  "source": "file", "path": "<SANDBOX>/workspace/" + fp,
+                        "claim": {"id": "neg_stale_%02d" % fi,
+                                  "subject": "neg-stale-file:" + rel,
+                                  "source": "file", "path": "<TF_DCA>/" + rel,
                                   "contains": m, "as_of": "2026-06-15",
                                   "asserted_by": "gen_samples(needle 已变异)"}})
-    if fi > 10:
-        break
 
 # ---- 负样本 3：互斥断言 10 对（同 subject 两个值 → 一对里必出 X + 交叉冲突）----
-CONFLICT_KEYS = ["goldMaxPct", "goldAlertPct", "riskBudgetYearPct", "minCashflowMonths",
-                 "indexLookbackDays", "reAlertHours", "indexDailyDropPct", "indexDrawdownPct",
-                 "maxDrawdownPct", "targetPositionPct"]
 for i, k in enumerate(CONFLICT_KEYS, 1):
     subj = "冲突对-%s" % LABELS.get(k, k)
     for member, val in (("a", RULES[k]), ("b", RULES[k] + 1)):
@@ -126,12 +126,10 @@ for i, k in enumerate(CONFLICT_KEYS, 1):
                                   "source": "rules", "key": k, "value": val,
                                   "as_of": AS_OF, "asserted_by": "gen_samples"}})
 
-with open("tf_dca/gate/samples.jsonl", "w", encoding="utf-8") as f:
+with open(os.path.join(HERE, "samples.jsonl"), "w", encoding="utf-8") as f:
     for s in samples:
         f.write(json.dumps(s, ensure_ascii=False) + "\n")
 
 from collections import Counter
 c = Counter(s["gt"] for s in samples)
 print("总断言:", len(samples), dict(c))
-print("负样本例数: wrongnum=%d stale=%d conflict_pairs=%d" %
-      (c["neg_wrongnum"], c["neg_stale"], c["neg_conflict"] // 2))

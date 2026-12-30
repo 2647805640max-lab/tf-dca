@@ -72,6 +72,20 @@ def _iso(ts=None):
     return time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(ts if ts else time.time()))
 
 
+def _safe_id(s):
+    """候选 id 规整：空白→_（contract 要求 id 无空白、≤128）。
+
+    真实知识库文件名常带空格/括号（如 `_meta_... (大卫·哈维).md`），
+    直接用路径拼 id 会被 contract.validate_item 判非法。
+    超长时截断并追加短哈希保持唯一。
+    """
+    s = "".join("_" if ch.isspace() else ch for ch in str(s))
+    if len(s) > 120:
+        import hashlib as _hl
+        return s[:96] + "#" + _hl.sha1(s.encode("utf-8")).hexdigest()[:16]
+    return s
+
+
 def _date_from_ts(ts):
     try:
         if isinstance(ts, str) and ts[:2] == "20" and "-" in ts:
@@ -725,7 +739,7 @@ def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout
                 root = str((rag_index.info(lib) or {}).get("root") or "")
                 uri = str(Path(root) / rel) if root and not os.path.isabs(rel) else rel
                 out.append({
-                    "id": "rag:%s:%s:%s" % (lib, rel, h.get("line") or ""),
+                    "id": _safe_id("rag:%s:%s:%s" % (lib, rel, h.get("line") or "")),
                     "region": "knowledge", "type": "chunk", "kind": "narrative",
                     "title": os.path.basename(rel),
                     "summary": _short(h.get("text"), max_chars),
@@ -750,7 +764,7 @@ def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout
             for i, h in enumerate(hits or []):
                 key = h.get("key") or ""
                 out.append({
-                    "id": "mem:%s" % key,
+                    "id": _safe_id("mem:%s" % key),
                     "region": "user_profile" if any(w in key for w in ("偏好", "用户", "画像", "持仓"))
                     else "workspace",
                     "type": "memory", "kind": "narrative",
@@ -773,7 +787,7 @@ def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout
             for hh in (hs.recall(q, top=2) or []):
                 p = str(Path(hs.DIR) / hh.get("file"))
                 out.append({
-                    "id": "handoff:%s" % hh.get("file"),
+                    "id": _safe_id("handoff:%s" % hh.get("file")),
                     "region": "workspace", "type": "handoff", "kind": "handoff",
                     "title": hh.get("file"), "summary": _short(hh.get("text"), max_chars),
                     "content": hh.get("text") or "",

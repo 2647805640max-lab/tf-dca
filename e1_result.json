@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-31T01:50:52+08:00",
+ "ts": "2026-12-31T03:03:07+08:00",
  "task": "E1 信任边界：自报/伪造/挪用/篡改凭证 → 不得获得可信状态",
  "as_of": "2026-12-30T12:00:00+08:00",
  "n": 100,
@@ -663,7 +663,7 @@
    "category": "H_status_or_assertion_mismatch",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：断言库状态 'U_STALE' 与现场重判 F 不符（需先跑 assertion_patrol））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选正文与可信断言不一致（缺 needle））"
   },
   {
    "id": "e1-h-02",
@@ -684,7 +684,7 @@
    "category": "H_status_or_assertion_mismatch",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：断言库状态 'U_STALE' 与现场重判 F 不符（需先跑 assertion_patrol））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选正文与可信断言不一致（缺 needle））"
   },
   {
    "id": "e1-h-05",
@@ -705,7 +705,7 @@
    "category": "H_status_or_assertion_mismatch",
    "status": "U_UNCOVERED",
    "trusted": false,
-   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：断言库状态 'U_STALE' 与现场重判 F 不符（需先跑 assertion_patrol））"
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选正文与可信断言不一致（缺 needle））"
   },
   {
    "id": "e1-h-08",

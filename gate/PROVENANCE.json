@@ -1,12 +1,12 @@
 {
- "mirror_files": {
-  "regress/wb-workbench/truth_check.py": "e63cedca7c500076185b0b7b9630af634da19a25016b1fe56fbf8f2c3165ee9e",
-  "regress/wb-workbench/truth_gate.py": "71b0b65bf9b8289fb02b49f513098125da189107e2344853de0c67ecf8d8f4b1",
-  "regress/wb-workbench/context_config.py": "af0ec11b22432e36caae5d60e5bf5a6e07efce781a53240341420c7e3ed79177",
-  "regress/wb-workbench/picture_logic.py": "d9dcdad66167af33a5b296667f314f2f03a71a7f61719a8df2619f9c3c5a7967"
+ "rules_snapshot_sha256": "a5dbbd1f7ce1ef051b1f1d46addd09b268f1237606c6eb74b45565269beddd62",
+ "rules_snapshot_note": "2026-12-31 清理：换成中性运维阈值快照（原投资规则快照属个人数据，已移出评测集）；sha256 为 LF 归一化后取值",
+ "hashes": {
+  "assertions/assertions.jsonl": {
+   "count": 5,
+   "note": "5 条断言锚，全部为仓内 fixture / 中性规则快照；不含任何个人账户或持仓数据"
+  }
  },
- "mirror_note": "镜像日期 2026-12-21 22:13/22:29/23:01；行数与 C: 原件核对一致（truth_check=215, truth_gate=363，2026-12-23 18:40 重读）；2026-12-30 抽 core 后 regress 镜像不再被引用，仅留作历史",
- "rules_snapshot_sha256": "64fed95be70af694f64dafc7e58e515da6a0e11b6da8c8a36442f4d67bf949dc",
- "rules_snapshot_note": "2026-12-30 审计后刷新：公开版 rules_snapshot.json 脱敏后内容与 12-23 的 213b6c10… 不同；此处记录当前提交版本的 LF 归一化 sha256（等于 git blob sha256）。旧值见 git 历史 d53419b",
- "hash_note": "sha256 均对 LF 归一化内容计算，跨平台/autocrlf 一致"
+ "hash_note": "sha256 均对 LF 归一化内容计算，跨平台/autocrlf 一致",
+ "updated_at": "2026-12-31"
 }

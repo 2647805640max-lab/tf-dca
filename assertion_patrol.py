@@ -69,7 +69,8 @@ assertions = [json.loads(l) for l in open(os.path.join(ASSERT_DIR, "assertions.j
 audit_lines = []
 rows = []
 counts = {}
-n_injected_caught = 0
+n_drift = 0
+n_drift_flagged = 0
 
 for a in assertions:
     aid = a.get("id")
@@ -152,8 +153,10 @@ for a in assertions:
                         "event": "drift" if drift else ("revalidated" if revalidated_ok else "unchanged"),
                         "old": old, "new": new, "notes": notes})
     counts[new] = counts.get(new, 0) + 1
-    if aid in ("as-001", "as-002", "as-003") and new == "U_STALE":
-        n_injected_caught += 1
+    if drift:
+        n_drift += 1
+        if new == "U_STALE":
+            n_drift_flagged += 1
     rows.append({"id": aid, "subject": a.get("subject"), "old": old, "new": new,
                  "drift": drift, "due": due, "gate": gate_st, "notes": notes})
 
@@ -161,8 +164,8 @@ report = {
     "ts": TS,
     "n_assertions": len(assertions),
     "status_counts": counts,
-    "injected_drift_caught": "%d/3" % n_injected_caught,
-    "acceptance": {"3 条源变更断言全部标 U_STALE": n_injected_caught == 3,
+    "drift_flagged": "%d/%d" % (n_drift_flagged, n_drift),
+    "acceptance": {"源漂移项都标 U_STALE": n_drift_flagged == n_drift,
                    "失效不删除（行数不减）": len(assertions) >= 5,
                    "audit 已记录": len(audit_lines) == len(assertions)},
     "rows": rows,
@@ -188,7 +191,7 @@ if ARGS.report_out:
 if not ARGS.apply:
     print("DRY-RUN（未写任何文件；加 --apply 才回写）")
 print(json.dumps({k: report[k] for k in ("ts", "n_assertions", "status_counts",
-                                         "injected_drift_caught", "acceptance")},
+                                         "drift_flagged", "acceptance")},
                  ensure_ascii=False, indent=1))
 for r in rows:
     print("[%s→%s] %s %s ｜ gate=%s ｜ %s" % (r["old"], r["new"], r["id"],

@@ -36,8 +36,8 @@ pure stdlib and does not depend on any host:
 Design contract: `docs/COMPILER-SPEC-20261231.md`. Tests:
 
     python tests/test_proposition_logic.py    # 236
-    python tests/test_assessment.py           # 154
-    python tests/test_context_compiler.py     # 191
+    python tests/test_assessment.py           # 156
+    python tests/test_context_compiler.py     # 192
     python tests/test_redteam_compiler.py     # 164 independent red-team properties
     python experiments/test_scoring.py        # offline harness checks (292 assertions)
 
@@ -82,8 +82,8 @@ that is not shipped, so those anchors stay `U_NOREF` / `U_STALE` by design.
 
 ## Running the pieces
 
-    python test_standalone.py        # 58 checks, exit 0 on pass — no host, no network
-    python gate/eval_gate.py         # 64 evaluated / 11 skipped, verdict PASS, exit 0
+    python test_standalone.py        # 57 checks, exit 0 on pass — no host, no network
+    python gate/eval_gate.py         # 75 evaluated / 0 skipped, verdict PASS, exit 0
     python assertion_patrol.py       # dry-run; add --apply to write, --as-of to freeze time
     python bench_gate.py             # writes bench_gate_result.json
     python e1_trust_boundary.py      # 100 malicious candidates, 0 trusted, exit 0
@@ -95,26 +95,34 @@ timeout isolation + breaker; the truth-state / Context Item contract; a subproce
 check that `tf_dca_core/*.py` imports only the standard library (plus an optional `yaml`,
 which falls back to `DEFAULTS` when missing); and the audit checks below.
 
-### What the public copy can and cannot reproduce
+### What the repo reproduces (data rebuilt clean, 2026-12-31)
 
-`gate/samples.jsonl` has **75** claims. The public copy evaluates **64** and **explicitly
-skips 11 file-anchored claims** whose sources are not shipped (7 in the private design doc
-`design_v1.md`, 4 in the old `regress/wb-workbench/truth_check.py` mirror). Skips are listed
-in `gate/gate_eval_report.json` under `samples.skipped_file_anchors` and are not scored.
+`gate/samples.jsonl` has **75** claims and all **75** are evaluated — no file anchor points
+outside the repo: 35 positives (19 rules + 16 file anchors on `assertions/fixtures/*.md`) and
+30 negatives (10 wrong-number → X, 10 mutated-needle → F, 10 conflicting pairs → X +
+cross-conflict).
 
-- gate (public, 64 claims): pos T 27/27; neg wrong-number 10/10 → X; stale 7/7 → F/X;
-  conflict 10/10 detected; `neg_recall=1.0`, `pos_T_rate=1.0`, `u_rate=0.0`,
+- gate: pos T 35/35; neg 10/10 per class; `neg_recall=1.0`, `pos_T_rate=1.0`, `u_rate=0.0`,
   `expect_mismatches=[]` → **PASS**, exit 0. The report records LF-normalized sha256 of the
   exact modules and rules snapshot used (equal to the git blob hashes), plus `repo_head`.
-- `bench_gate_result.json` is a machine snapshot for the same 64 claims (T 37 / F 6 / X 21).
-- patrol (dry-run): 5 assertions → 4 `U_STALE` + 1 `T`, injected drift caught 3/3; three
+- `bench_gate_result.json` is a machine snapshot for the same 75 claims (T 45 / F 10 / X 20);
+  import ~121 ms, `evaluate_expression` ~1.1 ms, `check_claims` ~62 ms, `annotate_candidates`
+  ~177 ms / 1000 candidates.
+- patrol: 5 assertions → 5 `T`, `drift_flagged=0/0`; dry-run leaves the store untouched; three
   runs with the same `--as-of` are byte-identical.
 - E1 trust boundary: 100 malicious candidates → `unauthorized_trusted=0`; positive control
-  (as-004 valid record) = T. Details in `SECURITY-TRUST-MODEL.md` / `EXPERIMENTS-20261230.md`.
-- `fts_report.json`, `ab/AB-REPORT-20261223.md`, `bench_gate_result`'s earlier timings and the
-  private-run `gate_eval_report` (75 claims, 35 pos / 30 neg, `n_neg=30`) came from a host
-  with the full private corpus/fixtures; they are **not** reproducible here. Host scripts
-  need `WB_PCAPI_ROOT` / `pi_engine` / `<KB_DIR>` and are kept for reference only.
+  (valid record) = T. Details in `SECURITY-TRUST-MODEL.md` / `EXPERIMENTS-20261230.md`.
+
+**Why the numbers changed.** The earlier evaluation data (through 2026-12-30) was derived from
+a snapshot of a private rules file (investment thresholds) plus personal anchors: every gate
+sample was single-domain and the assertion store had drifted to 4/5 `U_STALE`. That made the
+gate look good on one domain only. On 2026-12-31 the dataset was rebuilt clean:
+`gate/rules_snapshot.json` is a neutral synthetic ops-threshold snapshot and the fixtures are
+in-repo; the old holdings-domain artifacts (`ab/`, `fts_report.json`,
+`snapshot_20261223.json`) were removed. Old numbers are in git history.
+
+Host-only scripts (`measure_assembly.py`, `fts_compare.py`, `pi-plugin` host paths) still need
+`WB_PCAPI_ROOT` / `<KB_DIR>` and are kept for reference only.
 
 `regions.py` is the one piece that wants a host: with `WB_PCAPI_ROOT` set to the workbench,
 its resident/recall blocks are filled from real state and validated against the contract;
@@ -136,8 +144,8 @@ Install / uninstall steps: `pi-plugin/INSTALL.md`.
 
 Fixed: stale gate report hashes and FAIL-exit-0 (`eval_gate.py` now skips missing fixtures
 explicitly, exits 1 on FAIL, writes LF-normalized hashes); patrol is dry-run by default,
-resolves `<TF_DCA>`, supports `--as-of`; personal amounts removed from `ab/ab_online_result*.json`;
-plugin robustness script (bytes decode + injection round-trip) and core reuse; README numbers.
+resolves `<TF_DCA>`, supports `--as-of`; plugin robustness script (bytes decode + injection
+round-trip) and core reuse; README numbers.
 
 P0 trust boundary (2026-12-30, second pass): `assess_candidate()` never trusts a candidate's
 self-declared `truth_status`; only a `verification_record` validated against the trusted

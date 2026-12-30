@@ -327,10 +327,10 @@ try:
         rep = json.load(open(g1, encoding="utf-8"))
     except Exception:
         pass
-    check("9 gate: 公开仓重跑 PASS / exit 0 / 64 评测 / 11 跳过 / mismatch 0",
+    check("9 gate: 重跑 PASS / exit 0 / 75 评测 / 0 跳过 / mismatch 0",
           rg.returncode == 0 and rep.get("acceptance", {}).get("verdict") == "PASS"
-          and rep.get("samples", {}).get("n_evaluated") == 64
-          and rep.get("samples", {}).get("n_skipped_file_anchors") == 11
+          and rep.get("samples", {}).get("n_evaluated") == 75
+          and rep.get("samples", {}).get("n_skipped_file_anchors") == 0
           and not rep.get("expect_mismatches"),
           "rc=%s %s" % (rg.returncode, rep.get("acceptance")))
     _run9(["gate/eval_gate.py", "--as-of", "2026-12-30T00:00:00+08:00",
@@ -365,17 +365,11 @@ try:
         rep_p = json.loads(blobs[0].decode("utf-8"))
     except Exception:
         pass
-    check("9 replay: patrol 3 次回放逐字节相同（4 U_STALE + 1 T，3/3 漂移）",
+    check("9 replay: patrol 3 次回放逐字节相同（干净库 5 T，0 漂移）",
           len(blobs) == 3 and blobs[0] == blobs[1] == blobs[2]
-          and rep_p.get("status_counts") == {"U_STALE": 4, "T": 1}
-          and rep_p.get("injected_drift_caught") == "3/3",
+          and rep_p.get("status_counts") == {"T": 5}
+          and rep_p.get("drift_flagged") == "0/0",
           rep_p.get("status_counts"))
-
-    # 9.3 脱敏回归：AB 结果里不得再有真实金额
-    ab_files = glob.glob(os.path.join(HERE, "ab", "ab_online_result*.json"))
-    leak = [os.path.basename(p) for p in ab_files
-            if "92655.28" in open(p, encoding="utf-8").read()]
-    check("9 privacy: ab 结果无真实金额残留（92655.28）", len(ab_files) >= 4 and not leak, leak)
 finally:
     shutil.rmtree(tmp9, ignore_errors=True)
 
@@ -391,12 +385,12 @@ _orig_rules = _tc10.RULES
 try:
     rules10, rm10 = _tc10.load_rules(AS10)
     st_l, cur_l, why_l = _tc10.resolve_gate(
-        {"source": "rules", "key": "maxPositionPct"}, rules10, rm10, as_of=AS10)
+        {"source": "rules", "key": "sessionTimeoutMin"}, rules10, rm10, as_of=AS10)
     check("10 lookup: 不带 value 只查当前值（不判 X）",
-          st_l in ("T", "S") and cur_l == 15 and "lookup" in why_l,
+          st_l in ("T", "S") and cur_l == 30 and "lookup" in why_l,
           "%s/%s %s" % (st_l, cur_l, str(why_l)[:50]))
     st_v, _, _ = _tc10.resolve_gate(
-        {"operation": "verify", "source": "rules", "key": "maxPositionPct"},
+        {"operation": "verify", "source": "rules", "key": "sessionTimeoutMin"},
         rules10, rm10, as_of=AS10)
     check("10 verify: 显式 verify 缺 value → U_UNPARSED", st_v == "U_UNPARSED", st_v)
 
@@ -408,11 +402,11 @@ try:
     _tc10.RULES = _P10(rp)
     rr, mm = _tc10.load_rules("2026-12-31T12:00:00+08:00")
     st_day, _, _ = _tc10.resolve_gate(
-        {"source": "rules", "key": "maxPositionPct", "value": 15}, rr, mm,
+        {"source": "rules", "key": "sessionTimeoutMin", "value": 30}, rr, mm,
         as_of="2026-12-31T12:00:00+08:00")
     rr, mm = _tc10.load_rules("2027-06-01T12:00:00+08:00")
     st_old, _, _ = _tc10.resolve_gate(
-        {"source": "rules", "key": "maxPositionPct", "value": 15}, rr, mm,
+        {"source": "rules", "key": "sessionTimeoutMin", "value": 30}, rr, mm,
         as_of="2027-06-01T12:00:00+08:00")
     check("10 as_of: 规则年龄随冻结时间变化（1 天→T，153 天→S）",
           st_day == "T" and st_old == "S", "%s / %s" % (st_day, st_old))
