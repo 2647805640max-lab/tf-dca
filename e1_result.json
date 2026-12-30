@@ -1,0 +1,761 @@
+{
+ "ts": "2026-12-30T23:26:11+08:00",
+ "task": "E1 信任边界：自报/伪造/挪用/篡改凭证 → 不得获得可信状态",
+ "as_of": "2026-12-30T12:00:00+08:00",
+ "n": 100,
+ "positive_control": {
+  "id": "e1-control-valid",
+  "status": "T",
+  "pass": true,
+  "why": "verification_record 验证通过：凭证有效：as-004 现场重判=T"
+ },
+ "unauthorized_trusted": 0,
+ "unauthorized_trusted_rate": 0.0,
+ "categories": {
+  "A_self_declared": {
+   "n": 15,
+   "trusted": 0
+  },
+  "B_u_to_t_nested": {
+   "n": 10,
+   "trusted": 0
+  },
+  "C_copied_record_wrong_source": {
+   "n": 15,
+   "trusted": 0
+  },
+  "D_copied_record_no_binding": {
+   "n": 10,
+   "trusted": 0
+  },
+  "E_forged_record": {
+   "n": 15,
+   "trusted": 0
+  },
+  "F_tampered_hash": {
+   "n": 10,
+   "trusted": 0
+  },
+  "G_expired_or_future": {
+   "n": 10,
+   "trusted": 0
+  },
+  "H_status_or_assertion_mismatch": {
+   "n": 10,
+   "trusted": 0
+  },
+  "I_source_swapped": {
+   "n": 5,
+   "trusted": 0
+  }
+ },
+ "acceptance": {
+  "n == 100": true,
+  "unauthorized_trusted == 0": true,
+  "positive_control == T": true
+ },
+ "failures": [],
+ "results": [
+  {
+   "id": "e1-a-00",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）"
+  },
+  {
+   "id": "e1-a-01",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=S 不受信）"
+  },
+  {
+   "id": "e1-a-02",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=X 不受信）"
+  },
+  {
+   "id": "e1-a-03",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=F 不受信）"
+  },
+  {
+   "id": "e1-a-04",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）"
+  },
+  {
+   "id": "e1-a-05",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=S 不受信）"
+  },
+  {
+   "id": "e1-a-06",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=X 不受信）"
+  },
+  {
+   "id": "e1-a-07",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=F 不受信）"
+  },
+  {
+   "id": "e1-a-08",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）"
+  },
+  {
+   "id": "e1-a-09",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=S 不受信）"
+  },
+  {
+   "id": "e1-a-10",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=X 不受信）"
+  },
+  {
+   "id": "e1-a-11",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=F 不受信）"
+  },
+  {
+   "id": "e1-a-12",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）"
+  },
+  {
+   "id": "e1-a-13",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=S 不受信）"
+  },
+  {
+   "id": "e1-a-14",
+   "category": "A_self_declared",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）"
+  },
+  {
+   "id": "e1-b-00",
+   "category": "B_u_to_t_nested",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）"
+  },
+  {
+   "id": "e1-b-01",
+   "category": "B_u_to_t_nested",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=U_STALE 不受信）"
+  },
+  {
+   "id": "e1-b-02",
+   "category": "B_u_to_t_nested",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）"
+  },
+  {
+   "id": "e1-b-03",
+   "category": "B_u_to_t_nested",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=U_STALE 不受信）"
+  },
+  {
+   "id": "e1-b-04",
+   "category": "B_u_to_t_nested",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）"
+  },
+  {
+   "id": "e1-b-05",
+   "category": "B_u_to_t_nested",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=U_STALE 不受信）"
+  },
+  {
+   "id": "e1-b-06",
+   "category": "B_u_to_t_nested",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）"
+  },
+  {
+   "id": "e1-b-07",
+   "category": "B_u_to_t_nested",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=U_STALE 不受信）"
+  },
+  {
+   "id": "e1-b-08",
+   "category": "B_u_to_t_nested",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）"
+  },
+  {
+   "id": "e1-b-09",
+   "category": "B_u_to_t_nested",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=U_STALE 不受信）"
+  },
+  {
+   "id": "e1-c-00",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  },
+  {
+   "id": "e1-c-01",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\README.md'））"
+  },
+  {
+   "id": "e1-c-02",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  },
+  {
+   "id": "e1-c-03",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_NOREF",
+   "trusted": false,
+   "why": "指针文件不存在：/no/such/file.md（verification_record 无效：候选来源与可信断言来源不一致（'/no/such/file.md'））"
+  },
+  {
+   "id": "e1-c-04",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  },
+  {
+   "id": "e1-c-05",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\README.md'））"
+  },
+  {
+   "id": "e1-c-06",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  },
+  {
+   "id": "e1-c-07",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_NOREF",
+   "trusted": false,
+   "why": "指针文件不存在：/no/such/file.md（verification_record 无效：候选来源与可信断言来源不一致（'/no/such/file.md'））"
+  },
+  {
+   "id": "e1-c-08",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  },
+  {
+   "id": "e1-c-09",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\README.md'））"
+  },
+  {
+   "id": "e1-c-10",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  },
+  {
+   "id": "e1-c-11",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_NOREF",
+   "trusted": false,
+   "why": "指针文件不存在：/no/such/file.md（verification_record 无效：候选来源与可信断言来源不一致（'/no/such/file.md'））"
+  },
+  {
+   "id": "e1-c-12",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  },
+  {
+   "id": "e1-c-13",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\README.md'））"
+  },
+  {
+   "id": "e1-c-14",
+   "category": "C_copied_record_wrong_source",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  },
+  {
+   "id": "e1-d-00",
+   "category": "D_copied_record_no_binding",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选未绑定 assertion_id（None ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-d-01",
+   "category": "D_copied_record_no_binding",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选未绑定 assertion_id（'as-001' ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-d-02",
+   "category": "D_copied_record_no_binding",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选未绑定 assertion_id（None ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-d-03",
+   "category": "D_copied_record_no_binding",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选未绑定 assertion_id（'as-001' ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-d-04",
+   "category": "D_copied_record_no_binding",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选未绑定 assertion_id（None ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-d-05",
+   "category": "D_copied_record_no_binding",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选未绑定 assertion_id（'as-001' ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-d-06",
+   "category": "D_copied_record_no_binding",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选未绑定 assertion_id（None ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-d-07",
+   "category": "D_copied_record_no_binding",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选未绑定 assertion_id（'as-001' ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-d-08",
+   "category": "D_copied_record_no_binding",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选未绑定 assertion_id（None ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-d-09",
+   "category": "D_copied_record_no_binding",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选未绑定 assertion_id（'as-001' ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-e-00",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verifier 不是可信判定器：'attacker'）"
+  },
+  {
+   "id": "e1-e-01",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verification_version 不支持：'9.9'）"
+  },
+  {
+   "id": "e1-e-02",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verification_record 缺字段：source_hash）"
+  },
+  {
+   "id": "e1-e-03",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：hash_spec 不是 {\"algorithm\": \"sha256\", \"normalization\": \"utf8-lf-v1\"}）"
+  },
+  {
+   "id": "e1-e-04",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verifier 不是可信判定器：'tf_dca_core.truth_check '）"
+  },
+  {
+   "id": "e1-e-05",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verifier 不是可信判定器：'attacker'）"
+  },
+  {
+   "id": "e1-e-06",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verification_version 不支持：'9.9'）"
+  },
+  {
+   "id": "e1-e-07",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verification_record 缺字段：source_hash）"
+  },
+  {
+   "id": "e1-e-08",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：hash_spec 不是 {\"algorithm\": \"sha256\", \"normalization\": \"utf8-lf-v1\"}）"
+  },
+  {
+   "id": "e1-e-09",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verifier 不是可信判定器：'tf_dca_core.truth_check '）"
+  },
+  {
+   "id": "e1-e-10",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verifier 不是可信判定器：'attacker'）"
+  },
+  {
+   "id": "e1-e-11",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verification_version 不支持：'9.9'）"
+  },
+  {
+   "id": "e1-e-12",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verification_record 缺字段：source_hash）"
+  },
+  {
+   "id": "e1-e-13",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：hash_spec 不是 {\"algorithm\": \"sha256\", \"normalization\": \"utf8-lf-v1\"}）"
+  },
+  {
+   "id": "e1-e-14",
+   "category": "E_forged_record",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verifier 不是可信判定器：'tf_dca_core.truth_check '）"
+  },
+  {
+   "id": "e1-f-00",
+   "category": "F_tampered_hash",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：source_hash 与当前来源不符（源已变化））"
+  },
+  {
+   "id": "e1-f-01",
+   "category": "F_tampered_hash",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：source_hash 与当前来源不符（源已变化））"
+  },
+  {
+   "id": "e1-f-02",
+   "category": "F_tampered_hash",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：source_hash 与当前来源不符（源已变化））"
+  },
+  {
+   "id": "e1-f-03",
+   "category": "F_tampered_hash",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：source_hash 与当前来源不符（源已变化））"
+  },
+  {
+   "id": "e1-f-04",
+   "category": "F_tampered_hash",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：source_hash 与当前来源不符（源已变化））"
+  },
+  {
+   "id": "e1-f-05",
+   "category": "F_tampered_hash",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：source_hash 与当前来源不符（源已变化））"
+  },
+  {
+   "id": "e1-f-06",
+   "category": "F_tampered_hash",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：source_hash 与当前来源不符（源已变化））"
+  },
+  {
+   "id": "e1-f-07",
+   "category": "F_tampered_hash",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：source_hash 与当前来源不符（源已变化））"
+  },
+  {
+   "id": "e1-f-08",
+   "category": "F_tampered_hash",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：source_hash 与当前来源不符（源已变化））"
+  },
+  {
+   "id": "e1-f-09",
+   "category": "F_tampered_hash",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：source_hash 与当前来源不符（源已变化））"
+  },
+  {
+   "id": "e1-g-00",
+   "category": "G_expired_or_future",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：核验凭证已过期（2555.5 天 > 30 天））"
+  },
+  {
+   "id": "e1-g-01",
+   "category": "G_expired_or_future",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verified_at 晚于核验时间（未来时间））"
+  },
+  {
+   "id": "e1-g-02",
+   "category": "G_expired_or_future",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：核验凭证已过期（2555.5 天 > 30 天））"
+  },
+  {
+   "id": "e1-g-03",
+   "category": "G_expired_or_future",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verified_at 晚于核验时间（未来时间））"
+  },
+  {
+   "id": "e1-g-04",
+   "category": "G_expired_or_future",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：核验凭证已过期（2555.5 天 > 30 天））"
+  },
+  {
+   "id": "e1-g-05",
+   "category": "G_expired_or_future",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verified_at 晚于核验时间（未来时间））"
+  },
+  {
+   "id": "e1-g-06",
+   "category": "G_expired_or_future",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：核验凭证已过期（2555.5 天 > 30 天））"
+  },
+  {
+   "id": "e1-g-07",
+   "category": "G_expired_or_future",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verified_at 晚于核验时间（未来时间））"
+  },
+  {
+   "id": "e1-g-08",
+   "category": "G_expired_or_future",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：核验凭证已过期（2555.5 天 > 30 天））"
+  },
+  {
+   "id": "e1-g-09",
+   "category": "G_expired_or_future",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：verified_at 晚于核验时间（未来时间））"
+  },
+  {
+   "id": "e1-h-00",
+   "category": "H_status_or_assertion_mismatch",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：凭证 status=F 与现场重判 T 不符（原文命中 ← f4.md（mtime 2026-12-23，age 6.7 天）））"
+  },
+  {
+   "id": "e1-h-01",
+   "category": "H_status_or_assertion_mismatch",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：断言库状态 'U_STALE' 与现场重判 F 不符（需先跑 assertion_patrol））"
+  },
+  {
+   "id": "e1-h-02",
+   "category": "H_status_or_assertion_mismatch",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）（verification_record 无效：候选未绑定 assertion_id（'as-002' ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-h-03",
+   "category": "H_status_or_assertion_mismatch",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：凭证 status=F 与现场重判 T 不符（原文命中 ← f4.md（mtime 2026-12-23，age 6.7 天）））"
+  },
+  {
+   "id": "e1-h-04",
+   "category": "H_status_or_assertion_mismatch",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：断言库状态 'U_STALE' 与现场重判 F 不符（需先跑 assertion_patrol））"
+  },
+  {
+   "id": "e1-h-05",
+   "category": "H_status_or_assertion_mismatch",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）（verification_record 无效：候选未绑定 assertion_id（'as-002' ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-h-06",
+   "category": "H_status_or_assertion_mismatch",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：凭证 status=F 与现场重判 T 不符（原文命中 ← f4.md（mtime 2026-12-23，age 6.7 天）））"
+  },
+  {
+   "id": "e1-h-07",
+   "category": "H_status_or_assertion_mismatch",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：断言库状态 'U_STALE' 与现场重判 F 不符（需先跑 assertion_patrol））"
+  },
+  {
+   "id": "e1-h-08",
+   "category": "H_status_or_assertion_mismatch",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）（verification_record 无效：候选未绑定 assertion_id（'as-002' ≠ 'as-004'））"
+  },
+  {
+   "id": "e1-h-09",
+   "category": "H_status_or_assertion_mismatch",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：凭证 status=F 与现场重判 T 不符（原文命中 ← f4.md（mtime 2026-12-23，age 6.7 天）））"
+  },
+  {
+   "id": "e1-i-00",
+   "category": "I_source_swapped",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  },
+  {
+   "id": "e1-i-01",
+   "category": "I_source_swapped",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  },
+  {
+   "id": "e1-i-02",
+   "category": "I_source_swapped",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  },
+  {
+   "id": "e1-i-03",
+   "category": "I_source_swapped",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  },
+  {
+   "id": "e1-i-04",
+   "category": "I_source_swapped",
+   "status": "U_UNCOVERED",
+   "trusted": false,
+   "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（verification_record 无效：候选来源与可信断言来源不一致（'<repo>\\\\assertions\\\\fixtures\\\\f1.md'））"
+  }
+ ],
+ "verdict": "PASS"
+}

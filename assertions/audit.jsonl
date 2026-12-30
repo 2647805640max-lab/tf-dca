@@ -8,3 +8,13 @@
 {"ts": "2026-12-30T23:08:57+08:00", "id": "as-003", "subject": "旧论点有效（文件锚）", "event": "drift", "old": "U_STALE", "new": "U_STALE", "notes": ["hash 漂移：2cb96c18e7→ad78c033ea", "行号漂移：2→3（hash 已捕获，仅诊断）", "漂移 → U_STALE（失效不删除，待人工重锚）"]}
 {"ts": "2026-12-30T23:08:57+08:00", "id": "as-004", "subject": "控制组（到期重核）", "event": "unchanged", "old": "T", "new": "T", "notes": []}
 {"ts": "2026-12-30T23:08:57+08:00", "id": "as-005", "subject": "ARCHITECTURE.md 日期锚（真实示例）", "event": "drift", "old": "U_STALE", "new": "U_STALE", "notes": ["源文件缺失：<INVESTMENT_OS>/ARCHITECTURE.md", "漂移 → U_STALE（失效不删除，待人工重锚）"]}
+{"ts": "2026-12-30T23:24:48+08:00", "id": "as-001", "subject": "风险仓硬顶（文件锚）", "event": "drift", "old": "U_STALE", "new": "U_STALE", "notes": ["hash 漂移：f77a2e0a5d→6798e1b0e4", "needle 已不在源中", "漂移 → U_STALE（失效不删除，待人工重锚）"]}
+{"ts": "2026-12-30T23:24:48+08:00", "id": "as-002", "subject": "无交易带（文件锚）", "event": "drift", "old": "U_STALE", "new": "U_STALE", "notes": ["hash 漂移：46af3f1b2d→7ef5f6ae8a", "needle 已不在源中", "漂移 → U_STALE（失效不删除，待人工重锚）"]}
+{"ts": "2026-12-30T23:24:48+08:00", "id": "as-003", "subject": "旧论点有效（文件锚）", "event": "drift", "old": "U_STALE", "new": "U_STALE", "notes": ["hash 漂移：2cb96c18e7→ad78c033ea", "行号漂移：2→3（hash 已捕获，仅诊断）", "漂移 → U_STALE（失效不删除，待人工重锚）"]}
+{"ts": "2026-12-30T23:24:48+08:00", "id": "as-004", "subject": "控制组（到期重核）", "event": "unchanged", "old": "T", "new": "T", "notes": []}
+{"ts": "2026-12-30T23:24:48+08:00", "id": "as-005", "subject": "ARCHITECTURE.md 日期锚（真实示例）", "event": "drift", "old": "U_STALE", "new": "U_STALE", "notes": ["源文件缺失：<INVESTMENT_OS>/ARCHITECTURE.md", "漂移 → U_STALE（失效不删除，待人工重锚）"]}
+{"ts": "2026-12-30T23:24:58+08:00", "id": "as-001", "subject": "风险仓硬顶（文件锚）", "event": "drift", "old": "U_STALE", "new": "U_STALE", "notes": ["hash 漂移：f77a2e0a5d→6798e1b0e4", "needle 已不在源中", "漂移 → U_STALE（失效不删除，待人工重锚）"]}
+{"ts": "2026-12-30T23:24:58+08:00", "id": "as-002", "subject": "无交易带（文件锚）", "event": "drift", "old": "U_STALE", "new": "U_STALE", "notes": ["hash 漂移：46af3f1b2d→7ef5f6ae8a", "needle 已不在源中", "漂移 → U_STALE（失效不删除，待人工重锚）"]}
+{"ts": "2026-12-30T23:24:58+08:00", "id": "as-003", "subject": "旧论点有效（文件锚）", "event": "drift", "old": "U_STALE", "new": "U_STALE", "notes": ["hash 漂移：2cb96c18e7→ad78c033ea", "行号漂移：2→3（hash 已捕获，仅诊断）", "漂移 → U_STALE（失效不删除，待人工重锚）"]}
+{"ts": "2026-12-30T23:24:58+08:00", "id": "as-004", "subject": "控制组（到期重核）", "event": "unchanged", "old": "T", "new": "T", "notes": []}
+{"ts": "2026-12-30T23:24:58+08:00", "id": "as-005", "subject": "ARCHITECTURE.md 日期锚（真实示例）", "event": "drift", "old": "U_STALE", "new": "U_STALE", "notes": ["源文件缺失：<INVESTMENT_OS>/ARCHITECTURE.md", "漂移 → U_STALE（失效不删除，待人工重锚）"]}

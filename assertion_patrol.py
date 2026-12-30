@@ -54,15 +54,15 @@ TS = _ts_of(_parse_as_of(ARGS.as_of))
 
 
 def sha256_file(p):
-    with open(p, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
+    # 2026-12-30：统一 utf8-lf-v1 归一化 hash（与 truth_check / eval_gate 同口径）
+    return tc.normalized_sha256(p)
 
 
 def parse_date(s):
     return datetime.strptime(str(s)[:10], "%Y-%m-%d")
 
 
-rules, rmeta = tc.load_rules()
+rules, rmeta = tc.load_rules(as_of=NOW)
 assertions = [json.loads(l) for l in open(os.path.join(ASSERT_DIR, "assertions.jsonl"),
                                          encoding="utf-8") if l.strip()]
 
@@ -121,7 +121,8 @@ for a in assertions:
     claim2 = claim
     if claim.get("source") == "file":
         claim2 = dict(claim, path=tc.expand_path(claim.get("path")))
-    gate_st, cur, why = tc.resolve_gate(claim2, rules, rmeta) if claim else (None, None, "无 claim")
+    gate_st, cur, why = (tc.resolve_gate(claim2, rules, rmeta, as_of=NOW) if claim
+                         else (None, None, "无 claim"))
     if due or drift:
         if drift:
             new = "U_STALE"
