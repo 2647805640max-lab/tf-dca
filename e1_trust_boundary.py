@@ -192,8 +192,30 @@ report["verdict"] = "PASS" if all(report["acceptance"].values()) else "FAIL"
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default=os.path.join(HERE, "e1_result.json"))
 a = ap.parse_args()
+
+
+def _relativize(obj, root):
+    """结果里不落本机绝对路径（公开仓库脱敏）：把 root 前缀换成 <repo>。
+
+    有些 why 文本里是 repr 过的路径（反斜杠被多转义 2×/4×），三种形态都要换。
+    """
+    variants = [root.replace("\\", "/")]
+    for n in (1, 2, 4):
+        variants.append(root.replace("\\", "\\" * n))
+    if isinstance(obj, str):
+        for r in variants:
+            if r and r in obj:
+                obj = obj.replace(r, "<repo>")
+        return obj
+    if isinstance(obj, dict):
+        return {k: _relativize(v, root) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_relativize(v, root) for v in obj]
+    return obj
+
+
 with open(a.out, "w", encoding="utf-8") as f:
-    json.dump(report, f, ensure_ascii=False, indent=1)
+    json.dump(_relativize(report, HERE), f, ensure_ascii=False, indent=1)
     f.write("\n")
 
 print(json.dumps({k: report[k] for k in ("n", "unauthorized_trusted", "unauthorized_trusted_rate",

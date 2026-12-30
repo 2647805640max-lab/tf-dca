@@ -579,8 +579,9 @@ def test_dedup_authoritative_source_x5():
     out = cc.compile_context(mk_task(question="清河文庙藏经阁存世宋版卷数", task_type="lookup"),
                              [pa, pb], budget_tokens=900)
     ln = line_of(out["text"], "X5-A")
-    check("D13 X5：重复项中权威（verified 支持）副本的正文与主来源配 [T]",
-          out["regions"]["core"] == ["X5-A"] and ln.startswith("- [T] ")
+    # 2026-12-31：已核验但无日期的命题不再渲染成裸 [T]，改标 [T-时间未明确]
+    check("D13 X5：重复项中权威（verified 支持）副本的正文与主来源配 [T-时间未明确]",
+          out["regions"]["core"] == ["X5-A"] and ln.startswith("- [T-时间未明确] ")
           and body("X5-A", "清河文庙藏经阁存世宋版共 104 卷。") in ln
           and "来源：SD-权威清点册 权威:1" in ln, ln[:170])
     check("D14 X5：未核验转载正文不再出现；其来源仍列入另见来源（含全部证据来源）",
@@ -593,7 +594,7 @@ def test_dedup_authoritative_source_x5():
 
 
 def test_x3_tag_by_evidence_status():
-    """X3：es=supported 时即使 vs=verified 也只能标 [支持-未核验]。"""
+    """X3：无来源的自报 verified 不抬高 vs → es=supported + vs=unverified，仍只能标 [支持-未核验]。"""
     p = mk("X3", body("X3", "试墨作坊年产墨锭为 8800 锭。"), subject="试墨作坊",
            predicate="年产墨锭", obj={"value": 8800, "unit": "锭", "relation": "eq"},
            relevance=1.0,
@@ -607,10 +608,10 @@ def test_x3_tag_by_evidence_status():
     res = cc.compile_context(mk_task(question="试墨作坊年产墨锭", focus=["试墨作坊", "年产墨锭"]),
                              [p], budget_tokens=600)
     ln = line_of(res["text"], "X3")
-    check("D16 X3：es=supported + vs=verified → 标 [支持-未核验]，全文无 [支持-已核验]",
+    check("D16 X3：es=supported + vs=unverified → 标 [支持-未核验]，全文无 [支持-已核验]",
           res["manifest"]["included"].get("X3") == "support"
           and ln.startswith("- [支持-未核验] ")
-          and "证据：supported/verified" in ln
+          and "证据：supported/unverified" in ln
           and "[支持-已核验]" not in res["text"], ln[:130])
 
 

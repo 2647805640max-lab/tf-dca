@@ -880,7 +880,8 @@ def _tag(entry):
             return "[反对-已核验]" if f["vs"] == "verified" else "[反对-未核验]"
         if f["es"] == "supported":
             # 是否「已核验」只看 evidence_status：es=supported 说明结论仍只有
-            # 未核验支持（vs=verified 只表示证据池里另有一条无来源的已核验项）。
+            # 未核验支持（2026-12-31 起：无来源/非法 stance 的自报 verified 不再
+            # 抬高 vs，es=supported 时 vs 必为 unverified）。
             return "[支持-未核验]"
         return "[支持]"
     if region == "unknown":
