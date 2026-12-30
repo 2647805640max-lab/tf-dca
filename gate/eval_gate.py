@@ -86,7 +86,7 @@ samples = [r["sample"] for r in resolved]
 claims = [r["claim"] for r in resolved]
 
 # ---------------- 值层：check_all_gate ----------------
-rows, cross, rmeta = tc.check_all_gate(claims)
+rows, cross, rmeta = tc.check_all_gate(claims, as_of=args.as_of)
 status_by_id = {r["claim"].get("id"): r["gate_status"] for r in rows}
 why_by_id = {r["claim"].get("id"): r["why"] for r in rows}
 cur_by_id = {r["claim"].get("id"): r.get("current") for r in rows}
@@ -153,16 +153,31 @@ cands = [
     {"id": "cand_noref", "kind": "narrative"},
     {"id": "cand_stale_source", "kind": "narrative",
      "source": {"kind": "file", "uri": design}, "observed_at": "2024-06-01"},
-    {"id": "cand_bound_X", "kind": "structured", "truth_status": "X",
-     "truth_reason": "候选自带（绑定断言后）"},
+    {"id": "cand_self_declared_T", "kind": "structured", "truth_status": "T",
+     "truth_reason": "候选自报（不受信，不应被采用）",
+     "source": {"kind": "file", "uri": tc.expand_path("<TF_DCA>/assertions/fixtures/f4.md")}},
     {"id": "cand_missing_file", "kind": "narrative",
      "source": {"kind": "file", "uri": "<TF_DCA>/不存在的文件.md"},
      "observed_at": "2026-12-20"},
 ]
+try:
+    # 合法路径示例：可信断言 as-004 签发凭证，候选绑定 assertion_id + 同一来源
+    _store = tc.load_assertion_store()
+    _as4 = next((a for a in _store if a.get("id") == "as-004"), None)
+    _rules, _rmeta = tc.load_rules(args.as_of)
+    _rec = tc.build_verification_record(_as4["claim"], "as-004", as_of=args.as_of,
+                                        rules=_rules, rmeta=_rmeta)
+    cands.append({"id": "cand_verified_as004", "kind": "structured",
+                  "assertion_id": "as-004", "verification_record": _rec,
+                  "source": {"kind": "file", "uri": tc.expand_path(_as4["source"]["path"])}})
+except Exception as _e:
+    cands.append({"id": "cand_verified_as004", "kind": "structured",
+                  "verification_record": {"error": repr(_e)}})
 cand_results = []
 for cd in cands:
     try:
-        st, why = tg.assess_candidate(cd, cfg=cfg)
+        st, why = tg.assess_candidate(cd, cfg=cfg,
+                                      now=tc._as_of_ts(args.as_of) if args.as_of else None)
         cand_results.append({"id": cd["id"], "status": st, "why": str(why)[:160]})
     except Exception as e:
         cand_results.append({"id": cd["id"], "status": "ERROR",

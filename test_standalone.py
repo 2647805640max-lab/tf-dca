@@ -138,7 +138,8 @@ out = tg.annotate_candidates(cands)
 st = {d["id"]: d["truth_status"] for d in out}
 check("4 cand: 有指针的叙事候选 → U_UNCOVERED", st.get("c1") == "U_UNCOVERED", st)
 check("4 cand: 无指针 → U_NOREF", st.get("c2") == "U_NOREF", st)
-check("4 cand: 自带 truth_status 被沿用", st.get("c3") == "T" and out[2]["truth_factor"] == 1.0, st)
+check("4 cand: 自带 truth_status 不受信（无凭证 → U）",
+      st.get("c3", "").startswith("U_") and out[2]["truth_factor"] < 1.0, st)
 check("4 cand: 每条都有 action/因子",
       all(d.get("gate_action") and d.get("truth_factor") is not None for d in out), len(out))
 
@@ -204,7 +205,7 @@ n = ct.normalize_item(legacy)
 check("6 item: 旧条目（无 kind）补 kind+默认值",
       n["kind"] == "narrative" and n["truth_status"] == "U_UNCOVERED" and not ct.validate_item(n),
       "%s / %s" % (n["kind"], n["truth_status"]))
-raw_bad = dict(legacy, region="nope", truth_status="??", kind="bogus")
+raw_bad = dict(n, region="nope", truth_status="??", kind="bogus")
 errs = ct.validate_item(raw_bad)
 check("6 item: 校验抓非法 region/truth_status/kind", len(errs) == 3, errs)
 check("6 item: normalize 修非法 truth_status", ct.normalize_item({"truth_status": "??"})["truth_status"] == "U_UNCOVERED", "")
@@ -374,6 +375,81 @@ try:
     check("9 privacy: ab 结果无真实金额残留（92655.28）", len(ab_files) >= 4 and not leak, leak)
 finally:
     shutil.rmtree(tmp9, ignore_errors=True)
+
+# ---------------------------------------------------------------- 10) 信任边界 / 时间 / 操作语义 / hash 规范
+import copy
+import time as _t10
+from pathlib import Path as _P10
+from tf_dca_core import truth_check as _tc10
+
+AS10 = "2026-12-30T12:00:00+08:00"
+tmp10 = tempfile.mkdtemp(prefix="tfdca_t10_")
+_orig_rules = _tc10.RULES
+try:
+    rules10, rm10 = _tc10.load_rules(AS10)
+    st_l, cur_l, why_l = _tc10.resolve_gate(
+        {"source": "rules", "key": "maxPositionPct"}, rules10, rm10, as_of=AS10)
+    check("10 lookup: 不带 value 只查当前值（不判 X）",
+          st_l in ("T", "S") and cur_l == 15 and "lookup" in why_l,
+          "%s/%s %s" % (st_l, cur_l, str(why_l)[:50]))
+    st_v, _, _ = _tc10.resolve_gate(
+        {"operation": "verify", "source": "rules", "key": "maxPositionPct"},
+        rules10, rm10, as_of=AS10)
+    check("10 verify: 显式 verify 缺 value → U_UNPARSED", st_v == "U_UNPARSED", st_v)
+
+    # as_of 统一时间基准：用临时 rules 副本 + 固定 mtime，避免依赖 checkout 时间
+    rp = os.path.join(tmp10, "rules.json")
+    shutil.copyfile(os.path.join(HERE, "gate", "rules_snapshot.json"), rp)
+    mt0 = _tc10._parse_iso(AS10)
+    os.utime(rp, (mt0, mt0))
+    _tc10.RULES = _P10(rp)
+    rr, mm = _tc10.load_rules("2026-12-31T12:00:00+08:00")
+    st_day, _, _ = _tc10.resolve_gate(
+        {"source": "rules", "key": "maxPositionPct", "value": 15}, rr, mm,
+        as_of="2026-12-31T12:00:00+08:00")
+    rr, mm = _tc10.load_rules("2027-06-01T12:00:00+08:00")
+    st_old, _, _ = _tc10.resolve_gate(
+        {"source": "rules", "key": "maxPositionPct", "value": 15}, rr, mm,
+        as_of="2027-06-01T12:00:00+08:00")
+    check("10 as_of: 规则年龄随冻结时间变化（1 天→T，153 天→S）",
+          st_day == "T" and st_old == "S", "%s / %s" % (st_day, st_old))
+    _tc10.RULES = _orig_rules
+
+    p1 = os.path.join(tmp10, "lf.txt")
+    p2 = os.path.join(tmp10, "crlf.txt")
+    open(p1, "wb").write(b"alpha\nbeta\n")
+    open(p2, "wb").write(b"alpha\r\nbeta\r\n")
+    raw_diff = _hl.sha256(open(p1, "rb").read()).hexdigest() != \
+        _hl.sha256(open(p2, "rb").read()).hexdigest()
+    check("10 hash: normalized_sha256 抹平 CRLF/LF 差异",
+          _tc10.normalized_sha256(p1) == _tc10.normalized_sha256(p2) and raw_diff, "")
+
+    store10 = _tc10.load_assertion_store()
+    e4 = next(a for a in store10 if a.get("id") == "as-004")
+    rec10 = _tc10.build_verification_record(e4["claim"], "as-004", as_of=AS10)
+    ok10, why10, vst10 = _tc10.verify_verification_record(copy.deepcopy(rec10), as_of=AS10)
+    bad10 = copy.deepcopy(rec10)
+    bad10["source_hash"] = "0" * 64
+    ok10b, _, _ = _tc10.verify_verification_record(bad10, as_of=AS10)
+    check("10 record: 可信路径签发可通过；篡改 source_hash 失效",
+          ok10 and vst10 == "T" and not ok10b, "%s/%s/%s" % (ok10, vst10, ok10b))
+
+    e1out = os.path.join(tmp10, "e1.json")
+    r10 = subprocess.run([sys.executable, "e1_trust_boundary.py", "--out", e1out],
+                         cwd=HERE, capture_output=True, text=True, timeout=180)
+    rep10 = {}
+    try:
+        rep10 = json.load(open(e1out, encoding="utf-8"))
+    except Exception:
+        pass
+    check("10 E1 trust boundary: 100 恶意候选 0 通过 + 正对照 T",
+          r10.returncode == 0 and rep10.get("n") == 100
+          and rep10.get("unauthorized_trusted") == 0
+          and (rep10.get("positive_control") or {}).get("status") == "T",
+          "rc=%s n=%s leaked=%s" % (r10.returncode, rep10.get("n"), rep10.get("unauthorized_trusted")))
+finally:
+    _tc10.RULES = _orig_rules
+    shutil.rmtree(tmp10, ignore_errors=True)
 
 # ---------------------------------------------------------------- 汇总
 print("\n%d passed, %d failed" % (len(PASS), len(FAIL)))

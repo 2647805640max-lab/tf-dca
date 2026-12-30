@@ -1,10 +1,10 @@
 {
- "ts": "2026-12-30T23:09:22",
+ "ts": "2026-12-30T23:26:25",
  "python": "3.10.10",
  "reps": 5,
- "import_cold_ms": 48.8,
+ "import_cold_ms": 43.6,
  "expr_n": 8,
- "expr_median_ms": 0.32,
+ "expr_median_ms": 0.35,
  "expr_status": {
   "EXISTS(甲 (乙 (丙)))": "T",
   "EXISTS(子虚乌有)": "U_NOREF",
@@ -16,14 +16,14 @@
   "EXISTS(甲 (乙 (丙))": "U_UNPARSED"
  },
  "claims_n": 64,
- "claims_median_ms": 22.34,
+ "claims_median_ms": 18.72,
  "claims_counts": {
   "T": 37,
   "F": 6,
   "X": 21
  },
  "annotate_n": 1000,
- "annotate_median_ms": 97.87,
+ "annotate_median_ms": 60.73,
  "concurrency": {
   "submits": 40,
   "timeouts": 0,

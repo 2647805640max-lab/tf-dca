@@ -276,14 +276,14 @@ def evaluate_expression(expr, cfg=None, timeout_ms=None, use_cache=True, raise_t
     return out
 
 
-def check_claims(claims, cfg=None):
+def check_claims(claims, cfg=None, as_of=None):
     """值层断言的多态核验（包装 truth_check.check_all_gate）。
 
     返回 {rows:[{subject,status,legacy_status,claim_value,current_value,...}],
           cross_conflicts, counts, verdict, source}
     """
     tc = _submod("truth_check")
-    rows, cross, rmeta = tc.check_all_gate(claims or [])
+    rows, cross, rmeta = tc.check_all_gate(claims or [], as_of=as_of)
     out_rows = []
     for r in rows:
         c = r.get("claim") or {}
@@ -310,7 +310,7 @@ def check_claims(claims, cfg=None):
 
 # ---------------------------------------------------------------- 候选（召回条目）核验
 
-def _age_days(iso):
+def _age_days(iso, now=None):
     if not iso:
         return None
     try:
@@ -319,7 +319,8 @@ def _age_days(iso):
         d = _dt.datetime.fromisoformat(s)
         if d.tzinfo is None:
             d = d.replace(tzinfo=_dt.timezone.utc)
-        return max(0.0, (time.time() - d.timestamp()) / 86400.0)
+        base = time.time() if now is None else float(now)
+        return max(0.0, (base - d.timestamp()) / 86400.0)
     except Exception:
         return None
 
@@ -331,14 +332,58 @@ def _file_exists(path):
         return False
 
 
+def _verify_candidate_record(cand, cfg, now):
+    """候选的 verification_record 必须过可信路径：断言库 + 现场重判 + 候选绑定。
+
+    返回 (ok, why, status)。候选自带的 truth_status 不参与。
+    """
+    tc = _submod("truth_check")
+    rec = cand.get("verification_record")
+    vcfg = (cfg or {}).get("verification") or {}
+    store_path = vcfg.get("assertion_store") or None
+    ok, why, st = tc.verify_verification_record(rec, as_of=now, assertion_store=store_path)
+    if not ok:
+        return False, why, None
+    # 绑定 1：候选必须声明同一个 assertion_id（不能拿 A 的凭证给 B 用）
+    if str(cand.get("assertion_id") or "") != str(rec.get("assertion_id")):
+        return False, "候选未绑定 assertion_id（%r ≠ %r）" % (
+            cand.get("assertion_id"), rec.get("assertion_id")), None
+    # 绑定 2：file 类断言必须指向同一来源文件（防止凭证与内容错配）
+    store = tc.load_assertion_store(store_path)
+    entry = next((a for a in store if isinstance(a, dict)
+                  and a.get("id") == rec.get("assertion_id")), None) or {}
+    src = entry.get("source") or {}
+    if src.get("kind") == "file":
+        csrc = cand.get("source") or {}
+        ptr = cand.get("pointer") or {}
+        uri = csrc.get("uri") or ptr.get("file") or ""
+        try:
+            same = bool(uri) and os.path.exists(tc.expand_path(uri)) and os.path.samefile(
+                tc.expand_path(uri), tc.expand_path(src.get("path")))
+        except Exception:
+            same = False
+        if not same:
+            return False, "候选来源与可信断言来源不一致（%r）" % (uri,), None
+        # 绑定 3：若候选带正文，正文必须包含可信断言核验过的 needle（防止借壳夹带）
+        needle = (entry.get("claim") or {}).get("contains")
+        if needle and cand.get("content") and str(needle) not in str(cand.get("content")):
+            return False, "候选正文与可信断言不一致（缺 needle）", None
+    return True, why, st
+
+
 def assess_candidate(cand, cfg=None, now=None):
     """对一个**召回候选**做接入前的真值/溯源核验。返回 (status, why)。
 
     候选形态（context_regions.recall_candidates 产出）：
       {id, region, kind, truth_status?, pointer:{file,line}, source:{kind,uri},
        observed_at, content, ...}
+    信任边界（2026-12-30 P0）：
+      · 候选自带的 truth_status / truth_reason **不受信**（仅作 declared_* 元数据）；
+        被审查对象不能自己签发可信证明。
+      · 只有 verification_record 通过 `truth_check.verify_verification_record`
+        （断言库 + 现场重判 + 来源 hash/规则版本/时间 + 候选绑定）才采用验证后的状态。
+      · 任何字段缺失/伪造/过期/来源变更 → 凭证无效 → 走未验证路径，最终 U_*。
     规则：
-      · 候选自带 truth_status → 用它（例如来自 truth_check / picture_check 的结论）
       · 带 gate_expr → 调 evaluate_expression
       · 结构化 kind (claim/rule/structured) → 必须有可解析断言，否则 U_UNCOVERED
       · 叙事类 (narrative/handoff/memory/chunk) → **弱命题化**：不强制 T/F；
@@ -348,47 +393,81 @@ def assess_candidate(cand, cfg=None, now=None):
     cfg = _cfg(cfg)
     if not isinstance(cand, dict):
         return "U_UNPARSED", "候选不是对象"
-    st = cand.get("truth_status")
-    if st in STATES:
-        return st, cand.get("truth_reason") or "候选自带真值态"
+    declared = cand.get("truth_status")
+    note = ""
+    if declared in STATES:
+        note = "（候选自报 truth_status=%s 不受信）" % declared
+    if cand.get("verification_record") is not None:
+        ok, why, vst = _verify_candidate_record(cand, cfg, now)
+        if ok and vst in STATES:
+            return vst, "verification_record 验证通过：" + why
+        note += "（verification_record 无效：%s）" % str(why)[:100]
     ge = cand.get("gate_expr") or cand.get("proposition")
     if ge:
         r = evaluate_expression(ge, cfg=cfg)
-        return r["status"], "gate_expr: " + str(r.get("why") or "")[:160]
+        return r["status"], "gate_expr: " + str(r.get("why") or "")[:160] + note
     kind = str(cand.get("kind") or cand.get("type") or "narrative").lower()
     ptr = cand.get("pointer") or {}
     src = cand.get("source") or {}
     uri = src.get("uri") or ptr.get("file") or ""
     # 1) 无指称 / 文件找不到
     if not uri:
-        return "U_NOREF", "没有 pointer/source.uri，无法溯源（降权到目录/指针）"
+        return "U_NOREF", "没有 pointer/source.uri，无法溯源（降权到目录/指针）" + note
     if src.get("kind") == "file" and not _file_exists(uri):
-        return "U_NOREF", "指针文件不存在：%s" % str(uri)[:120]
+        return "U_NOREF", "指针文件不存在：%s" % str(uri)[:120] + note
     # 2) 源过老（结构化快照/规则要严；叙事弱衰减由 score.time 管）
     stale_days = float((cfg.get("regions") or {}).get("candidate_stale_days") or 365)
-    age = _age_days(cand.get("observed_at") or cand.get("valid_from"))
+    age = _age_days(cand.get("observed_at") or cand.get("valid_from"), now)
     if age is not None and age > stale_days:
-        return "U_STALE", "源已 %.0f 天未更新（> %.0f）→ 标日期降权" % (age, stale_days)
+        return "U_STALE", "源已 %.0f 天未更新（> %.0f）→ 标日期降权" % (age, stale_days) + note
     # 3) 结构化断言类：没有 claim/gate_expr 就只是「未覆盖」
     if kind in ("claim", "rule", "structured", "holding", "tool_catalog"):
-        return "U_UNCOVERED", "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）"
+        return "U_UNCOVERED", "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）" + note
     # 4) 叙事类：弱命题化（不强制二值，也不误杀）
-    return "U_UNCOVERED", "叙事类弱命题化：来源可追溯即接入摘要/指针，不做 T/F 二值判定"
+    return "U_UNCOVERED", "叙事类弱命题化：来源可追溯即接入摘要/指针，不做 T/F 二值判定" + note
 
 
 def annotate_candidates(candidates, cfg=None, now=None):
     """给候选补 truth_status/truth_reason/truth_factor/action。返回新列表。"""
     cfg = _cfg(cfg)
+    tc = _submod("truth_check")
+    try:
+        _rules, _rmeta = tc.load_rules(now)
+        _rv = _rmeta.get("version")
+    except Exception:
+        _rv = None
     out = []
     for c in candidates or []:
         if not isinstance(c, dict):
             continue
         d = dict(c)
         st, why = assess_candidate(d, cfg=cfg, now=now)
+        if c.get("truth_status") in STATES and c.get("truth_status") != st:
+            d["declared_truth_status"] = c.get("truth_status")
         d["truth_status"] = st
         d["truth_reason"] = why
         d["truth_factor"] = truth_factor(st, cfg)
         d["gate_action"] = GATE_ACTIONS.get(st, "original_with_flag")
+        if st in ("T", "S", "X", "F"):
+            # 可信判定路径（truth_gate）的产出，给契约一个可核对的记录。
+            # 注意：verifier 是 truth_gate，不是 truth_check；不能被下游当作上游凭证复用。
+            src = d.get("source") or {}
+            ptr = d.get("pointer") or {}
+            uri = src.get("uri") or ptr.get("file") or ""
+            sh = ""
+            try:
+                if uri and os.path.exists(tc.expand_path(uri)):
+                    sh = tc.normalized_sha256(tc.expand_path(uri))
+            except Exception:
+                sh = ""
+            d["verification_record"] = {
+                "assertion_id": "gate:%s" % (d.get("id") or ""),
+                "status": st, "verifier": "tf_dca_core.truth_gate",
+                "source_hash": sh, "hash_spec": dict(tc.HASH_SPEC),
+                "rules_version": _rv,
+                "verified_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                "verification_version": "1.0",
+            }
         out.append(d)
     return out
 

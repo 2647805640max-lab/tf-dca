@@ -17,6 +17,7 @@ import os
 import platform
 import socket
 import time
+import hashlib
 from pathlib import Path
 import sys as _sys
 
@@ -105,7 +106,9 @@ def _short(s, n=160):
 def _item(region, typ, title, summary="", pointer=None, source=None, observed_at="",
           truth_status="T", sensitivity="public", permissions=None, pinned=True,
           score=1.0, **kw):
-    d = {"id": "res_%s_%s" % (region, abs(hash((title, str(pointer)))) % 10 ** 10),
+    # 2026-12-30：id 改用 sha1（Python hash() 受 PYTHONHASHSEED 影响，跨进程不稳定）
+    _seed = "%s|%s|%s" % (region, title, json.dumps(pointer or {}, sort_keys=True, default=str))
+    d = {"id": "res_%s_%s" % (region, hashlib.sha1(_seed.encode("utf-8")).hexdigest()[:10]),
          "region": region, "type": typ, "title": title, "summary": summary,
          "pointer": pointer or {}, "source": source or {"kind": "system"},
          "observed_at": observed_at or _iso(), "version": 1,
@@ -113,6 +116,28 @@ def _item(region, typ, title, summary="", pointer=None, source=None, observed_at
          "sensitivity": sensitivity, "permissions": permissions or ["owner"],
          "tags": []}
     d.update(kw)
+    # 常驻条目由可信适配层（本函数）从宿主状态直接构建；非 U 状态附核验记录，
+    # 与"候选自报不受信"区分开（候选必须走 verification_record 验证路径）。
+    if d.get("truth_status") in ("T", "S", "X", "F") and not isinstance(d.get("verification_record"), dict):
+        sh = ""
+        try:
+            src = d.get("source") or {}
+            p = src.get("uri") or src.get("path") or (d.get("pointer") or {}).get("file")
+            if p and os.path.exists(p):
+                with open(p, "rb") as _f:
+                    sh = hashlib.sha256(_f.read().replace(b"\r\n", b"\n")).hexdigest()
+        except Exception:
+            sh = ""
+        d["verification_record"] = {
+            "assertion_id": "resident:%s" % d["id"],
+            "status": d["truth_status"],
+            "verifier": "wb-workbench.regions",
+            "source_hash": sh,
+            "hash_spec": {"algorithm": "sha256", "normalization": "utf8-lf-v1"},
+            "rules_version": None,
+            "verified_at": _iso(),
+            "verification_version": "1.0",
+        }
     return ct.normalize_item(d)
 
 

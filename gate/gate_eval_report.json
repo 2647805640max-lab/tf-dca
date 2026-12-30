@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-30T23:08:56+08:00",
+ "generated_at": "2026-12-30T23:26:11+08:00",
  "task": "Hermes 评审第 1 条：真值门判别力",
- "repo_head": "d53419b5aba3ec5fa52938e3a64d240315de5d6e",
+ "repo_head": "a96f4a3e5ebfae1ffe65569bf8ecff299e884728",
  "gate_code": {
   "reuse": "tf_dca_core（truth_check.py / truth_gate.py）；2026-12-30 抽 core 后不再走 regress 镜像",
-  "truth_check_sha256": "6a3f85f0c256640ee56a903092f0f4a55a746840d94c59c25050aa90408afd27",
-  "truth_gate_sha256": "af962a3a01761d16030398ace0d2cc16353a5ed1dfc6b536329945f3c12d473b",
+  "truth_check_sha256": "40a19f8a1ad8e765b8ccf63cf81843119bb26b93964e95df071053ec4f97395f",
+  "truth_gate_sha256": "319358ff0ba3f4b31f3be682ca7699c84cba259952476c9b2bacf762ba536548",
   "hash_note": "sha256 对 LF 归一化内容计算（等于 git blob 的 sha256）"
  },
  "rules_snapshot": {
@@ -133,14 +133,19 @@
     "why": "指针文件不存在：<TF_DCA>_design_v1.md"
    },
    {
-    "id": "cand_bound_X",
-    "status": "X",
-    "why": "候选自带（绑定断言后）"
+    "id": "cand_self_declared_T",
+    "status": "U_UNCOVERED",
+    "why": "结构化候选没有绑定具体命题/claim，按未覆盖处理（摘要+指针）（候选自报 truth_status=T 不受信）"
    },
    {
     "id": "cand_missing_file",
     "status": "U_NOREF",
     "why": "指针文件不存在：<TF_DCA>/不存在的文件.md"
+   },
+   {
+    "id": "cand_verified_as004",
+    "status": "T",
+    "why": "verification_record 验证通过：凭证有效：as-004 现场重判=T"
    }
   ],
   "gate_expr_demo": {

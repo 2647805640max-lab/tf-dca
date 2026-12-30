@@ -33,6 +33,8 @@ Supporting material:
 | `ab/` | A/B runs (with / without the gate) and `AB-REPORT-20261223.md`; scripts import `pi_engine` / `context_manager` | no (host) |
 | `gate/gen_samples.py` | archival generator for `samples.jsonl` (paths assume the old `tf_dca/` layout) | no (host) |
 | `pi-plugin/` | optional MCP server exposing `tf_context` / `tf_truth_check`; install steps in `pi-plugin/INSTALL.md` | yes |
+| `e1_trust_boundary.py` | E1 信任边界实验：100 条恶意候选（自报 T / 伪造/挪用/篡改凭证）→ `e1_result.json` | yes |
+| `SECURITY-TRUST-MODEL.md`, `EXPERIMENTS-20261230.md` | 核验凭证的信任模型 / E1–E4 实验记录 | — |
 | `HANDOFF-*.md`, `RESPONSE-*.md` | the review notes this was built against (historical; see "Status" below) | — |
 
 Notes: paths, account names, personal amounts and host identifiers in the published material
@@ -43,10 +45,11 @@ that is not shipped, so those anchors stay `U_NOREF` / `U_STALE` by design.
 
 ## Running the pieces
 
-    python test_standalone.py        # 52 checks, exit 0 on pass — no host, no network
+    python test_standalone.py        # 58 checks, exit 0 on pass — no host, no network
     python gate/eval_gate.py         # 64 evaluated / 11 skipped, verdict PASS, exit 0
     python assertion_patrol.py       # dry-run; add --apply to write, --as-of to freeze time
     python bench_gate.py             # writes bench_gate_result.json
+    python e1_trust_boundary.py      # 100 malicious candidates, 0 trusted, exit 0
 
 The smoke test covers: package import; the nine-state gate (T / F / X / U_NOREF / U_UNPARSED /
 U_UNCOVERED); the value-level claim check over `gate/samples.jsonl`; candidate annotation;
@@ -69,6 +72,8 @@ in `gate/gate_eval_report.json` under `samples.skipped_file_anchors` and are not
 - `bench_gate_result.json` is a machine snapshot for the same 64 claims (T 37 / F 6 / X 21).
 - patrol (dry-run): 5 assertions → 4 `U_STALE` + 1 `T`, injected drift caught 3/3; three
   runs with the same `--as-of` are byte-identical.
+- E1 trust boundary: 100 malicious candidates → `unauthorized_trusted=0`; positive control
+  (as-004 valid record) = T. Details in `SECURITY-TRUST-MODEL.md` / `EXPERIMENTS-20261230.md`.
 - `fts_report.json`, `ab/AB-REPORT-20261223.md`, `bench_gate_result`'s earlier timings and the
   private-run `gate_eval_report` (75 claims, 35 pos / 30 neg, `n_neg=30`) came from a host
   with the full private corpus/fixtures; they are **not** reproducible here. Host scripts
@@ -83,7 +88,7 @@ without it those two checks are skipped with a NOTE.
 `pi-plugin/tf_dca_mcp.py` is a stdio MCP server with two tools: `tf_context(task)` and
 `tf_truth_check(claim)`. `tf_truth_check` and the plugin's `eval_claim()` reuse
 `tf_dca_core.truth_check.resolve_gate` (single truth implementation; rule value mismatch is
-returned as `X`). Tests:
+returned as `X`; a rules claim without `value` is a `lookup`, with `value` a `verify`). Tests:
 
     python pi-plugin/test/hermes_func_test.py    # 20/20
     python pi-plugin/test/run_robustness.py      # 10/10 (spawn-fail / timeout / malformed / reconnect / injection)
@@ -96,6 +101,22 @@ Fixed: stale gate report hashes and FAIL-exit-0 (`eval_gate.py` now skips missin
 explicitly, exits 1 on FAIL, writes LF-normalized hashes); patrol is dry-run by default,
 resolves `<TF_DCA>`, supports `--as-of`; personal amounts removed from `ab/ab_online_result*.json`;
 plugin robustness script (bytes decode + injection round-trip) and core reuse; README numbers.
+
+P0 trust boundary (2026-12-30, second pass): `assess_candidate()` never trusts a candidate's
+self-declared `truth_status`; only a `verification_record` validated against the trusted
+assertion store + live re-evaluation + source hash / rules version / time + candidate binding
+(assertion_id, same source file, needle in content) yields T/S/X/F — otherwise U. Records are
+issued by `truth_check.build_verification_record()`; see `SECURITY-TRUST-MODEL.md`.
+
+P1 semantics: `operation=lookup` (query current value, no truth comparison) vs
+`operation=verify` (requires `value`; old claim without value is now a lookup, not X);
+`as_of` flows through `load_rules`/`resolve_gate`/`check_all_gate` and both harnesses so rule
+and file ages use the frozen clock; file hashes are `utf8-lf-v1` everywhere
+(`normalized_sha256`, `hash_spec` in records/PROVENANCE); `contract.py` now validates id
+(non-empty/<=128/no whitespace/unique in batch), region, positive int version, source kind/URI,
+pointer shapes, permissions/sensitivity enums, ISO observed_at, and requires a
+`verification_record` for any T/S/X/F item; `normalize_item` downgrades non-U statuses lacking
+one. `regions.py` resident ids switched from `hash()` to sha1 (stable across processes).
 
 Not done / not claimed: `budget_v2.json` (needs host token ledger), `weekly_metrics.md`
 (needs real answers), host-side rewiring of recall candidates to bound assertions, and the
