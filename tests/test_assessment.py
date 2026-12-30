@@ -161,6 +161,28 @@ check("B10 已核验反对 → opposed / F",
       (a["evidence_status"], a["verification_status"], a["truth_status"]) ==
       ("opposed", "verified", "F"),
       (a["evidence_status"], a["verification_status"], a["truth_status"]))
+
+# 回归：无来源/非法 stance 的自报核验不能污染另一条未核验反对证据。
+a, _ = legacy([
+    ev(stance="supports", verification="verified", trusted=True,
+       source_id="", locator=""),
+    ev(stance="opposes", verification="unverified", trusted=False,
+       source_id="S2", locator="doc:9"),
+])
+check("B10a 无来源 verified 不得让未核验 opposed 升级为 F",
+      (a["evidence_status"], a["verification_status"], a["truth_status"]) ==
+      ("opposed", "unverified", "U_UNCOVERED"),
+      (a["evidence_status"], a["verification_status"], a["truth_status"]))
+
+a, _ = legacy([
+    ev(stance="not-a-stance", verification="verified", trusted=True),
+    ev(stance="opposes", verification="unverified", trusted=False,
+       source_id="S2", locator="doc:9"),
+])
+check("B10b 非法 stance 的 verified 不得污染反对证据",
+      (a["evidence_status"], a["verification_status"], a["truth_status"]) ==
+      ("opposed", "unverified", "U_UNCOVERED"),
+      (a["evidence_status"], a["verification_status"], a["truth_status"]))
 a, _ = legacy([UOPP])
 check("B11 未核验反对 → opposed / U_UNCOVERED（不得当 F）",
       (a["evidence_status"], a["verification_status"], a["truth_status"]) ==
@@ -189,8 +211,8 @@ a, _ = legacy([ev(stance="supports", verification="verified", trusted=True,
 check("B15 无 source/locator（即使 trusted+verified）→ unverifiable / U_NOREF",
       (a["evidence_status"], a["truth_status"]) == ("unverifiable", "U_NOREF"),
       (a["evidence_status"], a["truth_status"]))
-check("B16 无来源的 verified 项仍使 verification_status=verified（字面口径）",
-      a["verification_status"] == "verified", a["verification_status"])
+check("B16 无来源的自报 verified 不得抬高 verification_status",
+      a["verification_status"] == "unverified", a["verification_status"])
 a, _ = legacy([ev(stance="supports", verification="verified", trusted=True,
                   source_id="", locator=""),
                USUP])
@@ -305,9 +327,9 @@ for tag, assessment, expect in (
     ("verified+unknown 时间 → T", {"evidence_status": "verified",
                                   "verification_status": "verified",
                                   "temporal_status": "unknown"}, "T"),
-    ("opposed+verified → F", {"evidence_status": "opposed",
-                              "verification_status": "verified",
-                              "temporal_status": "current"}, "F"),
+    ("opposed+verified 声明但无已核验反对证据 → U_UNCOVERED",
+     {"evidence_status": "opposed", "verification_status": "verified",
+      "temporal_status": "current"}, "U_UNCOVERED"),
     ("opposed+unverified → U_UNCOVERED", {"evidence_status": "opposed",
                                           "verification_status": "unverified",
                                           "temporal_status": "current"},
