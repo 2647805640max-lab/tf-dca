@@ -1,0 +1,63 @@
+{
+ "generated_at": "2026-12-23T14:46:00",
+ "events_total": 1368,
+ "turns_prepared": 174,
+ "turns_done": 212,
+ "context": {
+  "peak_context_tokens": 105208,
+  "avg_context_tokens": 13501.9,
+  "n_measured": 212,
+  "last_stage": "hard_compress"
+ },
+ "prompt_build": {
+  "n": 174,
+  "p50_ms": 1038.4,
+  "p95_ms": 12650.2,
+  "max_ms": 65018.9
+ },
+ "gate": {
+  "n": 719,
+  "counts": {"U_UNCOVERED": 719},
+  "u_rate": 1.0,
+  "parse_fail_rate": 0.0,
+  "timeout_rate": 0.0,
+  "modes": ["active", "shadow"]
+ },
+ "guard": {
+  "tools": 976,
+  "single_exceeded": 220,
+  "turn_limit_hit": 40,
+  "externalized": 260,
+  "raw_tokens": 1972062,
+  "delivered_tokens": 1041672,
+  "max_turn_tool_tokens": 24250
+ },
+ "rotation": {
+  "count": 6,
+  "constraints_in": 0,
+  "constraints_out": 5,
+  "constraint_loss_rate": 0.0,
+  "summary_chars_max": 3335,
+  "summary_chars_avg": 1451.8,
+  "inflated": 0
+ },
+ "tools": {
+  "selected_counts": {
+   "read_holdings": 35,
+   "web_search": 21,
+   "fetch_news": 14,
+   "sandbox_status": 13,
+   "read_rules": 12,
+   "run_sandboxed": 11,
+   "fetch_url": 9,
+   "search_timeline": 5,
+   "brief_refresh": 4,
+   "search_prompts": 2,
+   "send_to_phone": 1
+  },
+  "tool_search_fallback_turns": 49,
+  "l2_tokens_avg": 950.5,
+  "l2_tokens_max": 1278
+ },
+ "risk": {"high_risk_selected": 0}
+}

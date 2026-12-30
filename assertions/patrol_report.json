@@ -1,0 +1,84 @@
+{
+ "ts": "2026-12-23T19:08:13+08:00",
+ "n_assertions": 5,
+ "status_counts": {
+  "U_STALE": 4,
+  "T": 1
+ },
+ "injected_drift_caught": "3/3",
+ "acceptance": {
+  "3 条源变更断言全部标 U_STALE": true,
+  "失效不删除（行数不减）": true,
+  "audit 已记录": true
+ },
+ "rows": [
+  {
+   "id": "as-001",
+   "subject": "风险仓硬顶（文件锚）",
+   "old": "T",
+   "new": "U_STALE",
+   "drift": true,
+   "due": false,
+   "gate": "F",
+   "notes": [
+    "hash 漂移：f77a2e0a5d→6798e1b0e4",
+    "needle 已不在源中",
+    "漂移 → U_STALE（失效不删除，待人工重锚）"
+   ]
+  },
+  {
+   "id": "as-002",
+   "subject": "无交易带（文件锚）",
+   "old": "T",
+   "new": "U_STALE",
+   "drift": true,
+   "due": false,
+   "gate": "F",
+   "notes": [
+    "hash 漂移：46af3f1b2d→b3a035c490",
+    "needle 已不在源中",
+    "漂移 → U_STALE（失效不删除，待人工重锚）"
+   ]
+  },
+  {
+   "id": "as-003",
+   "subject": "旧论点有效（文件锚）",
+   "old": "T",
+   "new": "U_STALE",
+   "drift": true,
+   "due": false,
+   "gate": "T",
+   "notes": [
+    "hash 漂移：2cb96c18e7→ad78c033ea",
+    "行号漂移：2→3（hash 已捕获，仅诊断）",
+    "漂移 → U_STALE（失效不删除，待人工重锚）"
+   ]
+  },
+  {
+   "id": "as-004",
+   "subject": "控制组（到期重核）",
+   "old": "T",
+   "new": "T",
+   "drift": false,
+   "due": true,
+   "gate": "T",
+   "notes": [
+    "到期重核通过：T",
+    "revalidate_at 顺延至 2027-01-22"
+   ]
+  },
+  {
+   "id": "as-005",
+   "subject": "ARCHITECTURE.md 日期锚（真实示例）",
+   "old": "T",
+   "new": "U_STALE",
+   "drift": true,
+   "due": false,
+   "gate": "U_NOREF",
+   "notes": [
+    "源文件缺失：<INVESTMENT_OS>/ARCHITECTURE.md",
+    "漂移 → U_STALE（失效不删除，待人工重锚）"
+   ]
+  }
+ ]
+}

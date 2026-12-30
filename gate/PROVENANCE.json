@@ -1,0 +1,10 @@
+{
+ "mirror_files": {
+  "regress/wb-workbench/truth_check.py": "e63cedca7c500076185b0b7b9630af634da19a25016b1fe56fbf8f2c3165ee9e",
+  "regress/wb-workbench/truth_gate.py": "71b0b65bf9b8289fb02b49f513098125da189107e2344853de0c67ecf8d8f4b1",
+  "regress/wb-workbench/context_config.py": "af0ec11b22432e36caae5d60e5bf5a6e07efce781a53240341420c7e3ed79177",
+  "regress/wb-workbench/picture_logic.py": "d9dcdad66167af33a5b296667f314f2f03a71a7f61719a8df2619f9c3c5a7967"
+ },
+ "mirror_note": "镜像日期 2026-12-21 22:13/22:29/23:01；行数与 C: 原件核对一致（truth_check=215, truth_gate=363，2026-12-23 18:40 重读）",
+ "rules_snapshot_sha256": "213b6c1074c6ab4d5decaa9f838022e8d10f4d149958806d3fc6cdada534cf25"
+}
