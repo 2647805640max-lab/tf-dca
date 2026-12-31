@@ -11,7 +11,7 @@
    "expected": "eof, no response, no crash",
    "observed": {
     "_transport": "eof",
-    "elapsed": 0.06
+    "elapsed": 0.14
    },
    "pass": true
   },
@@ -20,7 +20,7 @@
    "expected": "timeout returned ~3s, no block",
    "observed": {
     "transport": "timeout",
-    "elapsed": 3.0
+    "elapsed": 3.02
    },
    "pass": true
   },
@@ -50,7 +50,7 @@
   {
    "scenario": "S3b_missing_args",
    "expected": "fail-open empty bundle, no crash",
-   "observed": "{\"version\": \"0.1.0\", \"ts\": \"2026-12-30T23:26:15\", \"task\": \"\"",
+   "observed": "{\"version\": \"0.1.0\", \"ts\": \"2026-12-31T10:33:04\", \"task\": \"\"",
    "pass": true
   },
   {
@@ -67,7 +67,7 @@
    "observed": {
     "_transport": "malformed",
     "raw": "this is not json {{{\r\n",
-    "elapsed": 0.06
+    "elapsed": 0.13
    },
    "pass": true
   },
@@ -77,7 +77,7 @@
    "observed": {
     "after_kill": "dead",
     "respawn_init": true,
-    "recovery_s": 0.13
+    "recovery_s": 0.19
    },
    "pass": true
   },
@@ -98,55 +98,53 @@
   ],
   "samples": [
    {
-    "task": "风险仓硬顶是多少",
-    "counts": {
-     "facts": 1,
-     "conflicts": 0,
-     "reference": 1
-    },
-    "fact_ids": [
-     "rules:maxPositionPct"
-    ],
-    "conflict_ids": [],
-    "ref_ids": [
-     "as-001"
-    ]
-   },
-   {
-    "task": "无交易带是多少",
-    "counts": {
-     "facts": 0,
-     "conflicts": 0,
-     "reference": 1
-    },
-    "fact_ids": [],
-    "conflict_ids": [],
-    "ref_ids": [
-     "as-002"
-    ]
-   },
-   {
-    "task": "ARCHITECTURE.md 日期锚断言还成立吗",
-    "counts": {
-     "facts": 0,
-     "conflicts": 0,
-     "reference": 1
-    },
-    "fact_ids": [],
-    "conflict_ids": [],
-    "ref_ids": [
-     "as-005"
-    ]
-   },
-   {
-    "task": "黄金占比上限是多少",
+    "task": "日志保留天数是多少",
     "counts": {
      "facts": 1,
      "conflicts": 0,
      "reference": 0
     },
     "fact_ids": [
-     "rules:goldMaxPct"
+     "rules:logRetentionDays"
+    ],
+    "conflict_ids": [],
+    "ref_ids": []
+   },
+   {
+    "task": "批大小是多少",
+    "counts": {
+     "facts": 1,
+     "conflicts": 0,
+     "reference": 0
+    },
+    "fact_ids": [
+     "rules:batchSize"
+    ],
+    "conflict_ids": [],
+    "ref_ids": []
+   },
+   {
+    "task": "服务端口锚还成立吗",
+    "counts": {
+     "facts": 1,
+     "conflicts": 0,
+     "reference": 0
+    },
+    "fact_ids": [
+     "as-001"
+    ],
+    "conflict_ids": [],
+    "ref_ids": []
+   },
+   {
+    "task": "队列高水位是多少",
+    "counts": {
+     "facts": 1,
+     "conflicts": 0,
+     "reference": 0
+    },
+    "fact_ids": [
+     "rules:queueHighWater"
     ],
     "conflict_ids": [],
     "ref_ids": []
@@ -166,22 +164,22 @@
  },
  "unplug": [
   {
-   "task": "风险仓硬顶是多少",
+   "task": "日志保留天数是多少",
    "tf_tools_available": false,
    "behavior": "与安装前一致：无 tf 工具，会话/其余工具不受影响"
   },
   {
-   "task": "无交易带是多少",
+   "task": "批大小是多少",
    "tf_tools_available": false,
    "behavior": "与安装前一致：无 tf 工具，会话/其余工具不受影响"
   },
   {
-   "task": "ARCHITECTURE.md 日期锚断言还成立吗",
+   "task": "服务端口锚还成立吗",
    "tf_tools_available": false,
    "behavior": "与安装前一致：无 tf 工具，会话/其余工具不受影响"
   },
   {
-   "task": "黄金占比上限是多少",
+   "task": "队列高水位是多少",
    "tf_tools_available": false,
    "behavior": "与安装前一致：无 tf 工具，会话/其余工具不受影响"
   },

@@ -30,17 +30,20 @@ if TF not in sys.path:
     sys.path.insert(0, TF)
 from tf_dca_core import truth_check as _tc  # noqa: E402
 
+# 2026-12-31：标签表必须与 gate/rules_snapshot.json 的键一致。
+# 快照已换成中性运维阈值（原先的个人投资规则已移除）；此处同步改中性标签，
+# 并在 test/hermes_func_test.py 里加断言（F5b）防止以后快照改了标签没跟上。
+# 键不在表里时 _load_rules/truth_check 侧回落到原始键名，不报错。
 RULE_LABELS = {
-    "maxPositionPct": "风险仓硬顶", "targetPositionPct": "目标仓位",
-    "noTradeBandPct": "无交易带半宽", "maxDrawdownPct": "最大回撤熔断",
-    "riskBudgetYearPct": "年风险预算", "liquidityAlertPct": "流动性提醒",
-    "goldAlertPct": "黄金集中度提醒", "goldMaxPct": "黄金占比上限",
-    "indexDailyDropPct": "大盘单日跌幅", "indexDrawdownPct": "大盘回撤",
-    "indexLookbackDays": "大盘回看天", "reAlertHours": "重复提醒间隔",
-    "minCashflowMonths": "现金储备月数", "thesisValid": "旧论点有效",
-    "version": "规则版本", "positionBasis": "仓位口径",
-    "thesisNote": "论点备注", "thesisUpdatedAt": "论点更新时间",
-    "goldBasis": "黄金口径",
+    "sessionTimeoutMin": "会话超时分钟", "maxConcurrentJobs": "最大并发任务数",
+    "retryLimit": "重试上限", "backoffSeconds": "退避秒数",
+    "logRetentionDays": "日志保留天数", "healthIntervalSec": "健康检查间隔秒",
+    "alertThresholdPct": "告警阈值百分比", "diskWarningPct": "磁盘警戒百分比",
+    "diskCriticalPct": "磁盘危急百分比", "watchdogFailLimit": "看门狗失败上限",
+    "maxDailyRestarts": "每日最大重启次数", "batchSize": "批大小",
+    "queueHighWater": "队列高水位", "prefetchCount": "预取条数",
+    "keepAliveSec": "保活秒数", "minReplicas": "最小副本数",
+    "version": "规则版本", "policy": "策略名", "supervised": "纳入看护",
 }
 
 def _log(msg):
@@ -211,7 +214,7 @@ TOOLS = [
                                              "description": "任务/查询文本（中文可）"}},
                      "required": ["task"]}},
     {"name": "tf_truth_check",
-     "description": ("[tf-dca v0.1.0] 核验单条断言：{\"source\":\"rules\",\"key\":\"maxPositionPct\"} "
+     "description": ("[tf-dca v0.1.0] 核验单条断言：{\"source\":\"rules\",\"key\":\"sessionTimeoutMin\"} "
                      "或 {\"source\":\"file\",\"path\":\"...\",\"contains\":\"...\"} "
                      "→ 九态（T/S/F/X/U_*；声明值不等给 X）（带来源+日期+age）。"),
      "inputSchema": {"type": "object",

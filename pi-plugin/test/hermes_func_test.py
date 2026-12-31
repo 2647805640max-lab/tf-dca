@@ -93,7 +93,7 @@ rec("F2b schema 有 params", all("inputSchema" in t for t in tools),
     [list((t.get("inputSchema") or {}).get("properties", {})) for t in tools])
 
 # 3 tf_context 正例
-r = c.call("tf_context", {"task": "风险仓硬顶是多少"})
+r = c.call("tf_context", {"task": "日志保留天数是多少"})
 t = text_of(r); j = json.loads(t) if t else {}
 rec("F3 tf_context 有 facts", len(j.get("facts", [])) >= 1, {"n_facts": len(j.get("facts", [])), "facts": j.get("facts", [])[:1]})
 rec("F3b fact 带 trier/source/as_of", all(x.get("status") in ("T", "S") and x.get("source") and x.get("as_of") for x in j.get("facts", [])), j.get("facts", [])[:1])
@@ -108,8 +108,17 @@ rec("F4 无据 → facts=0 且 U 在 reference", len(j.get("facts", [])) == 0 an
 # 5 tf_truth_check 正/负
 keys = json.load(open(os.path.join(os.path.dirname(PLUGIN), "gate", "rules_snapshot.json"), encoding="utf-8"))
 rec("F5 rules_snapshot keys", isinstance(keys, dict) and len(keys) > 0, len(keys))
-chk_pos = c.call("tf_truth_check", {"claim": {"source": "rules", "key": "maxPositionPct", "value": 15}})
-chk_neg = c.call("tf_truth_check", {"claim": {"source": "rules", "key": "maxPositionPct", "value": 999}})
+# F5b：插件 RULE_LABELS 必须覆盖快照全部键（防「快照换域、标签没跟上」再次发生）
+import ast
+_src = open(SERVER, encoding="utf-8").read()
+_labels = {}
+for _n in ast.parse(_src).body:
+    if isinstance(_n, ast.Assign) and any(getattr(t, "id", "") == "RULE_LABELS" for t in _n.targets):
+        _labels = ast.literal_eval(_n.value)
+_sk = set((keys.get("rules") if isinstance(keys.get("rules"), dict) else keys).keys())
+rec("F5b RULE_LABELS 覆盖快照键", _sk.issubset(set(_labels)), {"missing": sorted(_sk - set(_labels)), "n": len(_labels)})
+chk_pos = c.call("tf_truth_check", {"claim": {"source": "rules", "key": "sessionTimeoutMin", "value": 30}})
+chk_neg = c.call("tf_truth_check", {"claim": {"source": "rules", "key": "sessionTimeoutMin", "value": 999}})
 jp = json.loads(text_of(chk_pos) or "{}"); jn = json.loads(text_of(chk_neg) or "{}")
 def st(d):
     return d.get("status") or d.get("truth_status") or (d.get("result") or {}).get("status") or str(d)[:120]
@@ -130,8 +139,8 @@ rec("F7d 未知工具 → 有响应", r.get("_t") not in ("eof",), str(r)[:100])
 rec("F7e 垃圾输入后仍活着", c.alive(), "ping ok")
 
 # 8 延迟
-t0 = time.time(); c.call("tf_context", {"task": "黄金占比上限"}); d1 = time.time() - t0
-t0 = time.time(); c.call("tf_context", {"task": "风险仓硬顶"}); d2 = time.time() - t0
+t0 = time.time(); c.call("tf_context", {"task": "磁盘警戒百分比"}); d1 = time.time() - t0
+t0 = time.time(); c.call("tf_context", {"task": "日志保留天数"}); d2 = time.time() - t0
 rec("F8 延迟 <3s", d1 < 3 and d2 < 3, "d1=%.3fs d2=%.3fs" % (d1, d2))
 
 # 9 并发/乱序：同时发 6 个 request id，收 6 个响应
@@ -140,7 +149,7 @@ for i in range(6):
     c.rid += 1; ids.append(c.rid)
     c.raw(json.dumps({"jsonrpc": "2.0", "id": c.rid, "method": "tools/call",
                       "params": {"name": "tf_truth_check",
-                                 "arguments": {"claim": {"source": "rules", "key": "goldMaxPct", "value": 35}}}}))
+                                 "arguments": {"claim": {"source": "rules", "key": "diskWarningPct", "value": 80}}}}))
 got = []
 t0 = time.time()
 while len(got) < 6 and time.time() - t0 < 6:
@@ -166,7 +175,7 @@ try:
     shutil.copytree(os.path.join(os.path.dirname(PLUGIN), "tf_dca_core"), os.path.join(tmp, "tf_dca_core"))
     c2 = Client(server=srv, cwd=tmp)
     r2 = c2.req("initialize", {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "h", "version": "0"}})
-    r3 = c2.call("tf_context", {"task": "风险仓硬顶是多少"})
+    r3 = c2.call("tf_context", {"task": "日志保留天数是多少"})
     jb = text_of(r3)
     rec("F10 无数据 init ok", (r2.get("result") or {}).get("serverInfo", {}).get("name") == "tf-dca", str(r2)[:80])
     ok = (r3.get("_t") not in ("eof", "timeout")) and ("version" in jb or (r3.get("result") or {}).get("isError"))

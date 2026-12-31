@@ -104,7 +104,7 @@ ok = ("\n" not in txt) and json.loads(txt).get("task") == inj.strip()
 rec("S6_injection_as_data", "output single-line JSON, task stays in the data field (strip semantics)", {"single_line": "\n" not in txt, "roundtrip": json.loads(txt).get("task") == inj.strip()}, ok)
 
 # plug/unplug comparison: 5 samples
-tasks = ["风险仓硬顶是多少", "无交易带是多少", "ARCHITECTURE.md 日期锚断言还成立吗", "黄金占比上限是多少", "今天星期几"]
+tasks = ["日志保留天数是多少", "批大小是多少", "服务端口锚还成立吗", "队列高水位是多少", "今天星期几"]
 plug = []
 c6, _ = spawn([PY, SERVER]); c6.init()
 tl = c6.request("tools/list")

@@ -1,7 +1,7 @@
 {
- "ts": "2026-12-30T23:26:12",
- "passed": 20,
- "total": 20,
+ "ts": "2026-12-31T10:32:37",
+ "passed": 21,
+ "total": 21,
  "results": [
   {
    "name": "F1 initialize",
@@ -21,12 +21,12 @@
   {
    "name": "F3 tf_context 有 facts",
    "pass": true,
-   "obs": "{\"n_facts\": 1, \"facts\": [{\"id\": \"rules:maxPositionPct\", \"claim\": \"风险仓硬顶 = 15\", \"status\": \"T\", \"source\": \"tf_dca/gate/rules_snapshot.json\", \"as_of\": \"2026-12-30\", \"age_days\": 0, \"real_mtime\": \"2026-11-09 10:24:56（read_rules 输出 rules_mtime）\"}]}"
+   "obs": "{\"n_facts\": 1, \"facts\": [{\"id\": \"rules:logRetentionDays\", \"claim\": \"日志保留天数 = 14\", \"status\": \"T\", \"source\": \"tf_dca/gate/rules_snapshot.json\", \"as_of\": \"2026-12-31\", \"age_days\": 0, \"real_mtime\": \"\"}]}"
   },
   {
    "name": "F3b fact 带 trier/source/as_of",
    "pass": true,
-   "obs": "[{\"id\": \"rules:maxPositionPct\", \"claim\": \"风险仓硬顶 = 15\", \"status\": \"T\", \"source\": \"tf_dca/gate/rules_snapshot.json\", \"as_of\": \"2026-12-30\", \"age_days\": 0, \"real_mtime\": \"2026-11-09 10:24:56（read_rules 输出 rules_mtime）\"}]"
+   "obs": "[{\"id\": \"rules:logRetentionDays\", \"claim\": \"日志保留天数 = 14\", \"status\": \"T\", \"source\": \"tf_dca/gate/rules_snapshot.json\", \"as_of\": \"2026-12-31\", \"age_days\": 0, \"real_mtime\": \"\"}]"
   },
   {
    "name": "F3c conflicts 两边都有 (recorded+current)",
@@ -42,6 +42,11 @@
    "name": "F5 rules_snapshot keys",
    "pass": true,
    "obs": "2"
+  },
+  {
+   "name": "F5b RULE_LABELS 覆盖快照键",
+   "pass": true,
+   "obs": "{\"missing\": [], \"n\": 19}"
   },
   {
    "name": "F6 truth_check 正值非负",
@@ -81,7 +86,7 @@
   {
    "name": "F8 延迟 <3s",
    "pass": true,
-   "obs": "d1=0.000s d2=0.000s"
+   "obs": "d1=0.005s d2=0.000s"
   },
   {
    "name": "F9 并发 6 请求全有 id 响应",
@@ -96,7 +101,7 @@
   {
    "name": "F10b 无数据 tf_context 不崩(fail-open)",
    "pass": true,
-   "obs": "{\"version\": \"0.1.0\", \"ts\": \"2026-12-30T23:26:12\", \"task\": \"\\u98ce\\u9669\\u4ed3\\u786c\\u9876\\u662f\\u591a\\u5c11\", \"facts\": [], \"conflicts\": [], "
+   "obs": "{\"version\": \"0.1.0\", \"ts\": \"2026-12-31T10:32:37\", \"task\": \"\\u65e5\\u5fd7\\u4fdd\\u7559\\u5929\\u6570\\u662f\\u591a\\u5c11\", \"facts\": [], \"conflicts\""
   },
   {
    "name": "F10c 无数据 ping 仍活",
