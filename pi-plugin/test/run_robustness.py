@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """TF-DCA plugin robustness + plug/unplug comparison (2026-12-23). Client = minimal MCP stdio client."""
-import json, os, queue, subprocess, sys, threading, time
+import json, os, queue, shutil, subprocess, sys, tempfile, threading, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.dirname(HERE)
 SERVER = os.path.join(PLUGIN, "tf_dca_mcp.py")
@@ -105,6 +105,38 @@ o = c5.call("tf_context", {"task": inj})
 txt = o.get("result", {}).get("content", [{}])[0].get("text", "")
 ok = ("\n" not in txt) and json.loads(txt).get("task") == inj.strip()
 rec("S6_injection_as_data", "output single-line JSON, task stays in the data field (strip semantics)", {"single_line": "\n" not in txt, "roundtrip": json.loads(txt).get("task") == inj.strip()}, ok)
+
+# S7 corrupt data / big task echo (2026-12-31 压测修：断言库坏行、非字符串 subject、task 回显截断)
+tmp = tempfile.mkdtemp(prefix="tfdca_rob_")
+try:
+    repo = os.path.join(tmp, "repo")
+    root = os.path.dirname(PLUGIN)
+    shutil.copytree(PLUGIN, os.path.join(repo, "pi-plugin"))
+    shutil.copytree(os.path.join(root, "tf_dca_core"), os.path.join(repo, "tf_dca_core"))
+    shutil.copytree(os.path.join(root, "gate"), os.path.join(repo, "gate"))
+    shutil.copytree(os.path.join(root, "assertions"), os.path.join(repo, "assertions"))
+    with open(os.path.join(repo, "assertions", "assertions.jsonl"), "a", encoding="utf-8") as f:
+        f.write("[1,2,3]\n")
+        f.write(json.dumps({"id": "as-bad", "subject": 12345, "status": "T", "source": None}) + "\n")
+    c7, _ = spawn([PY, os.path.join(repo, "pi-plugin", "tf_dca_mcp.py")]); c7.init()
+    o = c7.call("tf_context", {"task": "服务端口锚还成立吗"})
+    b = json.loads(o["result"]["content"][0]["text"])
+    rec("S7_corrupt_assertions", "坏行跳过，tf_context 仍出 facts（旧版整条 fail-open=空）",
+        {"isError": o["result"].get("isError"), "facts": [x["id"] for x in b.get("facts", [])]},
+        o["result"].get("isError") is False and len(b.get("facts", [])) >= 1)
+    o = c7.call("tf_context", {"task": "甲" * 5000})
+    b = json.loads(o["result"]["content"][0]["text"])
+    rec("S7b_echo_truncated", "task 回显截断到 <=512 + task_truncated/task_len",
+        {"echo_len": len(b.get("task", "")), "truncated": b.get("task_truncated"), "orig_len": b.get("task_len")},
+        len(b.get("task", "")) <= 512 and b.get("task_truncated") is True and b.get("task_len") == 5000)
+    o = c7.call("tf_context", {"task": {"bad": 1}})
+    b = json.loads(o["result"]["content"][0]["text"])
+    rec("S7c_task_not_string", "task 非字符串 → 空任务 + task_invalid 标记，不崩",
+        {"isError": o["result"].get("isError"), "task_invalid": b.get("task_invalid"), "counts": b.get("counts")},
+        o["result"].get("isError") is False and b.get("task_invalid") is True)
+    c7.kill()
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
 
 # plug/unplug comparison: 5 samples
 tasks = ["日志保留天数是多少", "批大小是多少", "服务端口锚还成立吗", "队列高水位是多少", "今天星期几"]

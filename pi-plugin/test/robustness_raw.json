@@ -11,7 +11,7 @@
    "expected": "eof, no response, no crash",
    "observed": {
     "_transport": "eof",
-    "elapsed": 0.13
+    "elapsed": 0.14
    },
    "pass": true
   },
@@ -20,7 +20,7 @@
    "expected": "timeout returned ~3s, no block",
    "observed": {
     "transport": "timeout",
-    "elapsed": 3.0
+    "elapsed": 3.01
    },
    "pass": true
   },
@@ -28,7 +28,7 @@
    "scenario": "S2b_real_server_control",
    "expected": "real server responds fast",
    "observed": {
-    "elapsed": 0.21,
+    "elapsed": 0.23,
     "version": "1.1.0",
     "transport": null
    },
@@ -51,7 +51,7 @@
   {
    "scenario": "S3b_missing_args",
    "expected": "fail-open empty bundle, no crash",
-   "observed": "{\"version\": \"1.1.0\", \"ts\": \"2026-12-31T11:53:56\", \"task\": \"\"",
+   "observed": "{\"version\": \"1.1.0\", \"ts\": \"2026-12-31T12:36:24\", \"task\": \"\"",
    "pass": true
   },
   {
@@ -68,7 +68,7 @@
    "observed": {
     "_transport": "malformed",
     "raw": "this is not json {{{\r\n",
-    "elapsed": 0.14
+    "elapsed": 0.12
    },
    "pass": true
   },
@@ -78,7 +78,7 @@
    "observed": {
     "after_kill": "dead",
     "respawn_init": true,
-    "recovery_s": 0.19
+    "recovery_s": 0.2
    },
    "pass": true
   },
@@ -88,6 +88,41 @@
    "observed": {
     "single_line": true,
     "roundtrip": true
+   },
+   "pass": true
+  },
+  {
+   "scenario": "S7_corrupt_assertions",
+   "expected": "坏行跳过，tf_context 仍出 facts（旧版整条 fail-open=空）",
+   "observed": {
+    "isError": false,
+    "facts": [
+     "as-001"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "scenario": "S7b_echo_truncated",
+   "expected": "task 回显截断到 <=512 + task_truncated/task_len",
+   "observed": {
+    "echo_len": 512,
+    "truncated": true,
+    "orig_len": 5000
+   },
+   "pass": true
+  },
+  {
+   "scenario": "S7c_task_not_string",
+   "expected": "task 非字符串 → 空任务 + task_invalid 标记，不崩",
+   "observed": {
+    "isError": false,
+    "task_invalid": true,
+    "counts": {
+     "facts": 0,
+     "conflicts": 0,
+     "reference": 0
+    }
    },
    "pass": true
   }

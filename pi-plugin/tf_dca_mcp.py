@@ -74,6 +74,8 @@ def _load_rules():
         _log("rules snapshot 读取失败: %r" % (e,))
         return {}, {"as_of": None, "age_days": None,
                     "source": "tf_dca/gate/rules_snapshot.json"}
+ECHO_MAX = 512   # task 回显上限：响应里回显全文，20MB task → 20MB 响应（ensure_ascii 还 ×6）
+
 
 def _load_assertions():
     out = []
@@ -83,9 +85,16 @@ def _load_assertions():
                 line = line.strip()
                 if line:
                     try:
-                        out.append(json.loads(line))
+                        rec = json.loads(line)
                     except Exception:
                         _log("断言行解析失败，跳过")
+                        continue
+                    # 2026-12-31 压测修：合法 JSON 但不是对象（[1,2,3] / "str"）会让
+                    # 后面 a.get(...) 抛 AttributeError，把整次 tf_context 打成 fail-open 空结果。
+                    if not isinstance(rec, dict):
+                        _log("断言行不是对象(%s)，跳过" % type(rec).__name__)
+                        continue
+                    out.append(rec)
     except Exception as e:
         _log("assertions.jsonl 读取失败: %r" % (e,))
     return out
@@ -121,7 +130,16 @@ def _nums(s):
 def tf_context(task):
     """task 文本 → 分区 bundle。确定性子串匹配，无 LLM、无网络、只读数据源。
     facts=T/S（可引用）；conflicts=X 两边都报；reference=U 只作参考。"""
-    task = (task or "").strip()
+    task_bad = False
+    if task is None:
+        task = ""
+    elif not isinstance(task, str):
+        # 2026-12-31 压测修：task 传 dict/list 时原来 AttributeError(.strip) → fail-open。
+        # 改成当空任务处理并显式标注，不让调用方的参数类型错误变成「系统性没答案」。
+        _log("task 类型非法(%s)，按空任务处理" % type(task).__name__)
+        task_bad = True
+        task = ""
+    task = task.strip()
     rules, meta = _load_rules()
     assertions = _load_assertions()
     facts, conflicts, reference = [], [], []
@@ -138,14 +156,18 @@ def tf_context(task):
                           "real_mtime": meta.get("real_mtime", "")})
     # --- 断言层：subject 命中 → 按状态分区 ---
     for a in assertions:
-        subj = a.get("subject") or ""
-        if not subj:
+        subj = a.get("subject")
+        # 2026-12-31 压测修：subject 非字符串（12345）会让 `subj in task` 抛
+        # TypeError（'in <string>' requires string）→ 整次 tf_context 挂掉。
+        if not isinstance(subj, str) or not subj:
             continue
         hit = subj in task or (len(subj) >= 4 and subj[:4] in task)
         if not hit:
             continue
         st = a.get("status")
-        src = a.get("source") or {}
+        src = a.get("source")
+        if not isinstance(src, dict):
+            src = {}
         base = {"id": a.get("id"), "claim": src.get("needle") or subj,
                 "status": st, "source": src.get("path") or "assertions.jsonl",
                 "as_of": a.get("as_of"), "revalidate_at": a.get("revalidate_at")}
@@ -192,15 +214,22 @@ def tf_context(task):
         else:
             reference.append(dict(base,
                                   note="U 态（%s）只作参考，不得当依据" % st))
-    return {"version": VERSION,
+    echo = task if len(task) <= ECHO_MAX else task[:ECHO_MAX]
+    out = {"version": VERSION,
             "ts": datetime.now().isoformat(timespec="seconds"),
-            "task": task,
+            "task": echo,
             "facts": facts, "conflicts": conflicts, "reference": reference,
             "counts": {"facts": len(facts), "conflicts": len(conflicts),
                        "reference": len(reference)},
             "zones": {"facts": "T/S——可引用（带来源+日期）",
                       "conflicts": "X——两边都报，需裁决",
                       "reference": "U——只作参考，不得当依据"}}
+    if len(task) > ECHO_MAX:
+        out["task_truncated"] = True
+        out["task_len"] = len(task)
+    if task_bad:
+        out["task_invalid"] = True
+    return out
 
 def tf_truth_check(claim):
     out = eval_claim(claim if isinstance(claim, dict) else {})
