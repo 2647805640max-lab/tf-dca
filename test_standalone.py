@@ -393,6 +393,24 @@ try:
         {"operation": "verify", "source": "rules", "key": "sessionTimeoutMin"},
         rules10, rm10, as_of=AS10)
     check("10 verify: 显式 verify 缺 value → U_UNPARSED", st_v == "U_UNPARSED", st_v)
+    # tolerance：原先这一层写死 1e-9，插件 schema 宣告的 tolerance 被静默忽略 → 容差内也判 X
+    st_t1, _, why_t1 = _tc10.resolve_gate(
+        {"source": "rules", "key": "sessionTimeoutMin", "value": 30.0005, "tolerance": 0.01},
+        rules10, rm10, as_of=AS10)
+    st_t2, _, _ = _tc10.resolve_gate(
+        {"source": "rules", "key": "sessionTimeoutMin", "value": 30.0005},
+        rules10, rm10, as_of=AS10)
+    st_t3, _, why_t3 = _tc10.resolve_gate(
+        {"source": "rules", "key": "sessionTimeoutMin", "value": 30, "tolerance": -1},
+        rules10, rm10, as_of=AS10)
+    check("10 tolerance: 容差 0.01 内 30.0005 → 判一致", st_t1 in ("T", "S"), st_t1)
+    check("10 tolerance: 不给容差仍严格（30.0005 → X）", st_t2 == "X", st_t2)
+    check("10 tolerance: 负容差 → U_UNPARSED（不静默吞）", st_t3 == "U_UNPARSED", str(why_t3)[:40])
+    st_o, cur_o, why_o = _tc10.resolve_gate(
+        {"operation": "lookup", "source": "rules", "key": "sessionTimeoutMin", "value": 999},
+        rules10, rm10, as_of=AS10)
+    check("10 operation=lookup: 给了 value 也不比对（不判 X）",
+          st_o in ("T", "S") and cur_o == 30 and "lookup" in why_o, "%s/%s" % (st_o, cur_o))
 
     # as_of 统一时间基准：用临时 rules 副本 + 固定 mtime，避免依赖 checkout 时间
     rp = os.path.join(tmp10, "rules.json")

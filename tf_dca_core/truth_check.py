@@ -180,9 +180,17 @@ def resolve_gate(claim, rules, rmeta, as_of=None):
         if "value" not in claim:
             return "U_UNPARSED", cur, "verify 缺少 value（只查当前值请用 operation=lookup）"
         want = claim.get("value")
+        # 数值容差：2026-12-31 修。插件 schema 一直宣告 tolerance，但这一层原先写死 1e-9，
+        # 导致「声明值在容差内」也被判 X（假冲突）。缺省/None → 1e-9（行为不变）。
+        tol = 1e-9
+        tol_raw = claim.get("tolerance")
+        if tol_raw is not None:
+            if isinstance(tol_raw, bool) or not isinstance(tol_raw, (int, float)) or tol_raw < 0:
+                return "U_UNPARSED", cur, "tolerance 必须是非负数，收到 %r" % (tol_raw,)
+            tol = float(tol_raw)
         if isinstance(want, (int, float)) and isinstance(cur, (int, float)) \
                 and not isinstance(want, bool) and not isinstance(cur, bool):
-            same = abs(float(cur) - float(want)) < 1e-9
+            same = abs(float(cur) - float(want)) <= tol
         else:
             same = (str(cur).strip() == str(want).strip())
         if same:

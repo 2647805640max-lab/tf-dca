@@ -227,9 +227,11 @@ TOOLS = [
                          "description": "断言对象",
                          "properties": {
                              "source": {"type": "string", "enum": ["rules", "file"]},
+                             "operation": {"type": "string", "enum": ["verify", "lookup"],
+                                           "description": "verify=比对声明值（给了 value 默认就是 verify）；lookup=只查当前值，不做真假判断"},
                              "key": {"type": "string"},
-                            "value": {"description": "声明值（可选；给了就比值，不等判 F）"},
-                            "tolerance": {"type": "number", "description": "数值容差，默认 1e-6"},
+                             "value": {"description": "声明值（可选；给了就与现值比，不等判 X 冲突）"},
+                            "tolerance": {"type": "number", "description": "数值容差（非负数，默认 1e-9）；|现值-声明值| ≤ 容差 判一致"},
                              "path": {"type": "string"},
                              "contains": {"type": "string"}},
                          "required": ["source"]}},
