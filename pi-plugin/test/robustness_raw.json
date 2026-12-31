@@ -11,7 +11,7 @@
    "expected": "eof, no response, no crash",
    "observed": {
     "_transport": "eof",
-    "elapsed": 0.14
+    "elapsed": 0.16
    },
    "pass": true
   },
@@ -20,7 +20,7 @@
    "expected": "timeout returned ~3s, no block",
    "observed": {
     "transport": "timeout",
-    "elapsed": 3.02
+    "elapsed": 3.01
    },
    "pass": true
   },
@@ -28,7 +28,8 @@
    "scenario": "S2b_real_server_control",
    "expected": "real server responds fast",
    "observed": {
-    "elapsed": "0.1.0",
+    "elapsed": 0.2,
+    "version": "1.1.0",
     "transport": null
    },
    "pass": true
@@ -50,7 +51,7 @@
   {
    "scenario": "S3b_missing_args",
    "expected": "fail-open empty bundle, no crash",
-   "observed": "{\"version\": \"0.1.0\", \"ts\": \"2026-12-31T10:33:04\", \"task\": \"\"",
+   "observed": "{\"version\": \"1.1.0\", \"ts\": \"2026-12-31T11:34:50\", \"task\": \"\"",
    "pass": true
   },
   {
@@ -77,7 +78,7 @@
    "observed": {
     "after_kill": "dead",
     "respawn_init": true,
-    "recovery_s": 0.19
+    "recovery_s": 0.22
    },
    "pass": true
   },

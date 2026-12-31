@@ -1,12 +1,12 @@
 {
- "ts": "2026-12-31T10:32:37",
- "passed": 21,
- "total": 21,
+ "ts": "2026-12-31T11:34:46",
+ "passed": 22,
+ "total": 22,
  "results": [
   {
    "name": "F1 initialize",
    "pass": true,
-   "obs": "{\"name\": \"tf-dca\", \"version\": \"0.1.0\", \"title\": \"TF-DCA 可插拔插件\"}"
+   "obs": "{\"name\": \"tf-dca\", \"version\": \"1.1.0\", \"title\": \"TF-DCA 可插拔插件\"}"
   },
   {
    "name": "F2 tools/list = 2 tools",
@@ -17,6 +17,11 @@
    "name": "F2b schema 有 params",
    "pass": true,
    "obs": "[[\"task\"], [\"claim\"]]"
+  },
+  {
+   "name": "F2c 工具描述版本一致",
+   "pass": true,
+   "obs": "{\"want\": \"[tf-dca v1.1.0]\", \"got\": [\"[tf-dca v1.1.0] 查询 TF-\", \"[tf-dca v1.1.0] 核验单条断言\"]}"
   },
   {
    "name": "F3 tf_context 有 facts",
@@ -66,12 +71,12 @@
   {
    "name": "F7b 缺参不崩",
    "pass": true,
-   "obs": "{'jsonrpc': '2.0', 'id': 8, 'result': {'content': [{'type': 'text', 'text': '{\"version\": \"0.1.0\", \"t"
+   "obs": "{'jsonrpc': '2.0', 'id': 8, 'result': {'content': [{'type': 'text', 'text': '{\"version\": \"1.1.0\", \"t"
   },
   {
    "name": "F7c task=null 不崩",
    "pass": true,
-   "obs": "{'jsonrpc': '2.0', 'id': 9, 'result': {'content': [{'type': 'text', 'text': '{\"version\": \"0.1.0\", \"t"
+   "obs": "{'jsonrpc': '2.0', 'id': 9, 'result': {'content': [{'type': 'text', 'text': '{\"version\": \"1.1.0\", \"t"
   },
   {
    "name": "F7d 未知工具 → 有响应",
@@ -86,7 +91,7 @@
   {
    "name": "F8 延迟 <3s",
    "pass": true,
-   "obs": "d1=0.005s d2=0.000s"
+   "obs": "d1=0.000s d2=0.005s"
   },
   {
    "name": "F9 并发 6 请求全有 id 响应",
@@ -101,7 +106,7 @@
   {
    "name": "F10b 无数据 tf_context 不崩(fail-open)",
    "pass": true,
-   "obs": "{\"version\": \"0.1.0\", \"ts\": \"2026-12-31T10:32:37\", \"task\": \"\\u65e5\\u5fd7\\u4fdd\\u7559\\u5929\\u6570\\u662f\\u591a\\u5c11\", \"facts\": [], \"conflicts\""
+   "obs": "{\"version\": \"1.1.0\", \"ts\": \"2026-12-31T11:34:46\", \"task\": \"\\u65e5\\u5fd7\\u4fdd\\u7559\\u5929\\u6570\\u662f\\u591a\\u5c11\", \"facts\": [], \"conflicts\""
   },
   {
    "name": "F10c 无数据 ping 仍活",

@@ -4,13 +4,17 @@
 不依赖 pi 写的 run_robustness.py（2026-12-30 已修 bytes 解码，10/10；本文件独立复核）。
 判据：所有 stdout 行必须是合法 JSON-RPC；任何非法输入不崩；fail-open；2 工具 schema 正确。
 """
-import json, os, queue, shutil, subprocess, sys, tempfile, threading, time
+import json, os, queue, re, shutil, subprocess, sys, tempfile, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.dirname(HERE)
 SERVER = os.path.join(PLUGIN, "tf_dca_mcp.py")
 PY = sys.executable
 R = []
+
+# 版本号单一事实源 = tf_dca_core.__version__（插件 VERSION 由它派生，见 tf_dca_mcp.py）
+_initsrc = open(os.path.join(os.path.dirname(PLUGIN), "tf_dca_core", "__init__.py"), encoding="utf-8").read()
+CORE_VERSION = re.search(r'__version__\s*=\s*"([^"]+)"', _initsrc).group(1)
 
 
 class Client:
@@ -82,7 +86,7 @@ c = Client()
 r = c.req("initialize", {"protocolVersion": "2024-11-05", "capabilities": {},
                          "clientInfo": {"name": "hermes", "version": "0"}})
 si = (r.get("result") or {}).get("serverInfo") or {}
-rec("F1 initialize", si.get("name") == "tf-dca" and si.get("version") == "0.1.0", si)
+rec("F1 initialize", si.get("name") == "tf-dca" and si.get("version") == CORE_VERSION, si)
 
 # 2 tools/list
 r = c.req("tools/list")
@@ -91,6 +95,10 @@ names = sorted(t["name"] for t in tools)
 rec("F2 tools/list = 2 tools", names == ["tf_context", "tf_truth_check"], names)
 rec("F2b schema 有 params", all("inputSchema" in t for t in tools),
     [list((t.get("inputSchema") or {}).get("properties", {})) for t in tools])
+# F2c：工具描述里的版本徽标也必须跟 CORE_VERSION 一致（防「core 升了、插件描述还是旧号」）
+_hdr = "[tf-dca v%s]" % CORE_VERSION
+rec("F2c 工具描述版本一致", all((t.get("description") or "").startswith(_hdr) for t in tools),
+    {"want": _hdr, "got": [(t.get("description") or "")[:22] for t in tools]})
 
 # 3 tf_context 正例
 r = c.call("tf_context", {"task": "日志保留天数是多少"})

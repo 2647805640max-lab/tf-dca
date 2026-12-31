@@ -68,8 +68,11 @@ rec("S1b_unavailable_exit", "eof, no response, no crash", o, o.get("_transport")
 c, _ = spawn([PY, STUB, "slow"])
 t0 = time.time(); o = c.init(); el = round(time.time() - t0, 2)
 rec("S2_timeout_3s", "timeout returned ~3s, no block", {"transport": o.get("_transport"), "elapsed": el}, o.get("_transport") == "timeout" and 2.9 <= el < 4.5)
-c2, _ = spawn([PY, SERVER]); o2 = c2.init()
-rec("S2b_real_server_control", "real server responds fast", {"elapsed": o2.get("result", {}).get("serverInfo", {}).get("version"), "transport": o2.get("_transport")}, "_transport" not in o2)
+c2, _ = spawn([PY, SERVER]); t0 = time.time(); o2 = c2.init(); el2 = round(time.time() - t0, 2)
+rec("S2b_real_server_control", "real server responds fast",
+    {"elapsed": el2, "version": o2.get("result", {}).get("serverInfo", {}).get("version"),
+     "transport": o2.get("_transport")},
+    "_transport" not in o2 and el2 < 3)
 # S3 empty result: real server, unrelated task
 c = c2
 o = c.call("tf_context", {"task": "今天天气如何"})

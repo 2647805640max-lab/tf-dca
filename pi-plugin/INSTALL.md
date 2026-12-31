@@ -1,4 +1,4 @@
-# pi-plugin 安装说明（tf-dca MCP server，v0.1.0）
+# pi-plugin 安装说明（tf-dca MCP server，版本 = `tf_dca_core.__version__`，当前 1.1.0）
 
 `tf_dca_mcp.py` 是一个 stdio MCP server，只读本仓的
 `gate/rules_snapshot.json` 与 `assertions/assertions.jsonl`，对外提供 2 个工具：

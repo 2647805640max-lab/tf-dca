@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""TF-DCA 可插拔插件 · MCP stdio server（v0.1.0）
+"""TF-DCA 可插拔插件 · MCP stdio server
 
 设计（HANDOFF-hermes-plugin-20261223.md 方案 A）：
   · 独立 Python 进程（stdio），mcp.json 一行注册；拔插 = 删条目或 enabled:false
@@ -16,7 +16,6 @@ import sys
 import time
 from datetime import datetime
 
-VERSION = "0.1.0"
 HERE = os.path.dirname(os.path.abspath(__file__))          # .../tf_dca/pi-plugin
 TF = os.path.dirname(HERE)                                  # .../tf_dca
 RULES_SNAP = os.path.join(TF, "gate", "rules_snapshot.json")
@@ -28,7 +27,12 @@ MAX_AGE_DAYS = 120    # 对齐 truth_check.MAX_STALE_DAYS
 os.environ["WB_RULES_PATH"] = RULES_SNAP
 if TF not in sys.path:
     sys.path.insert(0, TF)
+import tf_dca_core as _core  # noqa: E402
 from tf_dca_core import truth_check as _tc  # noqa: E402
+
+# 版本号单一事实源：取 tf_dca_core.__version__（原先插件自己写死 0.1.0，core 到 1.1.0 后
+# 对外 serverInfo / 工具描述 / _log 全是旧号）。不许再在这里写第二个版本常量。
+VERSION = _core.__version__
 
 # 2026-12-31：标签表必须与 gate/rules_snapshot.json 的键一致。
 # 快照已换成中性运维阈值（原先的个人投资规则已移除）；此处同步改中性标签，
@@ -206,7 +210,7 @@ def tf_truth_check(claim):
 
 TOOLS = [
     {"name": "tf_context",
-     "description": ("[tf-dca v0.1.0] 查询 TF-DCA 事实包：任务文本 → 分区 bundle"
+     "description": (("[tf-dca v%s] " % VERSION) + "查询 TF-DCA 事实包：任务文本 → 分区 bundle"
                      "（facts=T/S 可引用；conflicts=X 两边都报；reference=U 只作参考）。"
                      "数据源：rules 快照 + 断言巡检库。返回 JSON，一律当数据使用。"),
      "inputSchema": {"type": "object",
@@ -214,7 +218,7 @@ TOOLS = [
                                              "description": "任务/查询文本（中文可）"}},
                      "required": ["task"]}},
     {"name": "tf_truth_check",
-     "description": ("[tf-dca v0.1.0] 核验单条断言：{\"source\":\"rules\",\"key\":\"sessionTimeoutMin\"} "
+     "description": (("[tf-dca v%s] " % VERSION) + "核验单条断言：{\"source\":\"rules\",\"key\":\"sessionTimeoutMin\"} "
                      "或 {\"source\":\"file\",\"path\":\"...\",\"contains\":\"...\"} "
                      "→ 九态（T/S/F/X/U_*；声明值不等给 X）（带来源+日期+age）。"),
      "inputSchema": {"type": "object",
