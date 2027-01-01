@@ -188,3 +188,30 @@ assistant 回复 + **本轮新 L3**。因此：
 - 只测 2 轮短会话；长会话/多次工具调用/pi 自动压缩（`compaction`）下的回退路径需线上继续观察。
 - 旧轮召回在历史里仍保留（不再重发）；本轮无召回时不会显式通知“撤销旧召回”。
 - 需重启 `wb_api` 加载新代码后生效。
+
+## 八 三项追加实测（2027-01-01 15:39–15:47，真实 pi + 真实 qwen4）
+
+### 1) 长会话 10 轮（真实 `_prep_rotation` + pi，--no-tools，同一 session）
+
+- 第 1 轮 handoff=6136 字符（全量 L3）；第 2–10 轮全部走 delta（1409–2027 字符），无一轮回退全量；10/10 rc=0。
+- 引擎逐轮：prompt **3567→15032**（历史累积），`reused` **0→13849**，每轮新 `read` 仅 **750–1196** token；
+  `prompt_ms` **1.1–1.5 s**；decode **56–78 tok/s**；末轮上下文 15,089 token。
+- 若不使用 delta，每轮需多预填 ~2.5k 固定 resident（按 9 轮计约 22k token 的历史膨胀）。
+
+### 2) 多工具轮（真实 tf-dca MCP：tf_context / tf_truth_check；3 个用户轮）
+
+- turn1 全量 L3（5716 字符），模型执行 **13 次工具调用**（tf_context / tf_truth_check），共 8 个模型请求；
+  其中 7 个 `reused>0`（如 9327/9713、8508/9085），1 个请求（turn1 最后一个，prompt=4032）
+  `reused=0`，原因未隔离（可能单槽被其它请求打断或 pi 重写历史，待线上观察）。
+- turn2 delta 811 字符、2 次工具调用、2 个模型请求全部 reuse（11866/12202、11147/11188）；
+  turn3 delta 1923 字符、无工具、1 个请求 reuse 12804/13979。→ 工具结果追加与轮间复用正常。
+
+### 3) pi 自动压缩回退（小上下文窗口模拟，`contextWindow=8192`、reserve=1200、keep=2000）
+
+- 为避免真把 131k 上下文跑满，只在测试 agent-dir 把 contextWindow 调小以触发真实 pi compaction；
+  第 6 轮 pi 输出 `compaction_start` / `compaction_end`；第 7 轮 `_prep_rotation` **回退为全量 L3**
+  （6111 字符，非 delta），验证了“压缩后必须重发首轮 L3”。
+- 为可靠识别压缩，`pi_engine` 现在捕获 `compaction_start/compaction_end`，`done` 事件带
+  `compacted`；`wb_api` 存在 pi 状态里；下一轮强制全量并清 flag（另保留 ctx 缩水 >20% 的兜底）。
+- 该小窗测试里压缩后连续轮会反复触发压缩（8192 装不下全量 L3+摘要+历史），真实 131k 窗口不会这么极端；
+  线上真实压缩后的稳定性仍需长会话观察。
