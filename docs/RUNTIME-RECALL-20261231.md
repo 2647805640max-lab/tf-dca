@@ -99,3 +99,51 @@ EOF
 # 根因复现（整句 vs 3 词）
 python -c "import time,rag_index;q='<整句>';t=time.time();h=rag_index.search('kb',q,top=3);print(round(time.time()-t,2),[(x['score'],x['idf_ratio'],x['matched_n'],x['of_n']) for x in h])"
 ```
+
+## 五 前缀缓存（2026-12-31 23:37 用户指示记录 · 待修，与本文档同批修复）
+
+- 问题：每轮请求的固定前缀（自我认知区 + 工具目录 + TF-DCA resident 段，数 K token 量级）没有跨轮复用，每轮全量 prefill；槽位被插队时前缀缓存清零。
+- 证据：
+  - `E:\pi-sandbox\workspace\regress\wb_pcapi\HANDOFF-20261213-思考下发与上下文接力.md:11`：「单槽被其他请求插队后**前缀缓存清零**，每轮全量重算」——缓存存在但保不住。
+  - memcore 2026-12-04：RAM 里有 engram 缓存页（缓存机制存在，保留/命中策略不明）。
+  - 本文档 §一.3：tf-dca 自产 ≈4.45k token/轮（占 4.4%），其中 resident 1785 token——resident 段是天然稳定前缀候选。
+- 与 TF-DCA 的关系：上下文编译器决定每轮 context 的排布；resident 段顺序固定住，引擎侧前缀缓存才能跨轮命中。用户判断：此事归 TF-DCA 侧一起修（2026-12-31）。
+- 做法（方向，未实施）：
+  1. 查 strata 的 slot/prefix 缓存保留行为：插队后是否清零、能否配置保留；
+  2. TF-DCA 侧把 resident 段顺序冻结（静态前缀在前、动态内容在后），给引擎一个可命中的稳定前缀；
+  3. `strata bench` 测固定前缀 prefill（基线→改后），**交替 3 reps**（2026-12-04 教训：单次 bench 有 73% 噪声）；
+  4. 评估 engram 缓存页的保留策略是否可延长。
+- 验收判据：同一固定前缀连续两轮，第二轮 prefill 显著低于第一轮（基线测完定具体比例）；test_standalone 等既有回归不掉。
+- **关联约束（用户决定 2026-12-31）：KV 量化不能动**（当前 int8）。前缀缓存方案只动缓存保留/排布，不改 KV 量化档位。
+
+## 六 修复记录（2027-01-01，lead）
+
+**状态：§一–§三 的 1–5 与 §五 已实施；本机宿主已重启生效。**
+
+### 代码
+- `regions.py`
+  - `_sharp_query(q, lib, k=8)`：jieba 分词后按 kb 倒排的 IDF 取 top-k 拼查询（失败回退原查询）。
+  - `_kb_wanted(q, public)`：`tool_router.route(log=False)` 已有非知识型任务选择且不含 `search_notes` → 跳过 kb（空选择/路由异常保守查 kb）。
+  - `recall_candidates`：kb 命中后按 `idf_ratio >= recall_min_idf_ratio(0.5)` 过滤；kb 搜索走 `_call_with_timeout`（剩余 deadline，超时丢弃该源不阻塞）；缓存 key 含新开关。
+  - 前缀：`self_awareness` 只保留日期（天粒度）；`dynamic_tail()` 给 L3 末尾的精确时点；`build_resident` 支持 `regions.render_order`（静态在前：self_awareness→knowledge→user_profile→workspace）。
+- `tf_dca_core/context_config.py` 默认值补：`scoring.relevance_scale=300`、`render_order`、`recall_sharp_query/query_topk/min_idf_ratio/skip_other_intent`。
+- 宿主侧（wb_pcapi，非本仓）：`context_manager.py` 的 `_norm_relevance(raw, scale)` 可配（yaml `scoring.relevance_scale: 300`）、`assemble_l3` 按 `render_order` 渲染并在 L3 末尾追加动态时点；`context_regions.py` 透出 `dynamic_tail()`；`config/context.yaml` 加对应键。**KV 量化未动（仍 int8）；slot 数未动（仍单槽）。**
+
+### 验收实测（2027-01-01，暖进程，真实 kb）
+
+| 项 | 修复前 | 修复后 |
+|---|---|---|
+| q1「接着写提示词吧，你有什么想法吗」 | kb 3 条全无关；recall ~0.28–0.6s | **kb 0 条**；recall **10.8 ms** |
+| q2（做题/换装提示词） | kb 2 条无关 | **kb 0 条**；12.1 ms |
+| q3（评价某张图） | kb 3 条无关 | **kb 0 条**；15.4 ms |
+| 正向「福柯 规训 全景敞视」 | Top1 全景敞视主义.md raw 171.324 | Top1 **全景敞视主义.md raw 171.324**（idf 1.0） |
+
+- 三条查询的 `recall_candidates` 仍返回 workspace 的 handoff 命中（各 2 条，同会话），属 handoff 源、非 kb；本文 §一 统计的 8 条 kb 噪声已为 0。
+- 新单测 `tests/test_recall_runtime.py` 10/10；`test_standalone.py` 61/61；`run_robustness` 13/13；`hermes_func` 22/22；宿主 `_test_context_v1.py` 119 pass / 0 fail。
+
+### 前缀缓存实测（真实 Strata 引擎，3 轮交替）
+
+- 修复后两次真实 `build_turn`（不同用户句）L3 的公共前缀 **4316 字符**（约 2081 token 估算；引擎计数 2318 token）。
+- 用该真实 resident 前缀做两轮连续对话（第 2 轮带第 1 轮 assistant 回复）：3 reps 冷 prefill 平均 **2449.9 ms** → 暖 **289.1 ms**（**11.8%**），`cache_n=2318/2342` 全部命中。
+- 对照（把精确时间戳放回 system 开头、每轮变一秒）：冷 2271.5 ms → 暖 2033.1 ms（**89.5%**），`cache_n=0`。→ 根因（秒级时间戳在稳定前缀最前）与修法均被实测确认。
+- 限制：单槽；其它请求插队仍会替换缓存（Strata slot 行为，未改配置）；pi 整条提示词 L1/L2 未单独复测。

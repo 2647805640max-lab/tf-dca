@@ -18,6 +18,7 @@ import platform
 import socket
 import time
 import hashlib
+import threading
 from pathlib import Path
 import sys as _sys
 
@@ -606,7 +607,8 @@ def self_awareness_resident(cfg=None, readonly=False):
     cfg = cfg or cc.load()
     items, lines = [], []
     lines.append("【自我认知区·常驻（最高优先/稳定前缀）】")
-    lines.append("- 日期/时区：%s（Asia/Shanghai，UTC+8）" % _iso())
+    # 只放日期（天粒度）：稳定前缀。精确到秒的时间移到 L3 末尾的 dynamic_tail()。
+    lines.append("- 日期/时区：%s（Asia/Shanghai，UTC+8）" % time.strftime("%Y-%m-%d"))
     lines.append("- 角色：用户的私人助理，运行在用户自己的 Windows 电脑上；"
                  "循环=pi，工具/闸门=本机 MCP（wb-tools / wb-coding）。")
     try:
@@ -654,8 +656,10 @@ def self_awareness_resident(cfg=None, readonly=False):
 
 def build_resident(cfg=None, sid="", readonly=False, order=None):
     cfg = cfg or cc.load()
-    order = order or (cfg.get("regions") or {}).get("enabled") or \
-        ["self_awareness", "user_profile", "workspace", "knowledge"]
+    _reg = cfg.get("regions") or {}
+    # 2026-12-31 前缀缓存：静态块在前、动态块在后；显式 render_order 优先于旧 enabled。
+    order = order or _reg.get("render_order") or _reg.get("enabled") or \
+        ["self_awareness", "knowledge", "user_profile", "workspace"]
     blocks = []
     for region in order:
         try:
@@ -692,6 +696,88 @@ def _norm_rel(path):
     return str(path or "").replace("\\", "/")
 
 
+def dynamic_tail(now=None):
+    """L3 末尾的本轮时点（易变，放在静态前缀之后；见 docs/RUNTIME-RECALL-20261231.md §五）。"""
+    return "【本轮时点】当前时间：%s（Asia/Shanghai，UTC+8）" % _iso(now)
+
+
+def _sharp_query(q, lib="kb", k=8):
+    """查询归一化：jieba 分词后取 IDF 最高的 k 个词。
+
+    长整句里大量低 IDF 词既拖慢 postings 扫描，又把 idf_ratio 摊平（「接着写提示词吧…」
+    19 词 → matched 7/19、idf 0.25）。只取高 IDF 词后，同一语义意图的检索更准、更快。
+    任一步失败返回原查询（fail-open，不因优化让召回整体失败）。
+    """
+    try:
+        import rag_index
+        toks = []
+        for t in rag_index.tokenize(q):
+            if t not in toks:
+                toks.append(t)
+        if not toks:
+            return ""
+        if len(toks) <= k:
+            return q
+        import sqlite3
+        import math
+        p = Path(rag_index.db_path(lib))
+        if not p.exists():
+            return q
+        con = sqlite3.connect(str(p))
+        try:
+            row = con.execute("SELECT value FROM meta WHERE key='chunks'").fetchone()
+            N = int(row[0]) if row else 0
+            ph = ",".join("?" * len(toks))
+            df = dict(con.execute(
+                "SELECT token, COUNT(*) FROM postings WHERE token IN (%s) GROUP BY token" % ph,
+                toks).fetchall())
+        finally:
+            con.close()
+        idf = {}
+        for t in toks:
+            d = int(df.get(t) or 0)
+            if d <= 0 or (N and d > N * 0.5):
+                continue
+            idf[t] = math.log(1 + (N - d + 0.5) / (d + 0.5))
+        if not idf:
+            return q
+        ranked = sorted(idf.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
+        return " ".join(t for t, _ in ranked)
+    except Exception:
+        return q
+
+
+def _kb_wanted(q, public=False):
+    """非知识型任务跳过 kb 召回（用 tool_router 的选择判断；无路由/无选择时保守查 kb）。"""
+    try:
+        import tool_router as tr
+        r = tr.route(q, readonly=bool(public), log=False)
+        sel = [s.get("name") for s in (r.get("selected") or []) if isinstance(s, dict)]
+        if sel and "search_notes" not in sel:
+            return False
+        return True
+    except Exception:
+        return True
+
+
+def _call_with_timeout(fn, timeout_s):
+    """硬超时：query/搜索在子线程执行，超时返回 None（线程自行跑完，不阻塞本轮）。"""
+    res = {}
+
+    def _w():
+        try:
+            res["val"] = fn()
+        except Exception as e:      # noqa: BLE001
+            res["err"] = e
+
+    t = threading.Thread(target=_w, daemon=True, name="tf-dca-recall")
+    t.start()
+    t.join(max(0.0, float(timeout_s)))
+    if t.is_alive() or "err" in res:
+        return None
+    return res.get("val")
+
+
 def _file_obs(uri, fallback=None):
     try:
         return _iso(Path(uri).stat().st_mtime)
@@ -710,7 +796,13 @@ def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout
     q = " ".join(str(query or "").split())
     if len(q) < 4:
         return []
-    ck = (q, bool(public))
+    # 2026-12-31 召回质量/速度（docs/RUNTIME-RECALL-20261231.md）：
+    #   查询归一化（高 IDF k 词）+ idf_ratio 相关性门 + 非知识型任务跳过 kb + kb 搜索硬超时。
+    sharp = bool(reg.get("recall_sharp_query", True))
+    qk = int(reg.get("recall_query_topk") or 8)
+    min_idf = float(reg.get("recall_min_idf_ratio") or 0.5)
+    skip_other = bool(reg.get("recall_skip_other_intent", True))
+    ck = (q, bool(public), sharp, qk, min_idf, skip_other)
     _hit = _RECALL_CACHE.get(ck)
     if _hit and time.time() - _hit[0] < _RECALL_TTL:
         return [dict(x) for x in _hit[1]]
@@ -727,11 +819,27 @@ def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout
         import rag_index
         libs = _pick_libs(q)
         per = max(1, k_total - 1) if len(libs) == 1 else 2
+        kb_ok = _kb_wanted(q, public) if skip_other else True
         for lib in libs:
             if time.time() > deadline:
                 break
             try:
-                hits = rag_index.search(lib, q, top=per, max_chars=max_chars) or []
+                if lib == "kb" and not kb_ok:
+                    continue
+                q_lib = _sharp_query(q, lib, qk) if sharp else q
+                if not q_lib:
+                    continue
+                rem = deadline - time.time()
+                if rem <= 0:
+                    break
+                hits = _call_with_timeout(
+                    lambda _lib=lib, _q=q_lib, _top=per: rag_index.search(
+                        _lib, _q, top=_top, max_chars=max_chars), rem) or []
+                if lib == "kb" and min_idf > 0:
+                    # rag_index 的 idf_ratio 是「命中词 IDF 和 / 查询词 IDF 和」（相对归一化后查询）。
+                    hits = [h for h in hits
+                            if h.get("idf_ratio") is None
+                            or float(h.get("idf_ratio") or 0) >= min_idf]
             except Exception:
                 continue
             for h in hits[:per]:

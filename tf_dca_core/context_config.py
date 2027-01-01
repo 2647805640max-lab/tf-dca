@@ -91,6 +91,8 @@ DEFAULTS = {
                            "workspace": 14, "knowledge": 180, "chat": 3},
         "default_user_priority": 0.3,
         "default_usage": 0.5,
+        # 2026-12-31：raw 120 饱和太早（raw 33→0.76）；调高分母让相关性有区分度。
+        "relevance_scale": 300.0,
     },
     "truth_gate": {
         # 2026-12-21：shadow 校准完成（u_rate/parse/timeout 见 snapshot），切 active
@@ -101,8 +103,12 @@ DEFAULTS = {
     },
     "regions": {
         "enabled": ["self_awareness", "user_profile", "workspace", "knowledge"],
+        # 2026-12-31 前缀缓存：静态块在前、动态块在后（self_awareness 内只留日期）
+        "render_order": ["self_awareness", "knowledge", "user_profile", "workspace"],
         "recall_top_k": 4, "recall_min_score": 2.0, "recall_max_chars": 220,
         "recall_timeout_ms": 1500, "history_max_turns": 12,
+        "recall_sharp_query": True, "recall_query_topk": 8,
+        "recall_min_idf_ratio": 0.5, "recall_skip_other_intent": True,
         "workspace_lessons_top_n": 5,
         "user_profile_include_holdings": True,
         "user_profile_holdings_mode": "pointer",
