@@ -105,6 +105,7 @@ DEFAULTS = {
         "enabled": ["self_awareness", "user_profile", "workspace", "knowledge"],
         # 2026-12-31 前缀缓存：静态块在前、动态块在后（self_awareness 内只留日期）
         "render_order": ["self_awareness", "knowledge", "user_profile", "workspace"],
+        "l3_delta_inject": True,
         "recall_top_k": 4, "recall_min_score": 2.0, "recall_max_chars": 220,
         "recall_timeout_ms": 1500, "history_max_turns": 12,
         "recall_sharp_query": True, "recall_query_topk": 8,

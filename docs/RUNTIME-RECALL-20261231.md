@@ -147,3 +147,44 @@ python -c "import time,rag_index;q='<整句>';t=time.time();h=rag_index.search('
 - 用该真实 resident 前缀做两轮连续对话（第 2 轮带第 1 轮 assistant 回复）：3 reps 冷 prefill 平均 **2449.9 ms** → 暖 **289.1 ms**（**11.8%**），`cache_n=2318/2342` 全部命中。
 - 对照（把精确时间戳放回 system 开头、每轮变一秒）：冷 2271.5 ms → 暖 2033.1 ms（**89.5%**），`cache_n=0`。→ 根因（秒级时间戳在稳定前缀最前）与修法均被实测确认。
 - 限制：单槽；其它请求插队仍会替换缓存（Strata slot 行为，未改配置）；pi 整条提示词 L1/L2 未单独复测。
+
+## 七 更正与补充（2027-01-01 15:35）：pi 实际链路里重复的是「每轮新 user 消息里的 L3」
+
+**先更正 §六 的一条**：§六 的“秒级时间戳 → 前缀失效 → 暖 prefill 89.5%”只在把 resident 放进
+**system 开头**的合成 bench 里成立。查实际 pi 链路后，`wb_api._prep_rotation` 把 L3 放进
+`params["_handoff"]`，`pi_engine` 再把 `handoff` 放在 `-p` 的**用户消息**里：
+
+    prompt = handoff(L3+结构化接力) + "\n\n【本次指令】\n" + user_text
+
+pi 会话把整条含 L3 的 user 消息存进历史，下一轮请求 = 上轮全部消息（含旧 L3）+ 上轮
+assistant 回复 + **本轮新 L3**。因此：
+
+- Strata 的前缀复用**已命中历史**：真实两轮 pi（旧式秒级时间戳 L3）实测 turn1 prompt=2804
+  reused=0 → turn2 prompt=6809 **reused=4015**（=上轮 prompt+回复），只新 prefill 本轮
+  L3 的 2794 token；换成无时间戳 L3 同样是 reused=3238/6023。→ 时间戳修复对 pi 路径的
+  **历史复用没有影响**（对把 resident 放 system 的消费者仍有意义）。
+- 真正的重复开销：**self_awareness+工具目录+resident 的约 2.5k token 在每轮新 L3 里重发一遍**，
+  prefix cache 覆盖不到（它位于历史末尾的新消息，不是旧前缀），还会随 pi session 历史累积。
+  生产 pi 会话 `wb-1954d63fb43e-r7.jsonl`：10/10 条 user 消息都含完整 L3；L3 合计约
+  **25,199 token（均值 2,519/轮）**，四个常驻区各重复 10 次；会话上下文约 98k → 其中约 26%
+  是重复的 L3。
+
+### 修法（已实施）：pi 会话段内「首轮全量 L3 + 后续只发变化块」
+
+- `wb_api.py` 新增 `_l3_blocks/_l3_delta/_l3_snap_load/_l3_snap_save/_pi_session_present`；
+  `_prep_rotation` 组装 `_handoff` 时：
+  - pi 段首轮（无快照 / ctx=0 / 换段 / pi 会话文件不在 / ctx 较上次缩水 >20% 视为压缩）→ 发完整 L3；
+  - 之后每轮只发与上次不同的区（快照 `state/context/l3_snap/<pi_sid>.json`），并在 delta 头写明
+    “未变区沿用本段首轮，同名区覆盖旧值”。首次即完整 L3 仍在 pi 历史里。
+  - 回滚开关：`config/context.yaml → regions.l3_delta_inject: false`（默认 true）。
+- **真实 pi 两轮实测**（同 session，--no-tools，2.8k L3）：
+  - 每轮全量：turn2 prompt=6809 reused=4015 **read=2794** prompt_ms=2635，decode 63.7 tok/s；
+  - delta：turn1 prompt=2788 read=2788；turn2 prompt=4031 reused=3526 **read=505**
+    prompt_ms=953，decode 68.1 tok/s。
+  → 每轮新 prefill **2794→505 token（−82%）**、prefill 时间 **2635→953 ms**；
+  decode 吐字速度不受影响（64.5→68.1，属噪声范围）。
+
+### 限制
+- 只测 2 轮短会话；长会话/多次工具调用/pi 自动压缩（`compaction`）下的回退路径需线上继续观察。
+- 旧轮召回在历史里仍保留（不再重发）；本轮无召回时不会显式通知“撤销旧召回”。
+- 需重启 `wb_api` 加载新代码后生效。
