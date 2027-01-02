@@ -40,7 +40,7 @@ def test_explicit_investment_question_opens_investment_library():
 def test_explicit_historical_recall_opens_only_relevant_history_sources():
     p = compile_query_plan("回忆我们上次讨论的黄金仓位决定")
     assert p["task_type"] == "historical_recall"
-    assert set(p["source_scopes"]) == {"memory", "qa", "handoff", "invest"}
+    assert set(p["source_scopes"]) == {"memory", "qa", "invest"}
 
 
 def test_research_opens_kb_only():
