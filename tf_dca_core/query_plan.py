@@ -20,8 +20,9 @@ _RESEARCH = ("搜索", "检索", "查找", "查阅", "找资料", "找证据", "
              "来源", "引用", "资料", "研究现状", "最新研究")
 _PROJECT = ("项目", "仓库", "代码", "提交", "分支", "继续开发", "接着做")
 _CREATIVE = ("提示词", "写作", "创作", "画", "生图", "图片", "故事", "文案")
-_INVEST_TERMS = ("投资", "持仓", "仓位", "黄金", "基金", "股票", "债券",
+_INVEST_TERMS = ("投资", "持仓", "仓位", "基金", "股票", "债券",
                  "回撤", "止盈", "止损", "资产配置", "风险预算", "目标仓位")
+_GOLD_FINANCE_TERMS = ("价格", "仓位", "配置", "投资", "持仓", "基金", "风险")
 
 
 def _terms(text):
@@ -92,10 +93,17 @@ def compile_query_plan(query, supplied=None):
     research = any(x in q for x in _RESEARCH)
     project = any(x in q for x in _PROJECT)
     creative = any(x in q for x in _CREATIVE)
-    invest = any(x in q for x in _INVEST_TERMS)
-    # Explicit historical intent takes precedence over topic routing.
+    invest = (any(x in q for x in _INVEST_TERMS)
+              or ("黄金" in q and any(x in q for x in _GOLD_FINANCE_TERMS)))
+    # Explicit historical intent takes precedence over topic routing. Add the
+    # domain store only when the current recall request identifies that domain.
     if recall:
-        task_type, scopes = "historical_recall", ["memory", "qa", "handoff", "invest"]
+        scopes = ["memory", "qa"]
+        if invest:
+            scopes.append("invest")
+        if any(x in q for x in ("项目", "接力", "handoff")):
+            scopes.append("handoff")
+        task_type = "historical_recall"
     elif research:
         task_type, scopes = "research", ["kb"]
     elif project:
