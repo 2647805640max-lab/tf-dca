@@ -814,8 +814,8 @@ def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout
     qk = int(reg.get("recall_query_topk") or 8)
     min_idf = float(reg.get("recall_min_idf_ratio") or 0.5)
     skip_other = bool(reg.get("recall_skip_other_intent", True))
-    ck = (q, tuple(sorted(scopes)), bool(public), sharp, qk, min_idf, skip_other,
-          str(sid or ""))
+    ck = (q, search_q, plan.get("task_type"), tuple(sorted(scopes)),
+          bool(public), sharp, qk, min_idf, skip_other, str(sid or ""))
     _hit = _RECALL_CACHE.get(ck)
     if _hit and time.time() - _hit[0] < _RECALL_TTL:
         return [dict(x) for x in _hit[1]]
