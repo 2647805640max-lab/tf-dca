@@ -53,3 +53,37 @@ token budget. Keep the report's original relevance labels. Require both:
 
 Do not mark accepted on zero-candidate output alone. The host run must also show
 that every injected item has a source-scope and proposition-link explanation.
+
+
+## Corrective branch implementation notes (v0.2)
+
+The follow-up branch \`fix/recall-scope-and-query-plan\` makes the planner affect
+\`regions.recall_candidates\` directly:
+
+- The function accepts an optional validated \`query_plan\`; legacy callers get
+  the conservative fallback plan.
+- KB, investment, QA, long-term memory and archival handoff retrieval are each
+  gated by their own source scope.
+- The global handoff recall path is no longer executed for every private turn.
+- A separate \`active_handoff\` path is available only when explicitly scoped
+  and a session id is present. It matches the session filename prefix instead
+  of falling back to the globally newest handoff.
+- Cache identity includes task type, scopes and structured retrieval query.
+- The fallback does not route on an incidental mention of "黄金" alone. It
+  requires an investment intent term or a gold-plus-financial-context phrase.
+
+### Explicit limitations
+
+This does **not** yet complete the Pi integration. Existing host callers that
+do not supply a structured plan use the conservative lexical fallback. In
+particular, creative-task continuation must be identified by the Pi host and
+pass \`active_handoff\` only when it can establish same-task continuity.
+
+The workspace resident builder is a separate pre-retrieval path. It may still
+place latest handoff summaries / active lessons in resident context. That path
+must be inspected and gated in the host integration before the original
+context-contamination issue can be considered fixed.
+
+There is also no final candidate-to-proposition relevance gate in this patch.
+Source scope is only search permission. Candidate acceptance and context
+composition still need auditable proposition links.
