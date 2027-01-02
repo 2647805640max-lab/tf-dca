@@ -785,7 +785,8 @@ def _file_obs(uri, fallback=None):
         return fallback or _iso()
 
 
-def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout_ms=None):
+def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout_ms=None,
+                      query_plan=None):
     """本轮候选召回：kb/invest/qa RAG + memory + handoff 目录。
 
     每源独立 try/except（一个源炸不拖垮整轮）。超时/失败 → 少一个来源，不抛错。
@@ -796,13 +797,25 @@ def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout
     q = " ".join(str(query or "").split())
     if len(q) < 4:
         return []
+    # Query Plan 决定“允许搜索哪些来源”；它不是候选相关性证明，更不是注入许可。
+    try:
+        from tf_dca_core.query_plan import compile_query_plan, retrieval_query
+    except ImportError:
+        from .tf_dca_core.query_plan import compile_query_plan, retrieval_query
+    plan = compile_query_plan(q, supplied=query_plan)
+    scopes = set(plan.get("source_scopes") or [])
+    # 不把一个无法解释来源范围的旧字符串请求退化成全源搜索。
+    if not scopes:
+        return []
+    search_q = retrieval_query(plan) or q
     # 2026-12-31 召回质量/速度（docs/RUNTIME-RECALL-20261231.md）：
     #   查询归一化（高 IDF k 词）+ idf_ratio 相关性门 + 非知识型任务跳过 kb + kb 搜索硬超时。
     sharp = bool(reg.get("recall_sharp_query", True))
     qk = int(reg.get("recall_query_topk") or 8)
     min_idf = float(reg.get("recall_min_idf_ratio") or 0.5)
     skip_other = bool(reg.get("recall_skip_other_intent", True))
-    ck = (q, bool(public), sharp, qk, min_idf, skip_other)
+    ck = (q, search_q, plan.get("task_type"), tuple(sorted(scopes)),
+          bool(public), sharp, qk, min_idf, skip_other, str(sid or ""))
     _hit = _RECALL_CACHE.get(ck)
     if _hit and time.time() - _hit[0] < _RECALL_TTL:
         return [dict(x) for x in _hit[1]]
@@ -817,16 +830,17 @@ def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout
     # ---- knowledge: rag_index
     try:
         import rag_index
-        libs = _pick_libs(q)
+        libs = [lib for lib, scope in (("kb", "kb"), ("invest", "invest"), ("qa", "qa"))
+                if scope in scopes]
         per = max(1, k_total - 1) if len(libs) == 1 else 2
-        kb_ok = _kb_wanted(q, public) if skip_other else True
+        kb_ok = _kb_wanted(search_q, public) if skip_other else True
         for lib in libs:
             if time.time() > deadline:
                 break
             try:
                 if lib == "kb" and not kb_ok:
                     continue
-                q_lib = _sharp_query(q, lib, qk) if sharp else q
+                q_lib = _sharp_query(search_q, lib, qk) if sharp else search_q
                 if not q_lib:
                     continue
                 rem = deadline - time.time()
@@ -864,11 +878,11 @@ def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout
         pass
 
     # ---- memory_store（长期记忆；有热缓存；仅出现「记忆/偏好/之前/…」时才查）
-    if time.time() < deadline and any(w in q for w in _MEM_WORDS):
+    if time.time() < deadline and "memory" in scopes:
         try:
             deadline += 6.0          # 首次冷加载要 ~3–7s：给记忆源单独宽限，别让 kb 吃掉它
             import memory_store as ms
-            hits, meta = ms.search(q, top=2, max_chars=max_chars)
+            hits, meta = ms.search(search_q, top=2, max_chars=max_chars)
             for i, h in enumerate(hits or []):
                 key = h.get("key") or ""
                 out.append({
@@ -889,10 +903,10 @@ def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout
             pass
 
     # ---- handoff 目录层（只作定位线索）
-    if not public and time.time() < deadline:
+    if not public and time.time() < deadline and "handoff" in scopes:
         try:
             import handoff_store as hs
-            for hh in (hs.recall(q, top=2) or []):
+            for hh in (hs.recall(search_q, top=2) or []):
                 p = str(Path(hs.DIR) / hh.get("file"))
                 out.append({
                     "id": _safe_id("handoff:%s" % hh.get("file")),
@@ -904,6 +918,34 @@ def recall_candidates(query, cfg=None, sid="", public=False, top_k=None, timeout
                     "observed_at": _file_obs(p),
                     "relevance_raw": hh.get("score"),
                     "sensitivity": "private", "permissions": ["owner"], "version": 1,
+                })
+        except Exception:
+            pass
+
+    # 当前任务 handoff 是独立来源：仅在宿主明确授予 active_handoff scope 时，
+    # 且必须有 session id；绝不从全局目录挑“最新”记录冒充当前任务状态。
+    if not public and time.time() < deadline and "active_handoff" in scopes and sid:
+        try:
+            import handoff_store as hs
+            d = Path(hs.DIR)
+            pref = hs._name(sid, "").rsplit("-r", 1)[0]
+            files = sorted(
+                [p for p in d.glob("*.json") if p.name.startswith(pref)],
+                key=lambda p: p.stat().st_mtime, reverse=True)
+            if files:
+                doc = _load_json(files[0], {}) or {}
+                slots = doc.get("slots") or {}
+                summary = _slots_brief(slots)
+                p = str(files[0])
+                out.append({
+                    "id": _safe_id("active-handoff:%s" % files[0].name),
+                    "region": "workspace", "type": "handoff", "kind": "active_handoff",
+                    "title": files[0].name, "summary": _short(summary, max_chars),
+                    "content": summary, "pointer": {"file": p},
+                    "source": {"kind": "file", "uri": p},
+                    "observed_at": _file_obs(p),
+                    "sensitivity": "private", "permissions": ["owner"], "version": 1,
+                    "tags": ["active_handoff"],
                 })
         except Exception:
             pass
